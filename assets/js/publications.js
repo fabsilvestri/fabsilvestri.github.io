@@ -515,12 +515,14 @@
     }
     if (updEl) updEl.textContent = data.last_updated || "—";
 
-    // About paragraph. Same definitions as the hero: peer-reviewed
-    // excludes preprints, and the citation total is the sum attached
-    // to those papers (not orphan preprint keys left in the Scholar cache).
+    // About paragraph. Paper counts stay peer-reviewed. The citation
+    // total is every paper on the list, preprints included: a citation
+    // of the preprint counts too. Orphan Scholar keys are not added
+    // again when the published record already carries that count.
     var papers = (data.publications || []).filter(function (p) {
       return p.type !== "preprint";
     });
+    var allPapers = data.publications || [];
     var bioPubs = byId("bio-pubs");
     var bioAstar = byId("bio-astar");
     var bioQ1 = byId("bio-q1");
@@ -537,7 +539,7 @@
       }).length);
     }
     if (bioCites) {
-      var cites = papers.reduce(function (sum, p) {
+      var cites = allPapers.reduce(function (sum, p) {
         return sum + (p.citations || 0);
       }, 0);
       bioCites.textContent = cites.toLocaleString("en-US");
