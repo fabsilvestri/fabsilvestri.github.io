@@ -515,6 +515,34 @@
     }
     if (updEl) updEl.textContent = data.last_updated || "—";
 
+    // About paragraph. Same definitions as the hero: peer-reviewed
+    // excludes preprints, and the citation total is the sum attached
+    // to those papers (not orphan preprint keys left in the Scholar cache).
+    var papers = (data.publications || []).filter(function (p) {
+      return p.type !== "preprint";
+    });
+    var bioPubs = byId("bio-pubs");
+    var bioAstar = byId("bio-astar");
+    var bioQ1 = byId("bio-q1");
+    var bioCites = byId("bio-cites");
+    if (bioPubs) bioPubs.textContent = String(papers.length);
+    if (bioAstar) {
+      bioAstar.textContent = String(papers.filter(function (p) {
+        return p.type === "a_star_conf";
+      }).length);
+    }
+    if (bioQ1) {
+      bioQ1.textContent = String(papers.filter(function (p) {
+        return p.type === "q1_journal";
+      }).length);
+    }
+    if (bioCites) {
+      var cites = papers.reduce(function (sum, p) {
+        return sum + (p.citations || 0);
+      }, 0);
+      bioCites.textContent = cites.toLocaleString("en-US");
+    }
+
     var citEl = byId("cit-last-updated");
     var citWrap = byId("cit-last-updated-wrap");
     if (citEl && citWrap) {
