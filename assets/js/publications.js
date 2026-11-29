@@ -516,13 +516,11 @@
     if (updEl) updEl.textContent = data.last_updated || "—";
 
     // About paragraph. Paper counts stay peer-reviewed. The citation
-    // total is every paper on the list, preprints included: a citation
-    // of the preprint counts too. Orphan Scholar keys are not added
-    // again when the published record already carries that count.
+    // figure is the total Google Scholar reports for the profile
+    // (data.scholar_citations), not the sum of the papers we list.
     var papers = (data.publications || []).filter(function (p) {
       return p.type !== "preprint";
     });
-    var allPapers = data.publications || [];
     var bioPubs = byId("bio-pubs");
     var bioAstar = byId("bio-astar");
     var bioQ1 = byId("bio-q1");
@@ -538,11 +536,8 @@
         return p.type === "q1_journal";
       }).length);
     }
-    if (bioCites) {
-      var cites = allPapers.reduce(function (sum, p) {
-        return sum + (p.citations || 0);
-      }, 0);
-      bioCites.textContent = cites.toLocaleString("en-US");
+    if (bioCites && data.scholar_citations) {
+      bioCites.textContent = Number(data.scholar_citations).toLocaleString("en-US");
     }
 
     var citEl = byId("cit-last-updated");

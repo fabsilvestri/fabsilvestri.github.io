@@ -129,19 +129,33 @@ def parse_rows(html: str) -> list[dict]:
     return out
 
 
-def fetch_all_scholar(session: requests.Session) -> list[dict]:
+def profile_citation_total(html: str) -> int | None:
+    """The Citations / All figure in the profile sidebar. This is the
+    total Scholar itself reports, not a sum we recompute from rows."""
+    soup = BeautifulSoup(html, "html.parser")
+    cell = soup.select_one("#gsc_rsb_st td.gsc_rsb_std")
+    if cell is None:
+        return None
+    digits = re.sub(r"\D", "", cell.get_text())
+    return int(digits) if digits else None
+
+
+def fetch_all_scholar(session: requests.Session) -> tuple[list[dict], int | None]:
     rows: list[dict] = []
+    reported: int | None = None
     cstart = 0
     while True:
         print(f"  fetching cstart={cstart} …", file=sys.stderr)
         html = fetch_page(session, cstart)
+        if reported is None:
+            reported = profile_citation_total(html)
         page_rows = parse_rows(html)
         rows.extend(page_rows)
         if len(page_rows) < PAGE_SIZE:
             break
         cstart += PAGE_SIZE
         time.sleep(REQUEST_PAUSE)
-    return rows
+    return rows, reported
 
 
 def match_to_dblp(scholar_rows: list[dict], dblp_pubs: list[dict]) -> tuple[dict[str, int], list[dict]]:
@@ -242,7 +256,7 @@ def main() -> int:
             "Accept-Language": "en-US,en;q=0.9",
         })
         print(f"Fetching Scholar profile user={SCHOLAR_ID} …", file=sys.stderr)
-        scholar_rows = fetch_all_scholar(session)
+        scholar_rows, reported_total = fetch_all_scholar(session)
 
     print(
         f"Scholar profile has {len(scholar_rows)} rows; DBLP has {len(dblp_pubs)}.",
@@ -251,10 +265,15 @@ def main() -> int:
 
     citations, unmatched = match_to_dblp(scholar_rows, dblp_pubs)
     total = sum(citations.values())
+    # Every cited-by number Scholar showed, matched or not. Used only
+    # when the sidebar total could not be read.
+    row_sum = total + sum(row["cites"] for row in unmatched)
+    scholar_citations = reported_total if reported_total is not None else row_sum
 
     payload = {
         "scholar_id": SCHOLAR_ID,
         "fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "scholar_citations": scholar_citations,
         "total_cites": total,
         "citations": citations,
         "unmatched": unmatched,
@@ -265,7 +284,8 @@ def main() -> int:
     )
     print(
         f"Matched {len(citations)}/{len(dblp_pubs)} DBLP pubs to Scholar "
-        f"({total} total citations). {len(unmatched)} Scholar rows unmatched.",
+        f"({total} matched citations, Scholar reports {scholar_citations}). "
+        f"{len(unmatched)} Scholar rows unmatched.",
         file=sys.stderr,
     )
     return 0

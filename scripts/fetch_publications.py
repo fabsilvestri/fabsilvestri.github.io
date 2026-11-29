@@ -1934,10 +1934,13 @@ def load_services(path: Path) -> list[dict]:
     return groups
 
 
-def load_citations(path: Path) -> tuple[dict[str, int], str]:
-    """Return ({record key → citation_count}, fetched_at_iso_date) from the
-    Scholar scrape cache. Missing file → empty dict + empty date with a
-    console note (citations are optional)."""
+def load_citations(path: Path) -> tuple[dict[str, int], str, int]:
+    """Return (key → cite_count, fetched_at date, Scholar's own total).
+
+    Scholar's total is the profile's Citations / All figure when the
+    scrape stored it. Older caches only have per-row counts, so the
+    total is then every row Scholar returned, matched or not. Missing
+    file → empty counts, empty date, 0."""
     if not path.exists():
         print(
             f"[warn] Citations cache missing: {path.name} — "
@@ -1945,12 +1948,17 @@ def load_citations(path: Path) -> tuple[dict[str, int], str]:
             f"Run scripts/refresh_citations.py to populate.",
             file=sys.stderr,
         )
-        return {}, ""
+        return {}, "", 0
     payload = json.loads(path.read_text(encoding="utf-8"))
     counts = {k: int(v) for k, v in (payload.get("citations") or {}).items()}
     # fetched_at is ISO-8601 with time; keep just the date for display.
     fetched_at = (payload.get("fetched_at") or "")[:10]
-    return counts, fetched_at
+    reported = payload.get("scholar_citations")
+    if reported is None:
+        reported = sum(counts.values()) + sum(
+            int(row.get("cites") or 0) for row in (payload.get("unmatched") or [])
+        )
+    return counts, fetched_at, int(reported)
 
 
 def unexplained_losses(previous: list[dict], current: list[dict]) -> list[dict]:
@@ -1978,7 +1986,7 @@ def main(prune_manual: bool = True, allow_shrink: bool = False) -> int:
     topics, topic_overrides = load_topics(TOPICS_FILE)
     core_ranks = load_core_rankings(CORE_FILE)
     scimago = load_scimago(SCIMAGO_FILE)
-    citations, citations_fetched_at = load_citations(CITATIONS_FILE)
+    citations, citations_fetched_at, scholar_citations = load_citations(CITATIONS_FILE)
     awards = load_awards(AWARDS_FILE)
     talks = load_talks(TALKS_FILE)
     services = load_services(SERVICES_FILE)
@@ -2135,6 +2143,7 @@ def main(prune_manual: bool = True, allow_shrink: bool = False) -> int:
         "last_updated": date.today().isoformat(),
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "citations_fetched_at": citations_fetched_at,
+        "scholar_citations": scholar_citations,
         "source": f"{OPENALEX_API}?filter=author.id:{OPENALEX_AUTHOR_ID}",
         "count": len(pubs),
         "counts_by_type": counts,
