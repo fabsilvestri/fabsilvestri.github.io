@@ -121,6 +121,28 @@
     );
   }
 
+  function renderShelfItem(pub) {
+    var titleHtml = pub.url
+      ? '<a href="' + escapeHtml(pub.url) + '" target="_blank" rel="noopener">' +
+        escapeHtml(pub.title) + "</a>"
+      : escapeHtml(pub.title);
+    var venue = pub.venue_short || TYPE_FALLBACK[pub.type] || "";
+    var bits = [];
+    if (venue) bits.push(escapeHtml(venue));
+    if (pub.year) bits.push(String(pub.year));
+    var meta = bits.join(" · ");
+    if (pub.citations > 0) {
+      meta += (meta ? " · " : "") +
+        '<span class="shelf-cites">' + Number(pub.citations).toLocaleString("en-US") + "</span>";
+    }
+    return (
+      '<article class="shelf-item">' +
+        '<h3 class="shelf-title">' + titleHtml + "</h3>" +
+        (meta ? '<p class="shelf-meta">' + meta + "</p>" : "") +
+      "</article>"
+    );
+  }
+
   function renderItem(pub) {
     var titleHtml = pub.url
       ? '<a href="' + escapeHtml(pub.url) + '" target="_blank" rel="noopener">' +
@@ -400,6 +422,14 @@
 
   function render() {
     renderPubList();
+    // The Selected shelf is the fifteen papers. The archive below is what gets capped.
+    if (state.type === "selected") {
+      var more = document.getElementById("more-pubs");
+      if (more) more.remove();
+      var shelf = byId("pub-list");
+      if (shelf) shelf.classList.remove("is-capped");
+      return;
+    }
     capList(byId("pub-list"), ".pub-item", "pubs");
   }
 
@@ -425,7 +455,7 @@
         list.innerHTML = '<p class="pub-empty">No publications match the current filters.</p>';
         return;
       }
-      list.innerHTML = '<div class="pub-year-block">' + top.map(renderItem).join("") + '</div>';
+      list.innerHTML = '<div class="shelf">' + top.map(renderShelfItem).join("") + "</div>";
       return;
     }
 
@@ -514,31 +544,6 @@
       yearsEl.textContent = span + "+";
     }
     if (updEl) updEl.textContent = data.last_updated || "—";
-
-    // About paragraph. Paper counts stay peer-reviewed. The citation
-    // figure is the total Google Scholar reports for the profile
-    // (data.scholar_citations), not the sum of the papers we list.
-    var papers = (data.publications || []).filter(function (p) {
-      return p.type !== "preprint";
-    });
-    var bioPubs = byId("bio-pubs");
-    var bioAstar = byId("bio-astar");
-    var bioQ1 = byId("bio-q1");
-    var bioCites = byId("bio-cites");
-    if (bioPubs) bioPubs.textContent = String(papers.length);
-    if (bioAstar) {
-      bioAstar.textContent = String(papers.filter(function (p) {
-        return p.type === "a_star_conf";
-      }).length);
-    }
-    if (bioQ1) {
-      bioQ1.textContent = String(papers.filter(function (p) {
-        return p.type === "q1_journal";
-      }).length);
-    }
-    if (bioCites && data.scholar_citations) {
-      bioCites.textContent = Number(data.scholar_citations).toLocaleString("en-US");
-    }
 
     var citEl = byId("cit-last-updated");
     var citWrap = byId("cit-last-updated-wrap");
