@@ -139,19 +139,6 @@ additions:
   # abbrev "pkdd" to it in venues.yml would retroactively promote the
   # 2004 PKDD paper that predates the merger. Hence the "declared
   # a_star_conf but classifies as other_conf" note on every run.
-  - key: manual/journals/corr/abs-2511-18660
-    title: "Subtract the Corruption: Training-Data-Free Corrective Machine Unlearning using Task Arithmetic"
-    authors: [M. Mozafari, F. Ahmad Wani, M. Sofia Bucarelli, F. Silvestri]
-    year: 2026
-    venue: ECML/PKDD
-    venue_short: PKDD
-    abbrev: pkdd
-    url_publisher: https://doi.org/10.1007/978-3-032-37657-2_19
-    url_arxiv: https://doi.org/10.48550/arXiv.2511.18660
-    type: a_star_conf
-    topics: [task_vectors]
-    citations: 0
-
   - key: manual/journals/corr/abs-2510-22593
     title: "AutoBench: Automating LLM Evaluation through Reciprocal Peer Assessment"
     authors: [D. Loi, E. Maria Muià, F. Siciliano, G. Trappolini, V. Crisà, P. Kruger, F. Silvestri]
@@ -235,19 +222,6 @@ additions:
     type: other_conf
     topics: [misc]
     citations: 0
-
-  - key: manual/conf/sigir/GrbovicDRSBFOYO16
-    title: Scalable Semantic Matching of Queries to Ads in Sponsored Search Advertising
-    authors: [M. Grbovic, N. Djuric, V. Radosavljevic, F. Silvestri, R. Baeza-Yates, A. Feng, E. Ordentlich, L. Yang, G. Owens]
-    year: 2016
-    venue: SIGIR
-    venue_short: SIGIR
-    abbrev: sigir
-    url_publisher: https://doi.org/10.1145/2911451.2911538
-    url_arxiv: http://arxiv.org/abs/1607.01869
-    type: a_star_conf
-    topics: [ir, efficient]
-    citations: 87
 
   - key: manual/conf/riao/BaragliaNCPDS10
     title: The effects of time on query flow graph-based models for query suggestion

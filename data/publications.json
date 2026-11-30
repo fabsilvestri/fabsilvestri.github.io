@@ -1,6 +1,6 @@
 {
-  "last_updated": "2026-11-29",
-  "generated_at": "2026-11-29T12:54:37+00:00",
+  "last_updated": "2026-11-30",
+  "generated_at": "2026-11-30T14:51:43+00:00",
   "citations_fetched_at": "2026-11-23",
   "scholar_citations": 11382,
   "source": "https://api.openalex.org/works?filter=author.id:A5044165871",
@@ -10,8 +10,8 @@
     "q1_journal": 38,
     "other_conf": 66,
     "other_journal": 8,
-    "workshop": 21,
-    "preprint": 39
+    "workshop": 22,
+    "preprint": 38
   },
   "counts_by_topic": {
     "ir": 95,
@@ -24,7 +24,7 @@
     "task_vectors": 7,
     "efficient": 55,
     "misinfo": 12,
-    "data_mining": 13,
+    "data_mining": 14,
     "social_net": 11,
     "misc": 29
   },
@@ -191,7 +191,7 @@
         "A. Purificato",
         "M. Sofia Bucarelli",
         "A. Kumar Nelakanti",
-        "B. Andrea",
+        "A. Bacciu",
         "F. Silvestri",
         "A. Mantrach"
       ],
@@ -544,26 +544,27 @@
       "citations": 1
     },
     {
-      "key": "manual/journals/corr/abs-2511-18660",
-      "title": "Subtract the Corruption: Training-Data-Free Corrective Machine Unlearning using Task Arithmetic",
+      "key": "doi/10.1007/978-3-032-37657-2_19",
+      "title": "Subtract the Corruption: Training-Data-Free Corrective Machine Unlearning Using Task Arithmetic",
       "authors": [
         "M. Mozafari",
         "F. Ahmad Wani",
-        "M. Sofia Bucarelli",
-        "F. Silvestri"
+        "F. Silvestri",
+        "M. Sofia Bucarelli"
       ],
       "year": 2026,
-      "venue": "ECML/PKDD",
-      "venue_short": "PKDD",
-      "abbrev": "pkdd",
+      "venue": "ACM International Conference on Knowledge Discovery and Data Mining",
+      "venue_short": "KDD",
+      "abbrev": "kdd",
       "url": "https://doi.org/10.1007/978-3-032-37657-2_19",
       "url_publisher": "https://doi.org/10.1007/978-3-032-37657-2_19",
-      "url_arxiv": "https://doi.org/10.48550/arXiv.2511.18660",
+      "url_arxiv": "https://arxiv.org/abs/2511.18660",
       "type": "a_star_conf",
       "topics": [
-        "task_vectors"
+        "task_vectors",
+        "data_mining"
       ],
-      "citations": 1
+      "citations": 0
     },
     {
       "key": "doi/10.1145/3805712.3809539",
@@ -3396,6 +3397,30 @@
       "citations": 3
     },
     {
+      "key": "doi/10.48550/arxiv.2102.03322",
+      "title": "CF-GNNExplainer: Counterfactual Explanations for Graph Neural Networks",
+      "authors": [
+        "A. Lučić",
+        "M. ter Hoeve",
+        "G. Tolomei",
+        "M. de Rijke",
+        "F. Silvestri"
+      ],
+      "year": 2021,
+      "venue": "Lucic, A, ter Hoeve, M, Tolomei, G, de Rijke, M & Silvestri, F 2021, CF-GNNExplainer: Counterfactual Explanations for Graph Neural Networks. in DLG-KDD’21 : Deep Learning on Graphs, August 14–18, 2021, Online., 3, New York, NY, 5th International Workshop on Deep Learning on Graphs: KDD 2021, 15/08/21. https://doi.org/10.1145/1122445.1122456",
+      "venue_short": "Lucic, A, ter Hoeve, M, Tolo",
+      "abbrev": "",
+      "url": "https://handle.uba.uva.nl/personal/pure/en/publications/cfgnnexplainer-counterfactual-explanations-for-graph-neural-networks(f47c70a8-04d9-40c2-9f2b-e692a1adb684).html",
+      "url_publisher": "https://handle.uba.uva.nl/personal/pure/en/publications/cfgnnexplainer-counterfactual-explanations-for-graph-neural-networks(f47c70a8-04d9-40c2-9f2b-e692a1adb684).html",
+      "url_arxiv": "https://arxiv.org/abs/2102.03322",
+      "type": "workshop",
+      "topics": [
+        "gnn",
+        "trust"
+      ],
+      "citations": 0
+    },
+    {
       "key": "doi/10.18653/v1/2021.semeval-1.7",
       "title": "SemEval-2021 Task 6: Detection of Persuasion Techniques in Texts and Images",
       "authors": [
@@ -3448,30 +3473,6 @@
         "misinfo"
       ],
       "citations": 287
-    },
-    {
-      "key": "journals/corr/abs-2102-03322",
-      "title": "CF-GNNExplainer: Counterfactual Explanations for Graph Neural Networks",
-      "authors": [
-        "A. Lučić",
-        "M. ter Hoeve",
-        "G. Tolomei",
-        "M. de Rijke",
-        "F. Silvestri"
-      ],
-      "year": 2021,
-      "venue": "Lucic, A, ter Hoeve, M, Tolomei, G, de Rijke, M & Silvestri, F 2021 'CF-GNNExplainer: Counterfactual Explanations for Graph Neural Networks' v1 edn. https://doi.org/10.48550/arXiv.2102.03322",
-      "venue_short": "arXiv",
-      "abbrev": "corr",
-      "url": "https://handle.uba.uva.nl/personal/pure/en/publications/cfgnnexplainer-counterfactual-explanations-for-graph-neural-networks(f53c8414-5ff1-4ecd-8180-3bc8bff16156).html",
-      "url_publisher": "https://handle.uba.uva.nl/personal/pure/en/publications/cfgnnexplainer-counterfactual-explanations-for-graph-neural-networks(f53c8414-5ff1-4ecd-8180-3bc8bff16156).html",
-      "url_arxiv": "https://arxiv.org/abs/2102.03322",
-      "type": "preprint",
-      "topics": [
-        "gnn",
-        "trust"
-      ],
-      "citations": 403
     },
     {
       "key": "doi/10.18653/v1/2020.findings-emnlp.22",
@@ -3784,12 +3785,12 @@
       "citations": 100
     },
     {
-      "key": "manual/conf/sigir/GrbovicDRSBFOYO16",
+      "key": "doi/10.1145/2911451.2911538",
       "title": "Scalable Semantic Matching of Queries to Ads in Sponsored Search Advertising",
       "authors": [
         "M. Grbovic",
         "N. Djuric",
-        "V. Radosavljevic",
+        "V. Radosavljević",
         "F. Silvestri",
         "R. Baeza-Yates",
         "A. Feng",
@@ -3798,18 +3799,18 @@
         "G. Owens"
       ],
       "year": 2016,
-      "venue": "SIGIR",
+      "venue": "ACM International Conference on Research and Development in Information Retrieval",
       "venue_short": "SIGIR",
       "abbrev": "sigir",
       "url": "https://doi.org/10.1145/2911451.2911538",
       "url_publisher": "https://doi.org/10.1145/2911451.2911538",
-      "url_arxiv": "http://arxiv.org/abs/1607.01869",
+      "url_arxiv": "https://arxiv.org/abs/1607.01869",
       "type": "a_star_conf",
       "topics": [
         "ir",
         "efficient"
       ],
-      "citations": 91
+      "citations": 0
     },
     {
       "key": "doi/10.1145/2872427.2883092",
