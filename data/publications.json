@@ -1,20 +1,20 @@
 {
-  "last_updated": "2026-11-30",
-  "generated_at": "2026-11-30T14:51:43+00:00",
+  "last_updated": "2026-12-01",
+  "generated_at": "2026-12-01T22:10:13+00:00",
   "citations_fetched_at": "2026-11-23",
   "scholar_citations": 11382,
   "source": "https://api.openalex.org/works?filter=author.id:A5044165871",
-  "count": 257,
+  "count": 256,
   "counts_by_type": {
-    "a_star_conf": 85,
-    "q1_journal": 38,
-    "other_conf": 66,
+    "a_star_conf": 84,
+    "q1_journal": 39,
+    "other_conf": 65,
     "other_journal": 8,
     "workshop": 22,
     "preprint": 38
   },
   "counts_by_topic": {
-    "ir": 95,
+    "ir": 94,
     "recsys": 41,
     "llm": 29,
     "agents": 10,
@@ -734,6 +734,27 @@
       "citations": 0
     },
     {
+      "key": "doi/10.1109/tcss.2025.3640692",
+      "title": "Variational Inference of Parameters in Opinion Dynamics Models",
+      "authors": [
+        "J. Lenti",
+        "F. Silvestri",
+        "G. De Francisci Morales"
+      ],
+      "year": 2026,
+      "venue": "IEEE Transactions on Computational Social Systems",
+      "venue_short": "TCSS",
+      "abbrev": "",
+      "url": "https://doi.org/10.1109/tcss.2025.3640692",
+      "url_publisher": "https://doi.org/10.1109/tcss.2025.3640692",
+      "url_arxiv": null,
+      "type": "q1_journal",
+      "topics": [
+        "social_net"
+      ],
+      "citations": 0
+    },
+    {
       "key": "doi/10.1145/3796509",
       "title": "Balancing the Diversity-Coverage Trade-off in Graph-based Recommendations for Cold-Start Industrial Applications",
       "authors": [
@@ -1266,27 +1287,6 @@
         "trust"
       ],
       "citations": 22
-    },
-    {
-      "key": "doi/10.1609/icwsm.v19i1.35963",
-      "title": "Variational Inference of Parameters in Opinion Dynamics Models",
-      "authors": [
-        "J. Lenti",
-        "F. Silvestri",
-        "G. De Francisci Morales"
-      ],
-      "year": 2025,
-      "venue": "International Conference on Web and Social Media",
-      "venue_short": "ICWSM",
-      "abbrev": "icwsm",
-      "url": "https://doi.org/10.1609/icwsm.v19i1.35963",
-      "url_publisher": "https://doi.org/10.1609/icwsm.v19i1.35963",
-      "url_arxiv": "https://arxiv.org/abs/2403.05358",
-      "type": "a_star_conf",
-      "topics": [
-        "social_net"
-      ],
-      "citations": 15
     },
     {
       "key": "doi/10.52202/085713-4116",
@@ -1877,7 +1877,7 @@
       "title": "Enhancing XAI Narratives through Multi-Narrative Refinement and Knowledge Distillation",
       "authors": [
         "F. Giorgi",
-        "S. Matteo",
+        "M. Silvestri",
         "C. Campagnano",
         "F. Silvestri",
         "G. Tolomei"
@@ -3462,7 +3462,7 @@
         "P. Nakov"
       ],
       "year": 2021,
-      "venue": "arXiv (Cornell University)",
+      "venue": "CoRR",
       "venue_short": "arXiv",
       "abbrev": "corr",
       "url": "https://hdl.handle.net/11573/1678450",
@@ -3538,7 +3538,7 @@
         "A. Y. Halevy"
       ],
       "year": 2020,
-      "venue": "arXiv (Cornell University)",
+      "venue": "CoRR",
       "venue_short": "arXiv",
       "abbrev": "corr",
       "url": "https://arxiv.org/abs/2010.06973",
@@ -4231,29 +4231,6 @@
         "ir"
       ],
       "citations": 78
-    },
-    {
-      "key": "doi/10.5555/2491748.2491768",
-      "title": "Modeling and predicting the task-by-task behavior of search engine users",
-      "authors": [
-        "C. Lucchese",
-        "S. Orlando",
-        "R. Perego",
-        "F. Silvestri",
-        "G. Tolomei"
-      ],
-      "year": 2013,
-      "venue": "",
-      "venue_short": "",
-      "abbrev": "",
-      "url": "https://doi.org/10.5555/2491748.2491768",
-      "url_publisher": "https://doi.org/10.5555/2491748.2491768",
-      "url_arxiv": null,
-      "type": "other_conf",
-      "topics": [
-        "ir"
-      ],
-      "citations": 11
     },
     {
       "key": "doi/10.1007/978-3-319-02432-5_9",
@@ -5551,8 +5528,8 @@
       "citations": 4
     },
     {
-      "key": "doi/10.5555/1366804.1366807",
-      "title": "Load-balancing and caching for collection selection architectures",
+      "key": "doi/10.4108/infoscale.2007.892",
+      "title": "Load-Balancing and Caching for Collection Selection Architectures",
       "authors": [
         "D. Puppin",
         "F. Silvestri",
@@ -5563,14 +5540,14 @@
       "venue": "Scalable Information Systems",
       "venue_short": "INFOSCALE",
       "abbrev": "infoscale",
-      "url": "https://doi.org/10.5555/1366804.1366807",
-      "url_publisher": "https://doi.org/10.5555/1366804.1366807",
+      "url": "https://doi.org/10.4108/infoscale.2007.892",
+      "url_publisher": "https://doi.org/10.4108/infoscale.2007.892",
       "url_arxiv": null,
       "type": "other_conf",
       "topics": [
         "efficient"
       ],
-      "citations": 20
+      "citations": 0
     },
     {
       "key": "doi/10.4108/infoscale.2007.227",
