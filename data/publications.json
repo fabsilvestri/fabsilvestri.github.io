@@ -1,6 +1,6 @@
 {
-  "last_updated": "2026-12-01",
-  "generated_at": "2026-12-01T22:10:13+00:00",
+  "last_updated": "2026-12-03",
+  "generated_at": "2026-12-03T03:23:20+00:00",
   "citations_fetched_at": "2026-11-23",
   "scholar_citations": 11382,
   "source": "https://api.openalex.org/works?filter=author.id:A5044165871",
