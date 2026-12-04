@@ -1,0 +1,38 @@
+{
+  "discovered_at": "2026-11-30T17:16:11+00:00",
+  "model": "claude-opus-4-7",
+  "candidates": [
+    {
+      "year": 2007,
+      "title": "Best Paper Award",
+      "issuer": "ECIR (29th European Conference on Information Retrieval)",
+      "description": "Awarded for the paper \"Sorting Out the Document Identifier Assignment Problem\" while a researcher at ISTI-CNR.",
+      "source_url": "https://www.cnr.it/it/news/4541/best-paper-award-alla-29th-ecir-2007-premiato-fabrizio-silvestri-ricercatore-isti-cnr",
+      "confidence": "high"
+    },
+    {
+      "year": 2011,
+      "title": "Yahoo! Faculty Research and Engagement Program (FREP) Award",
+      "issuer": "Yahoo! Labs",
+      "description": "Recipient of the 2011 Yahoo! FREP in the \"Computational Advertising, Machine Learning and Search & Web Mining\" area.",
+      "source_url": "https://www.isti.cnr.it/it/comunicazioni/risultati/1669-fabrizio-silvestri-is-the-recipient-of-the-yahoo-faculty-research-and-engagement-program-2011-in-the-computational-advertising-machine-learning-and-search-amp-web-mining-area",
+      "confidence": "medium"
+    },
+    {
+      "year": 2018,
+      "title": "Test of Time Award",
+      "issuer": "ECIR (European Conference on Information Retrieval) 2018, Grenoble",
+      "description": "Retrospective award recognizing lasting influence of the paper \"Sorting out the Document Identifier Assignment Problem\" (originally ECIR 2007).",
+      "source_url": "https://www.isti.cnr.it/en/announcements/achievements/1710-test-of-time-award-for-the-paper-sorting-out-the-document-identifier-assignment-problem-by-fabrizio-silvestri",
+      "confidence": "medium"
+    }
+  ],
+  "notes": "All three awards above were verified against institutional pages (CNR national portal and ISTI-CNR announcements). The ECIR 2007 Best Paper and its subsequent ECIR 2018 Test of Time Award refer to the same underlying paper. The Yahoo! FREP 2011 is included because the task brief explicitly lists Yahoo industrial research-excellence programs as qualifying. I was unable to exhaust the search space before the web_search tool quota was reached; additional potential awards worth a human follow-up include: (a) possible best-paper or honorable-mention awards at SIGIR/CIKM/WSDM/ACL/EMNLP during his Yahoo Labs / Facebook / Meta years, (b) any internal Meta/Facebook research recognition, and (c) any ECIR/SIGIR service or test-of-time recognitions beyond 2018. The DIAG Sapienza faculty page (https://www.diag.uniroma1.it/users/fabrizio_silvestri) and his personal site (https://sites.google.com/diag.uniroma1.it/fabriziosilvestri/home) should be consulted directly to confirm or add further honors. I filtered out an unrelated Italian journalist/filmmaker also named Fabrizio Silvestri; none of the returned results above pertain to that namesake.",
+  "usage": {
+    "input_tokens": 502,
+    "cache_read_input_tokens": 107419,
+    "cache_creation_input_tokens": 15918,
+    "output_tokens": 3966
+  },
+  "stop_reason": "end_turn"
+}
