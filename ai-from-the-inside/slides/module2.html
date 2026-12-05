@@ -294,10 +294,10 @@ section.failure h4 { color: var(--alert); }
 
 /* ---------- takeaway ≈ alertblock ---------- */
 .takeaway {
-  border-left: 5px solid var(--bordeaux);
-  background: var(--paper-2);
-  padding: .7em 1em;
-  border-radius: 0 8px 8px 0;
+  border-left: 4px solid var(--bordeaux);
+  background: transparent;
+  padding: .45em 0 .45em .85em;
+  border-radius: 0;
   font-size: max(22px, .82em);
 }
 .takeaway .lbl {
@@ -347,7 +347,7 @@ section.failure h4 { color: var(--alert); }
 .prompt--sm { font-size: 17px; }
 .prompt--lg { font-size: 22px; }
 
-/* ---------- cards ≈ Beamer blocks ---------- */
+/* ---------- layout helpers (grids only; no boxed tiles) ---------- */
 .grid { display: grid; gap: .75em; align-items: start; }
 .g2 { grid-template-columns: 1fr 1fr; }
 .g3 { grid-template-columns: repeat(3, 1fr); }
@@ -355,24 +355,6 @@ section.failure h4 { color: var(--alert); }
 .g-2-1 { grid-template-columns: 2fr 1fr; }
 .g-1-2 { grid-template-columns: 1fr 2fr; }
 
-.card {
-  background: var(--paper-2);
-  border: none;
-  border-radius: 10px;
-  padding: .75em .85em;
-  font-size: max(20px, .74em);
-  line-height: 1.4;
-  box-shadow: none;
-}
-.card h3, .card h4 { margin-bottom: .3em; font-size: 1.02em; color: var(--bordeaux); }
-.card p:last-child { margin-bottom: 0; }
-.card--accent { background: var(--bordeaux); color: #fff; }
-.card--accent h3, .card--accent h4, .card--accent p { color: #fff; }
-.card--gold   { border-top: 4px solid var(--gold); background: #fff; border: 1px solid var(--rule); border-top-width: 4px; }
-.card--teal   { border-top: 4px solid var(--teal); background: #fff; border: 1px solid var(--rule); border-top-width: 4px; }
-.card--dark   { background: var(--bordeaux); color: #fff; }
-.card--dark h3, .card--dark h4, .card--dark p, .card--dark .small { color: #fff; }
-.card--ghost  { background: transparent; box-shadow: none; border: 1px dashed var(--rule); }
 
 .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; }
 .vs .yes { border-top: 4px solid var(--teal); background: #fff; border: 1px solid var(--rule); border-top-width: 4px; border-radius: 10px; padding: .75em; }
@@ -386,8 +368,9 @@ section.failure h4 { color: var(--alert); }
 
 .flow { display: flex; align-items: center; gap: .55em; flex-wrap: wrap; font-size: max(21px, .72em); }
 .flow .step {
-  background: var(--paper-2); border: none; border-radius: 8px;
-  padding: .5em .7em; line-height: 1.25; flex: 1 1 0; min-width: 0;
+  background: transparent; border: none; border-radius: 0;
+  padding: .15em .35em; line-height: 1.25; flex: 1 1 0; min-width: 0;
+  border-left: 3px solid var(--bordeaux);
 }
 .flow .step b { display: block; font-size: .92em; color: var(--bordeaux); }
 .flow .arw { color: var(--bordeaux); font-size: 1.3em; flex: 0 0 auto; opacity: .7; }
@@ -838,7 +821,7 @@ RULES for every answer:
 <section>
   <span class="eyebrow">Same request, twice</span>
   <h2>Watch what the five parts buy you</h2>
-  <div class="grid g2 mt" style="gap:.8em">
+  <div class="mt">
     <div class="prompt is-bad prompt--sm">Summarise this letter and tell me if
 it's important.
 </div>
