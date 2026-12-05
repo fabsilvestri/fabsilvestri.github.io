@@ -33,9 +33,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
-    env:
-      # Each retry uploads a new package; avoid selecting an earlier attempt.
-      PAGES_ARTIFACT: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -43,14 +40,14 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
+      # Use the default artifact name "github-pages". Custom names
+      # (github-pages-$run_id-$attempt) broke deploy-pages@v4 after the
+      # SoftSkills merge: upload succeeded but deploy found 0 artifacts.
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: "."
-          name: ${{ env.PAGES_ARTIFACT }}
 
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-        with:
-          artifact_name: ${{ env.PAGES_ARTIFACT }}
