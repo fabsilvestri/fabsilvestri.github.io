@@ -1,23 +1,23 @@
 {
-  "last_updated": "2026-12-04",
-  "generated_at": "2026-12-04T04:57:13+00:00",
+  "last_updated": "2026-12-05",
+  "generated_at": "2026-12-05T12:53:14+00:00",
   "citations_fetched_at": "2026-11-23",
   "scholar_citations": 11382,
   "source": "https://api.openalex.org/works?filter=author.id:A5044165871",
-  "count": 256,
+  "count": 257,
   "counts_by_type": {
     "a_star_conf": 84,
     "q1_journal": 39,
     "other_conf": 65,
     "other_journal": 8,
     "workshop": 22,
-    "preprint": 38
+    "preprint": 39
   },
   "counts_by_topic": {
     "ir": 94,
     "recsys": 41,
     "llm": 29,
-    "agents": 10,
+    "agents": 11,
     "nlp": 22,
     "gnn": 27,
     "trust": 44,
@@ -1060,6 +1060,36 @@
       "citations": 0
     },
     {
+      "key": "journals/corr/abs-2612-05459",
+      "title": "Evaluating Enterprise Agents From the Traces They Leave",
+      "authors": [
+        "L. Antonelli",
+        "N. Arabzadeh",
+        "M. Cemri",
+        "A. Ermellino",
+        "E. Lacavalla",
+        "L. Martini",
+        "A. Rossi",
+        "S. Rubini",
+        "F. Silvestri",
+        "G. Tolomei",
+        "F. Triefenbach",
+        "S. Yang"
+      ],
+      "year": 2026,
+      "venue": "CoRR",
+      "venue_short": "arXiv",
+      "abbrev": "corr",
+      "url": "https://arxiv.org/abs/2612.05459",
+      "url_publisher": null,
+      "url_arxiv": "https://arxiv.org/abs/2612.05459",
+      "type": "preprint",
+      "topics": [
+        "agents"
+      ],
+      "citations": 0
+    },
+    {
       "key": "journals/corr/abs-2610-28458",
       "title": "LocaLeJEPA: Maximum Entropy Representations under Geometric Priors",
       "authors": [
@@ -1967,7 +1997,7 @@
       "title": "PISA: Prioritized Invariant Subgraph Aggregation for Out-of-Distribution Generalization on Graphs",
       "authors": [
         "A. Ghasemi",
-        "W. Farooq Ahmad",
+        "F. Ahmad Wani",
         "M. Sofia Bucarelli",
         "F. Silvestri"
       ],
@@ -2477,7 +2507,7 @@
         "J. Huang",
         "K. Nag",
         "K. Kuang",
-        "N. Xin",
+        "X. Ning",
         "G. Tolomei"
       ],
       "year": 2024,
@@ -2498,7 +2528,7 @@
       "key": "journals/corr/abs-2412-08419",
       "title": "Energy Guided smoothness to improve Robustness in Graph Classification",
       "authors": [
-        "W. Farooq Ahmad",
+        "F. Ahmad Wani",
         "M. Sofia Bucarelli",
         "A. Giuseppe Di Francesco",
         "O. Pryymak",
@@ -3455,7 +3485,7 @@
         "S. Cresci",
         "T. Chakraborty",
         "F. Silvestri",
-        "D. Dimiter",
+        "D. Dimitrov",
         "G. Da San Martino",
         "S. Shaar",
         "H. Firooz",
@@ -6206,6 +6236,14 @@
     }
   ],
   "talks": [
+    {
+      "year": 2026,
+      "title": "L’evoluzione dell’AI: scenari e impatti",
+      "venue": "Innovazione e IA: Nuove regole, nuove opportunità — Fondazione Luigi Einaudi, Palazzo San Macuto, 4 November 2026",
+      "role": "Keynote",
+      "location": "Rome, Italy",
+      "url": "https://www.fondazioneluigieinaudi.it/innovazione-e-ia-nuove-regole-nuove-opportunita/"
+    },
     {
       "year": 2026,
       "title": "From Structured Reasoning to Retrieval-Augmented Generation: A New Take on Relevance",
