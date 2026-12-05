@@ -219,14 +219,14 @@
       </p>
       <div class="facts">
         <span class="fact"><b>6</b> hours</span>
-        <span class="fact"><b>196</b> slides</span>
+        <span class="fact"><b>208</b> slides</span>
         <span class="fact"><b>8</b> Colab notebooks</span>
         <span class="fact"><b>0</b> lines of code written by students</span>
         <span class="fact">no API key · no installation · free tier</span>
       </div>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="slides/module1.html">Open Module 1 ↗</a>
-        <a class="btn btn-ghost" href="slides/module2.html">Open Module 2 ↗</a>
+        <a class="btn btn-primary" href="slides/module1.pdf">Module 1 PDF ↗</a>
+        <a class="btn btn-ghost" href="slides/module2.pdf">Module 2 PDF ↗</a>
         <a class="btn btn-ghost" href="playbook.html">The Playbook ↗</a>
       </div>
     </section>
@@ -260,7 +260,7 @@
     <section id="slides" class="content">
       <h2 class="section-head"><span class="slash">//</span> Slides</h2>
       <div class="deck-grid">
-        <a class="deck" href="slides/module1.html">
+        <a class="deck" href="slides/module1.pdf">
           <span class="mod">Module 1 · 9:00–12:00</span>
           <h3>Fundamentals: from Machine Learning to Transformers</h3>
           <p>
@@ -268,26 +268,27 @@
             Neurons, CNNs, RNNs and what each one cannot see. Then attention, tokens, next-token
             prediction — and why hallucination is inevitable rather than accidental.
           </p>
-          <span class="meta">99 slides · with speaker notes</span><br>
-          <span class="go">Open the deck →</span>
+          <span class="meta">Sapienza Beamer PDF · speaker notes embedded</span><br>
+          <span class="go">Open the PDF →</span>
         </a>
-        <a class="deck" href="slides/module2.html">
+        <a class="deck" href="slides/module2.pdf">
           <span class="mod">Module 2 · 14:00–17:00</span>
           <h3>From Models to Tools: Chatbots and Agents</h3>
           <p>
             Why a chatbot is an illusion, and a useful one. Prompting as a craft with actual
-            rules. Putting your own documents on the model's desk. Agents: tools, loops, and the
-            six ways they fail. Ends with the bridge to running models on the University's own machines.
+            rules. Putting your own documents on the model's desk. Agents, the research-agent
+            capstone, and conducting research with agentic AI — then the prompt playbook close.
           </p>
-          <span class="meta">77 slides · with speaker notes</span><br>
-          <span class="go">Open the deck →</span>
+          <span class="meta">Sapienza Beamer PDF · speaker notes embedded</span><br>
+          <span class="go">Open the PDF →</span>
         </a>
       </div>
       <div class="note">
-        <strong>Presenting:</strong> the decks are single self-contained HTML files — no build step,
-        no internet, no PowerPoint. Press <code>N</code> for speaker notes, <code>F</code> for
-        fullscreen, <code>Esc</code> for the slide overview. Add <code>?print-pdf</code> to the URL
-        to export a PDF handout.
+        <strong>Presenting:</strong> primary decks are Sapienza Beamer PDFs
+        (<code>slides/module1.pdf</code> and <code>slides/module2.pdf</code>
+        (theme: <a href="https://github.com/andrea-gasparini/sapienza-beamer-template">andrea-gasparini/sapienza-beamer-template</a>).
+        Rebuild with <code>python3 beamer/build_beamer.py</code>.
+        Legacy Reveal HTML remains under <code>slides/*.html</code> for offline browser presenting if needed.
       </div>
     </section>
 

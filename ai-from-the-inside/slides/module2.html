@@ -1396,8 +1396,8 @@ Then wait. Do not write code until I confirm.
     <p>Do not oversell this. What the classroom method does well: a question about "the river
     overflowed" finds letters that say "flood" and "l'inondazione", because those wordings occur
     in the same documents. What it cannot do: understand a word the archive has never used.</p>
-    <p>Commercial systems close that gap with neural embeddings — which need a GPU to build and
-    run, and that is a genuine thread through to the HPC section.</p>
+    <p>Commercial systems close that gap with neural embeddings — which typically need a GPU to
+    build and to run.</p>
   </aside>
 </section>
 
@@ -2113,7 +2113,7 @@ If they don't answer it, say so.
     >Open Notebook 7 in Colab <span class="arrow-out">↗</span></a></p>
   <p class="nb-path"><b>Copy to Drive first.</b> This is the one whose output you keep —
   a read-only notebook loses your table at 16:50.</p>
-  <aside class="notes"><p>The deliverable of the whole day. Protect the full 40 minutes for it.</p></aside>
+  <aside class="notes"><p>The deliverable of the afternoon build. Protect about seventeen minutes — then move to agentic research workflows.</p></aside>
 </section>
 
 <section class="exercise">
@@ -2211,24 +2211,218 @@ least confident about, with your reasons.
   <aside class="notes"><p>Push the strongest students towards provenance — it turns the artefact into something citable.</p></aside>
 </section>
 
-<!-- ==== 04-close.html ==== -->
-<!-- ============ M2 · CLOSE + BRIDGE TO HPC (14 slides · 25 min) ============ -->
+<!-- ==== 035-agentic-research.html ==== -->
+<!-- ============ M2 · RESEARCH WITH AGENTIC AI (14 slides · 15 min) ============ -->
 
 <section class="divider vc">
   <div class="num">5</div>
+  <h2>Conducting research with agentic AI</h2>
+  <p class="muted big">From today's supervised loop to a multi-step research workflow</p>
+  <aside class="notes">
+    <p>This is the bridge from the Colab capstone to how researchers actually use agents now.
+    Keep it concrete and unglamorous — same loop they already know, larger tools, same verification duty.</p>
+  </aside>
+</section>
+
+<section>
+  <span class="eyebrow">What you just practised</span>
+  <h2>A supervised agent, by hand</h2>
+  <p class="mt">In the capstone you were the loop: one file, one check, one next step.
+  That is not a toy. It is the responsible default.</p>
+  <div class="takeaway mt"><span class="lbl">The leap</span>
+  Agentic systems automate the <b>same</b> loop — plan, call tools, read results, continue —
+  across many steps. They do not remove the need for a human who can say whether a step was right.</div>
+  <aside class="notes">
+    <p>Say explicitly: nothing new in the intelligence. What changes is how many tool rounds can run
+    before you intervene — and therefore how carefully you must specify the goal and the checks.</p>
+  </aside>
+</section>
+
+<section>
+  <span class="eyebrow">The research loop</span>
+  <h2>Plan → tool use → verify → iterate</h2>
+  <ol class="steps mt" style="font-size:.88em">
+    <li><b>Plan</b> — state the research goal as steps with a checkable deliverable (a table, a patch, a paragraph with sources).</li>
+    <li><b>Tool use</b> — search, read, run code, edit files, query catalogues — whatever the agent is allowed to call.</li>
+    <li><b>Verify</b> — you (or a second pass with a stricter prompt) check claims, citations, and diffs against the sources.</li>
+    <li><b>Iterate</b> — tighten the plan, fix failures, re-run only what broke. Do not restart from a blank chat every time.</li>
+  </ol>
+  <p class="muted mt2 small">This is the agent loop from twenty minutes ago, written as a research method
+  rather than a notebook exercise.</p>
+  <aside class="notes">
+    <p>Walk the four words with your finger. Emphasise verify — without it, iterate just amplifies error.</p>
+  </aside>
+</section>
+
+<section>
+  <span class="eyebrow">What follows from the loop</span>
+  <h2>Multi-step research workflows</h2>
+  <div class="grid g2 mt">
+    <div class="card"><h4>Literature triage</h4>
+      <p class="small">Search → open PDFs → extract methods/samples → flag missing fields → draft a related-work skeleton you then rewrite.</p></div>
+    <div class="card"><h4>Corpus work</h4>
+      <p class="small">Inventory files → extract structured fields → attack bad rows → export a table with provenance quotes.</p></div>
+    <div class="card"><h4>Analysis scaffolding</h4>
+      <p class="small">Propose a script → run it on a sample → show failing cases → fix the script → re-run with a step cap.</p></div>
+    <div class="card"><h4>Writing with evidence</h4>
+      <p class="small">Draft from <em>your</em> notes and tables → demand citations that resolve → you open every source before it enters the thesis.</p></div>
+  </div>
+  <aside class="notes">
+    <p>Pick one grid cell that matches the room's disciplines and narrate it in thirty seconds.
+    Do not claim the agent "does the research" — it executes a workflow you designed.</p>
+  </aside>
+</section>
+
+<section class="divider vc">
+  <span class="eyebrow">From idea to realisation</span>
+  <p class="lede">One concrete path — using an<br><span class="accent">agentic coding environment</span></p>
+  <p class="muted mt2">Same loop. Real tools. You still own the judgement.</p>
+</section>
+
+<section>
+  <span class="eyebrow">The idea</span>
+  <h2>A related-work table from a folder of PDFs</h2>
+  <div class="card card--dark mt">
+    <p class="small" style="margin:0"><b>Goal.</b> From <code>papers/</code>, build a CSV with columns
+    <em>title, year, method, sample size, dataset, notes</em> — <code>NOT STATED</code> when absent —
+    and a short related-work outline that only cites rows you have checked.</p>
+  </div>
+  <p class="mt2">This is the capstone goal, lifted out of Colab and into a workspace that can
+  <b>search, read, edit, and run</b> without you pasting every intermediate result by hand.</p>
+  <aside class="notes">
+    <p>Name the columns on screen. Same discipline as the capstone: if you cannot name columns, you do not have a goal yet.</p>
+  </aside>
+</section>
+
+<section>
+  <span class="eyebrow">The plan the agent should follow</span>
+  <h2>You specify the workflow up front</h2>
+  <ol class="steps mt" style="font-size:.82em">
+    <li>List every PDF under <code>papers/</code>; print the count.</li>
+    <li>For each file: extract the six fields as JSON; quote the sentence behind sample size when present.</li>
+    <li>Append one row per file to <code>related_work.csv</code>; stop after every file for approval on the first three.</li>
+    <li>After the table exists: draft a related-work outline that cites <b>only</b> rows marked checked.</li>
+    <li>End with a verification pass: list the three least-confident rows and why.</li>
+  </ol>
+  <div class="takeaway mt"><span class="lbl">Architecture in plain English</span>
+  You are not asking "help me with my literature." You are commissioning a <b>procedure</b>
+  with gates — the same design the capstone build prompt taught.</div>
+</section>
+
+<section>
+  <span class="eyebrow">Realisation</span>
+  <h2>What the agentic system actually does</h2>
+  <div class="flow mt" style="font-size:.68em">
+    <div class="step"><b>Search</b>find PDFs in the project</div><span class="arw">→</span>
+    <div class="step"><b>Read</b>open text / extracts</div><span class="arw">→</span>
+    <div class="step"><b>Write</b>CSV + outline files</div><span class="arw">→</span>
+    <div class="step"><b>Run</b>optional helper script</div><span class="arw">→</span>
+    <div class="step"><b>Show</b>diff / row for you to approve</div>
+  </div>
+  <p class="mt2">Each arrow is a tool call. Each pause for approval is you staying in the loop.
+  When a row is wrong, you correct the instruction and continue — you do not throw away the table.</p>
+  <aside class="notes">
+    <p>If you demo live, show one approved row and one rejected row. The rejection is the teaching moment.</p>
+  </aside>
+</section>
+
+<section>
+  <span class="eyebrow">A concrete environment</span>
+  <h2>Cursor as one worked example</h2>
+  <p class="mt">An <b>agentic IDE</b> is an editor where the model can propose multi-step work over your project:
+  read files, edit them, run commands, and report what changed — under your approval.</p>
+  <div class="grid g2 mt">
+    <div class="card card--teal"><h4>Why it fits this example</h4>
+      <p class="small">The papers, the CSV, and the outline all live in one folder. The agent can see the
+      project, not only a chat transcript you paste into.</p></div>
+    <div class="card card--teal"><h4>What you still do</h4>
+      <p class="small">Write the goal and gates. Approve early rows. Open source PDFs for every citation
+      that enters the thesis. Reject fluent nonsense.</p></div>
+  </div>
+  <aside class="notes">
+    <p>Name Cursor once, clearly, as the instructor's concrete example — then generalise on the next slide.
+    Do not turn this into a product pitch.</p>
+  </aside>
+</section>
+
+<section>
+  <span class="eyebrow">Not only one tool</span>
+  <h2>A class of agentic IDEs and coding agents</h2>
+  <p class="mt">Cursor is one instance. The same pattern appears across several products and open tools:
+  coding agents and agentic IDEs that combine a language model with project tools
+  (search, edit, terminal) and a human approval loop.</p>
+  <p class="muted mt2 small">Names change quickly. The transferable idea does not: <b>goal → tools → evidence on the desk → your verification</b>.
+  Choose whatever environment your lab already trusts for code and data governance.</p>
+  <div class="takeaway mt"><span class="lbl">Buy the method, not the brand</span>
+  If a tool cannot show you which files it touched and cannot stop for approval, it is the wrong shape
+  for doctoral work — regardless of marketing.</div>
+  <aside class="notes">
+    <p>Mention the class without a ranked shoot-out. Optional soft examples if asked: other agentic editors
+    and CLI coding agents. Immediately return to verification and policies.</p>
+  </aside>
+</section>
+
+<section class="failure">
+  <span class="eyebrow">What does not change</span>
+  <h2>You still own the research</h2>
+  <ol class="steps mt" style="font-size:.84em">
+    <li><b>The question</b> — inclusion criteria, operational definitions, what would falsify the claim.</li>
+    <li><b>The evidence</b> — every cell and citation checked against a source you can open.</li>
+    <li><b>The record</b> — model, tool, date, prompts, and which rows you personally verified.</li>
+    <li><b>The disclosure</b> — declare agentic assistance the way your field and Sapienza policies require.</li>
+  </ol>
+  <p class="muted mt2 small">An agent that filled a beautiful table you never checked is not a research assistant.
+  It is an unverifiable co-author you cannot defend in a viva.</p>
+  <aside class="notes">
+    <p>Connect forward to the four thesis obligations on the next section. This slide is the hinge.</p>
+  </aside>
+</section>
+
+<section>
+  <span class="eyebrow">How to start on Monday</span>
+  <h2>One agentic research habit</h2>
+  <div class="grid g3 mt">
+    <div class="card"><h4>Pick one deliverable</h4>
+      <p class="small">A table, a cleaned script, a bibliography stub — not "work on my thesis."</p></div>
+    <div class="card"><h4>Write the gates</h4>
+      <p class="small">Stop after N items. Require quotes for factual cells. Demand a confidence critique.</p></div>
+    <div class="card"><h4>Keep the artefact</h4>
+      <p class="small">Files in a repo beat chat history. Version the prompt that produced them.</p></div>
+  </div>
+  <aside class="notes">
+    <p>Thirty seconds. Then move into the playbook close — they should feel the day has a next action.</p>
+  </aside>
+</section>
+
+<section class="statement vc">
+  <span class="eyebrow">Carry this into the close</span>
+  <p class="lede">Agents multiply steps.<br>
+  <span class="accent">They do not multiply judgement.</span></p>
+  <p class="muted mt2">Plan, tool use, verify, iterate — and leave a trail you can defend.</p>
+  <aside class="notes">
+    <p>Beat. Then go to Section 6 — playbook and obligations — without adding another demo.</p>
+  </aside>
+</section>
+
+<!-- ==== 04-close.html ==== -->
+<!-- ============ M2 · CLOSE + PLAYBOOK (12 slides · 10 min) ============ -->
+
+<section class="divider vc">
+  <div class="num">6</div>
   <h2>Where this leaves you</h2>
-  <p class="muted big">What you built, what it costs, and what comes next</p>
+  <p class="muted big">Playbook, obligations, and what to do next</p>
 </section>
 
 <section>
   <span class="eyebrow">The afternoon in one picture</span>
   <h2>Four layers, all of them yours now</h2>
-  <div class="flow mt" style="font-size:.7em">
-    <div class="step"><b>Model</b>text in, text out, no memory</div><span class="arw">→</span>
-    <div class="step"><b>+ transcript</b>= a chatbot</div><span class="arw">→</span>
-    <div class="step"><b>+ good prompts</b>= a reliable chatbot</div><span class="arw">→</span>
-    <div class="step"><b>+ your documents</b>= a research assistant</div><span class="arw">→</span>
-    <div class="step"><b>+ tools and a loop</b>= an agent</div>
+  <div class="flow mt" style="font-size:.62em">
+    <div class="step"><b>Model</b>text in, text out</div><span class="arw">→</span>
+    <div class="step"><b>+ transcript</b>chatbot</div><span class="arw">→</span>
+    <div class="step"><b>+ prompts</b>reliable chatbot</div><span class="arw">→</span>
+    <div class="step"><b>+ documents</b>grounded assistant</div><span class="arw">→</span>
+    <div class="step"><b>+ tools</b>agent</div><span class="arw">→</span>
+    <div class="step"><b>+ research workflow</b>plan · verify · iterate</div>
   </div>
   <p class="mt2">Every commercial AI product you will be sold this year is somewhere on that line.
   You now know what is inside each box, and what each one costs.</p>
@@ -2306,54 +2500,32 @@ least confident about, with your reasons.
 </section>
 
 <section class="divider vc">
-  <span class="eyebrow">And one thing we have avoided all day</span>
+  <span class="eyebrow">One constraint to keep in mind</span>
   <p class="lede">Everything you built today ran on<br><span class="accent">somebody else's computer.</span></p>
-  <p class="muted mt2">Free, convenient, and not always acceptable.</p>
+  <p class="muted mt2">Free and convenient — and not always acceptable for sensitive data.</p>
   <aside class="notes">
-    <p>This is the hinge into the HPC section. Set it up as a limitation of everything they just learned,
-    so the next part answers a question they now have.</p>
+    <p>Leave this as a standing caution, not a promise of another session. Point back to the thesis
+    obligations slide: declare, verify, record, think before uploading.</p>
   </aside>
 </section>
 
 <section>
-  <span class="eyebrow">Why that matters</span>
-  <h2>Four reasons to run models yourself</h2>
-  <div class="grid g2 mt">
+  <span class="eyebrow">Why that matters for doctoral work</span>
+  <h2>Three limits of tools you do not control</h2>
+  <div class="grid g3 mt">
     <div class="card card--accent"><h4>Confidentiality</h4>
       <p class="small">Interview transcripts, medical or personal data, unpublished manuscripts,
-      material under embargo. Some data may not leave the institution at all.</p></div>
+      material under embargo. Some data may not leave the institution at all — check before you upload.</p></div>
     <div class="card card--accent"><h4>Reproducibility</h4>
-      <p class="small">Commercial models are updated and withdrawn without notice. A model you hold
-      is a model you can still run in five years when a referee asks.</p></div>
-    <div class="card card--accent"><h4>Scale</h4>
+      <p class="small">Commercial models are updated and withdrawn without notice. Record model, version,
+      date and prompt, or a comparison you made six months ago may become unverifiable.</p></div>
+    <div class="card card--accent"><h4>Cost at scale</h4>
       <p class="small">Two hundred thousand documents through a paid interface is a budget line.
-      On a cluster you already fund, it is a queue.</p></div>
-    <div class="card card--accent"><h4>Adaptation</h4>
-      <p class="small">Fine-tuning a model on <em>your</em> period, language, or notation — which no
-      commercial provider will ever do for you.</p></div>
+      Design workflows that stay narrow and verifiable before you scale them.</p></div>
   </div>
   <aside class="notes">
-    <p>Reproducibility is the argument that resonates most with a doctoral audience. A model that
-    silently changed under you invalidates a comparison you made six months ago.</p>
-  </aside>
-</section>
-
-<section>
-  <span class="eyebrow">Coming next</span>
-  <h2>Sapienza's own machines</h2>
-  <div class="card card--dark mt">
-    <p class="small" style="margin:0">The final part of this module covers the University's high-performance
-    computing resources: how to get access, how work is organised and queued, and — realistically —
-    which models can be run, adapted, or trained with what is available.</p>
-  </div>
-  <p class="mt2">Everything you learned today transfers directly. The prompts are the same.
-  The playbook is the same. <b>What changes is whose computer it runs on, and therefore what data
-  you are allowed to put on it.</b></p>
-  <p class="muted small"><span class="fill">[HPC section — to be added]</span></p>
-  <aside class="notes">
-    <p>Placeholder slide. The ~20 HPC slides slot in here, after this bridge.</p>
-    <p>The framing to preserve: HPC is not a different subject, it is the same subject with the
-    confidentiality and reproducibility constraints removed.</p>
+    <p>Reproducibility is the argument that resonates most with a doctoral audience. Do not open a
+    follow-on infrastructure session — close into the playbook and next actions instead.</p>
   </aside>
 </section>
 
@@ -2368,8 +2540,8 @@ least confident about, with your reasons.
       <p class="small">Build one prompt you use every week and refine it properly. That single artefact
       is worth more than fifty tools you tried once.</p></div>
     <div class="card"><h4>This year</h4>
-      <p class="small">Bring a real problem to the HPC session. The gap between a demo and a research
-      instrument is mostly persistence.</p></div>
+      <p class="small">Run one real literature or corpus task in an agentic IDE or coding agent —
+      with gates, provenance, and rows you personally verified.</p></div>
   </div>
   <aside class="notes"><p>Concrete next actions stop the day evaporating by Thursday.</p></aside>
 </section>
@@ -2404,11 +2576,11 @@ least confident about, with your reasons.
     <div>
       <p class="xs" style="letter-spacing:.09em;font-weight:700;color:var(--teal);margin:0 0 .3em">
         AFTERNOON &nbsp;·&nbsp; WHAT YOU MAKE IT <em>DO</em></p>
-      <ol class="steps" style="font-size:.62em;counter-reset:s 4">
+      <ol class="steps" style="font-size:.58em;counter-reset:s 4">
         <li><b>Chatbot.</b> There is no conversation — only a transcript, resent in full every turn.</li>
         <li><b>Prompting.</b> Role, material, task, form, escape hatch. Iterate on the prompt, never the output.</li>
         <li><b>Grounding and RAG.</b> Search first, then answer — "what does this passage say?" replaces "what do you remember?"</li>
-        <li><b>Agents.</b> The same machine in a loop, with tools. For narrow, repetitive, verifiable work.</li>
+        <li><b>Agents.</b> The same machine in a loop, with tools — then research workflows: plan, tool use, verify, iterate.</li>
       </ol>
     </div>
   </div>
