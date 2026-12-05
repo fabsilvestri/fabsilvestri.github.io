@@ -50,6 +50,11 @@ services:
         role: Co-Chair
         detail: Ph.D. Symposium.
       - year: 2026
+        title: "ACM WSDM 2026"
+        role: "Best Paper Award Co-Chair"
+        detail: "Boise, Idaho, USA."
+        url: "https://wsdm-conference.org/2026/index.php/organizers/"
+      - year: 2026
         title: ECML PKDD 2026
         role: Track Chair
         detail: Industry track.
@@ -81,6 +86,11 @@ services:
         role: Chair
         detail: Industry Day chair (with Roi Blanco).
         url: https://www.ecir2021.eu/call-for-industry-day-presentations/
+      - year: 2019
+        title: "The Web Conference 2019"
+        role: "Demo Co-Chair"
+        detail: "With Amin Mantrach. San Francisco, California, USA."
+        url: "https://archives.iw3c2.org/www2019/about/"
       - year: 2018
         title: TheWebConf 2018
         role: Track Chair
@@ -97,6 +107,11 @@ services:
         role: Associate PC Chair
         detail: Information Retrieval area.
       - year: 2013
+        title: "ACM WSDM 2013"
+        role: "Doctoral Consortium Co-Chair"
+        detail: "With Ricardo Baeza-Yates. Rome, Italy."
+        url: "https://sigir.org/files/reports/sigir-notes-2012.pdf#page=6"
+      - year: 2013
         title: AIRS 2013
         role: PC Co-Chair
       - year: 2011
@@ -108,8 +123,21 @@ services:
         role: PC Chair
         detail: Information Retrieval and Databases track.
       - year: 2007
+        title: "LSDS-IR 2007 at ACM SIGIR"
+        role: "Workshop Co-Organizer"
+        detail: "First Workshop on Large-Scale Distributed Systems for Information Retrieval. Amsterdam, Netherlands."
+        url: "https://www.sigir.org/sigir2007/workshops.html"
+      - year: 2007
         title: INFOSCALE 2007
         role: PC Chair
+
+  - group: Advisory Boards
+    items:
+      - year: 2024
+        title: "Learning on Graphs 2024 Italy Meetup"
+        role: "Advisory Board Member"
+        detail: "University of Siena, Italy, 4–6 December 2024."
+        url: "https://www.unisi.it/sites/default/files/allegatiparagrafo/Locandina%20LOG24%20%283%29-1.pdf"
 
   - group: Program Committees
     note: >-

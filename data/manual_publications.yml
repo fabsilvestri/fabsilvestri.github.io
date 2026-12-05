@@ -260,6 +260,13 @@ additions:
     citations: 4
 
 overrides:
+  "doi/10.1007/978-3-032-40774-0_20":
+    title: "Cross-Document Neural Re-ranking via Query-Induced Subgraphs"
+    # Springer cites this chapter as 2027; first online and venue are 2026.
+    year: 2027
+    venue_short: AIxIA
+    abbrev: aixia
+
 
   # AISTATS 2026. OpenAlex resolves the venue correctly but its only
   # location is a HAL mirror, so the publisher link it reports is

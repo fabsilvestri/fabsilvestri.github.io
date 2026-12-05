@@ -29,6 +29,7 @@
     "misc": 29
   },
   "years": [
+    2027,
     2026,
     2025,
     2024,
@@ -110,6 +111,29 @@
     }
   ],
   "publications": [
+    {
+      "key": "doi/10.1007/978-3-032-40774-0_20",
+      "title": "Cross-Document Neural Re-ranking via Query-Induced Subgraphs",
+      "authors": [
+        "A. Giuseppe Di Francesco",
+        "C. Giannetti",
+        "F. Siciliano",
+        "N. Tonellotto",
+        "F. Silvestri"
+      ],
+      "year": 2027,
+      "venue": "AIxIA 2026 – Advances in Artificial Intelligence",
+      "venue_short": "AIxIA",
+      "abbrev": "aixia",
+      "url": "https://doi.org/10.1007/978-3-032-40774-0_20",
+      "url_publisher": "https://doi.org/10.1007/978-3-032-40774-0_20",
+      "url_arxiv": "https://arxiv.org/abs/2406.11720",
+      "type": "other_conf",
+      "topics": [
+        "ir"
+      ],
+      "citations": 0
+    },
     {
       "key": "doi/10.18653/v1/2026.findings-acl.2145",
       "title": "Attention Sinks in Diffusion Language Models",
@@ -799,29 +823,6 @@
         "agents"
       ],
       "citations": 1
-    },
-    {
-      "key": "doi/10.1007/978-3-032-40774-0_20",
-      "title": "Cross-Document Neural Re-ranking via Query-Induced Subgraphs",
-      "authors": [
-        "A. Giuseppe Di Francesco",
-        "C. Giannetti",
-        "F. Siciliano",
-        "N. Tonellotto",
-        "F. Silvestri"
-      ],
-      "year": 2026,
-      "venue": "AIxIA 2026 – Advances in Artificial Intelligence",
-      "venue_short": "AAAI",
-      "abbrev": "",
-      "url": "https://doi.org/10.1007/978-3-032-40774-0_20",
-      "url_publisher": "https://doi.org/10.1007/978-3-032-40774-0_20",
-      "url_arxiv": "https://arxiv.org/abs/2406.11720",
-      "type": "other_conf",
-      "topics": [
-        "ir"
-      ],
-      "citations": 0
     },
     {
       "key": "doi/10.1145/3806096.3862349",
@@ -6240,7 +6241,7 @@
       "year": 2026,
       "title": "L’evoluzione dell’AI: scenari e impatti",
       "venue": "Innovazione e IA: Nuove regole, nuove opportunità — Fondazione Luigi Einaudi, Palazzo San Macuto, 4 November 2026",
-      "role": "Keynote",
+      "role": "Opening keynote",
       "location": "Rome, Italy",
       "url": "https://www.fondazioneluigieinaudi.it/innovazione-e-ia-nuove-regole-nuove-opportunita/"
     },
@@ -6486,11 +6487,35 @@
     },
     {
       "year": 2009,
+      "title": "Web Query Log Mining",
+      "venue": "ACM SIGIR 2009, with Ricardo Baeza-Yates and Raffaele Perego",
+      "role": "Tutorial",
+      "location": "Boston, MA, USA",
+      "url": "https://sigir.org/sigir2009/Program/tutorials.html"
+    },
+    {
+      "year": 2009,
+      "title": "Query Log Mining",
+      "venue": "18th International World Wide Web Conference (WWW 2009), with Ricardo Baeza-Yates",
+      "role": "Tutorial",
+      "location": "Madrid, Spain",
+      "url": "https://www.ra.ethz.ch/CDstore/www2009/www2009.org/tutorials.html"
+    },
+    {
+      "year": 2009,
       "title": "Query Recommender Systems",
       "venue": "USI — Università della Svizzera Italiana",
       "role": "Distinguished Speech",
       "location": "Lugano, Switzerland",
       "url": ""
+    },
+    {
+      "year": 2008,
+      "title": "Past Searches Teach Everything: Including the Future!",
+      "venue": "Latin American Web Conference (LA-WEB 2008)",
+      "role": "Keynote",
+      "location": "Vila Velha, Brazil",
+      "url": "https://www.videolectures.net/events/qlm09_madrid"
     },
     {
       "year": 2008,
@@ -6639,6 +6664,13 @@
           "url": ""
         },
         {
+          "title": "ACM WSDM 2026",
+          "role": "Best Paper Award Co-Chair",
+          "detail": "Boise, Idaho, USA.",
+          "year": 2026,
+          "url": "https://wsdm-conference.org/2026/index.php/organizers/"
+        },
+        {
           "title": "ECML PKDD 2026",
           "role": "Track Chair",
           "detail": "Industry track.",
@@ -6695,6 +6727,13 @@
           "url": "https://www.ecir2021.eu/call-for-industry-day-presentations/"
         },
         {
+          "title": "The Web Conference 2019",
+          "role": "Demo Co-Chair",
+          "detail": "With Amin Mantrach. San Francisco, California, USA.",
+          "year": 2019,
+          "url": "https://archives.iw3c2.org/www2019/about/"
+        },
+        {
           "title": "TheWebConf 2018",
           "role": "Track Chair",
           "detail": "Search track.",
@@ -6723,6 +6762,13 @@
           "url": ""
         },
         {
+          "title": "ACM WSDM 2013",
+          "role": "Doctoral Consortium Co-Chair",
+          "detail": "With Ricardo Baeza-Yates. Rome, Italy.",
+          "year": 2013,
+          "url": "https://sigir.org/files/reports/sigir-notes-2012.pdf#page=6"
+        },
+        {
           "title": "AIRS 2013",
           "role": "PC Co-Chair",
           "detail": "",
@@ -6744,11 +6790,31 @@
           "url": ""
         },
         {
+          "title": "LSDS-IR 2007 at ACM SIGIR",
+          "role": "Workshop Co-Organizer",
+          "detail": "First Workshop on Large-Scale Distributed Systems for Information Retrieval. Amsterdam, Netherlands.",
+          "year": 2007,
+          "url": "https://www.sigir.org/sigir2007/workshops.html"
+        },
+        {
           "title": "INFOSCALE 2007",
           "role": "PC Chair",
           "detail": "",
           "year": 2007,
           "url": ""
+        }
+      ]
+    },
+    {
+      "group": "Advisory Boards",
+      "note": "",
+      "items": [
+        {
+          "title": "Learning on Graphs 2024 Italy Meetup",
+          "role": "Advisory Board Member",
+          "detail": "University of Siena, Italy, 4–6 December 2024.",
+          "year": 2024,
+          "url": "https://www.unisi.it/sites/default/files/allegatiparagrafo/Locandina%20LOG24%20%283%29-1.pdf"
         }
       ]
     },

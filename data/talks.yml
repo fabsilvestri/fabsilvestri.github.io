@@ -14,7 +14,7 @@ talks:
   - year: 2026
     title: "L’evoluzione dell’AI: scenari e impatti"
     venue: "Innovazione e IA: Nuove regole, nuove opportunità — Fondazione Luigi Einaudi, Palazzo San Macuto, 4 November 2026"
-    role: Keynote
+    role: Opening keynote
     location: Rome, Italy
     url: https://www.fondazioneluigieinaudi.it/innovazione-e-ia-nuove-regole-nuove-opportunita/
 
@@ -210,10 +210,31 @@ talks:
     location: Warsaw, Poland
 
   - year: 2009
+    title: "Web Query Log Mining"
+    venue: "ACM SIGIR 2009, with Ricardo Baeza-Yates and Raffaele Perego"
+    role: "Tutorial"
+    location: "Boston, MA, USA"
+    url: "https://sigir.org/sigir2009/Program/tutorials.html"
+
+  - year: 2009
+    title: "Query Log Mining"
+    venue: "18th International World Wide Web Conference (WWW 2009), with Ricardo Baeza-Yates"
+    role: "Tutorial"
+    location: "Madrid, Spain"
+    url: "https://www.ra.ethz.ch/CDstore/www2009/www2009.org/tutorials.html"
+
+  - year: 2009
     title: "Query Recommender Systems"
     venue: USI — Università della Svizzera Italiana
     role: Distinguished Speech
     location: Lugano, Switzerland
+
+  - year: 2008
+    title: "Past Searches Teach Everything: Including the Future!"
+    venue: "Latin American Web Conference (LA-WEB 2008)"
+    role: "Keynote"
+    location: "Vila Velha, Brazil"
+    url: "https://www.videolectures.net/events/qlm09_madrid"
 
   - year: 2008
     title: "Collection Prioritization and Incremental Caching"
