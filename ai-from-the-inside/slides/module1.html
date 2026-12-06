@@ -938,6 +938,7 @@ body.notes-open .deck-footer { right: calc(30vw + 26px); }
 .reveal .slides > section.text-harmony--prose > aside.notes {
   display: none !important;
 }
+/* Shared rectangular prose column (fixed width → even wraps) */
 .reveal .slides > section.text-harmony--prose > .eyebrow,
 .reveal .slides > section.text-harmony--prose > h1,
 .reveal .slides > section.text-harmony--prose > h2,
@@ -946,44 +947,52 @@ body.notes-open .deck-footer { right: calc(30vw + 26px); }
 .reveal .slides > section.text-harmony--prose > .body,
 .reveal .slides > section.text-harmony--prose > .muted {
   align-self: center;
-  text-align: center !important;
+  box-sizing: border-box;
+  width: min(20.5em, 88%);
+  max-width: 20.5em;
   margin-left: auto;
   margin-right: auto;
 }
 .reveal .slides > section.text-harmony--prose .eyebrow {
   margin-top: 0;
-  margin-bottom: 0;
+  margin-bottom: 0.2em;
   font-size: 20px;
   letter-spacing: 0.02em;
   color: var(--bordeaux);
   font-weight: 600;
+  text-align: center !important;
 }
 .reveal .slides > section.text-harmony--prose .lede {
-  font-size: 2.15em;
-  line-height: 1.15;
-  max-width: 17em;
-  margin-top: 0;
-  margin-bottom: 0;
-  text-wrap: balance;
-}
-.reveal .slides > section.text-harmony--prose .body {
-  font-size: 1.18em;
-  line-height: 1.4;
-  max-width: 28em;
+  font-size: 2.0em;
+  line-height: 1.28;
   margin-top: 0;
   margin-bottom: 0;
   text-align: justify !important;
   text-align-last: center;
+  text-wrap: pretty;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+.reveal .slides > section.text-harmony--prose .body,
+.reveal .slides > section.text-harmony--prose > p.muted,
+.reveal .slides > section.text-harmony--prose > .muted {
+  font-size: 1.1em;
+  line-height: 1.42;
+  margin-top: 0.45em;
+  margin-bottom: 0;
+  text-align: justify !important;
+  text-align-last: center;
+  text-wrap: pretty;
   hyphens: auto;
   color: var(--ink-soft);
 }
 .reveal .slides > section.text-harmony--prose .body.close {
   color: var(--ink);
-  font-size: 1.22em;
-  line-height: 1.36;
-  max-width: 28em;
-  text-wrap: balance;
-  text-align: center !important;
+  font-size: 1.16em;
+  line-height: 1.38;
+  text-align: justify !important;
+  text-align-last: center;
+  text-wrap: pretty;
 }
 .reveal .slides > section.text-harmony--prose .body b,
 .reveal .slides > section.text-harmony--prose .body strong {
@@ -992,8 +1001,12 @@ body.notes-open .deck-footer { right: calc(30vw + 26px); }
 }
 .reveal .slides > section.text-harmony--prose.statement--dark .lede,
 .reveal .slides > section.text-harmony--prose.statement--dark .eyebrow {
-  text-align: center !important;
   color: var(--bordeaux) !important;
+}
+/* Keep short one-liners from looking sparse: still a full-width column */
+.reveal .slides > section.text-harmony--prose > h2 {
+  text-align: center !important;
+  text-wrap: balance;
 }
 
 
@@ -1034,8 +1047,7 @@ body.notes-open .deck-footer { right: calc(30vw + 26px); }
 </section>
 <section class="vc text-harmony text-harmony--prose">
 <span class="eyebrow">The promise</span>
-<p class="lede">By the end of today you will have built a working
- <span class="accent">research assistant</span> that reads your documents and answers questions about them.</p>
+<p class="lede">By the end of today you will have built a working <span class="accent">research assistant</span> that reads your documents and answers questions about them.</p>
 <p class="lede lede--sm mt2">You will not write a single line of code.</p>
 <aside class="notes">
 <p>Pause after the second line. Let it land. Some people will not believe it.</p>
@@ -1043,9 +1055,7 @@ body.notes-open .deck-footer { right: calc(30vw + 26px); }
 </aside>
 </section>
 <section class="statement statement--dark vc t-center text-harmony text-harmony--prose">
-<p class="lede">You will describe what you want.<br/>
- The machine will write the program.<br/>
-<span class="gold">Your job is to know what to ask for, <br/>and to know when the answer is wrong.</span></p>
+<p class="lede">You will describe what you want. The machine will write the program. <span class="gold">Your job is to know what to ask for, and to know when the answer is wrong.</span></p>
 <aside class="notes">
 <p>This is the thesis of the entire course. Everything else is detail.</p>
 <p>The scarce skill in 2026 is not typing code. It is <b>specifying</b> and <b>verifying</b>.
@@ -1080,10 +1090,8 @@ body.notes-open .deck-footer { right: calc(30vw + 26px); }
 </section>
 <section class="vc text-harmony text-harmony--prose">
 <span class="eyebrow">But there is a catch</span>
-<p class="lede">You cannot ask for what you cannot imagine,<br/>
- and you cannot catch a lie you don't know is possible.</p>
-<p class="muted mt2" style="max-width:26em">That is why the morning is about how these systems work, not for its own sake, but because every failure you will meet this afternoon
- has a cause you will have already seen.</p>
+<p class="lede">You cannot ask for what you cannot imagine, and you cannot catch a lie you don't know is possible.</p>
+<p class="muted mt2" style="max-width:26em">That is why the morning is about how these systems work, not for its own sake, but because every failure you will meet this afternoon has a cause you will have already seen.</p>
 <aside class="notes">
 <p>This slide justifies Module 1's existence to an audience impatient to "just use the tool".</p>
 <p>Concretely promise: "Every weird thing the AI does today, I will have already told you why."</p>
@@ -1152,9 +1160,7 @@ body.notes-open .deck-footer { right: calc(30vw + 26px); }
 </section>
 <section class="statement vc text-harmony text-harmony--prose">
 <span class="eyebrow">Hold on to this</span>
-<p class="lede">Everything you will use today, <br/>every chatbot, every assistant, every "AI", <br/>
- is a machine that guesses <span class="accent">the next fragment of text</span>, over and over,
- wrapped in a loop.</p>
+<p class="lede">Everything you will use today, every chatbot, every assistant, every so-called AI, is a machine that guesses <span class="accent">the next fragment of text</span>, over and over, wrapped in a loop.</p>
 <p class="muted mt2">If that sounds too simple to be true, good. Let's spend three hours earning it.</p>
 <aside class="notes">
 <p>Plant the flag. You will return to this sentence at 11:55 and it will mean something completely
@@ -1172,10 +1178,8 @@ body.notes-open .deck-footer { right: calc(30vw + 26px); }
 </section>
 <section class="vc text-harmony text-harmony--prose">
 <span class="eyebrow">A word of warning about the word</span>
-<p class="lede">"Artificial intelligence" has meant something different
- in every decade since <span class="accent">1956</span>.</p>
-<p class="muted mt2" style="max-width:26em">Chess engines were AI. Then they were "just search".
- Spam filters were AI. Then they were "just statistics". Whatever works stops being called AI.</p>
+<p class="lede">"Artificial intelligence" has meant something different in every decade since <span class="accent">1956</span>.</p>
+<p class="muted mt2" style="max-width:26em">Chess engines were AI. Then they were "just search". Spam filters were AI. Then they were "just statistics". Whatever works stops being called AI.</p>
 <p class="caption">This is sometimes called the "AI effect": AI is, by definition, the part we haven't demystified yet. Today we demystify some of it.</p>
 <aside class="notes">
 <p>Useful because it lowers the temperature. The students who are intimidated by the term are
@@ -1191,8 +1195,7 @@ body.notes-open .deck-footer { right: calc(30vw + 26px); }
 <p class="lede">A working definition</p>
 <blockquote class="mt">A system is doing "AI" when it produces useful behaviour that nobody
  explicitly programmed, because it derived that behaviour from data.</blockquote>
-<p class="muted mt2">Not a philosophical claim, an engineering one. It is about where the
- behaviour came from: derived from data, rather than written down by a person.</p>
+<p class="muted mt2">Not a philosophical claim, an engineering one. It is about where the behaviour came from: derived from data, rather than written down by a person.</p>
 <aside class="notes">
 <p>Say the key phrase twice, slowly: <b>"nobody explicitly programmed it"</b>. On a call, repetition is what a whiteboard would have done for you.</p>
 <p>This definition is about provenance, and that is all the work we need it to do. It lets us
@@ -1262,18 +1265,15 @@ body.notes-open .deck-footer { right: calc(30vw + 26px); }
 </section>
 <section class="failure vc text-harmony text-harmony--prose">
 <span class="eyebrow">The pattern</span>
-<p class="lede">Every rule you add fixes one case and breaks two others.<br/>
- The exception list grows faster than the rule list.</p>
-<p class="muted mt2">This is not a failure of effort. For anything involving human meaning,
- the rules genuinely do not exist in a writable form.</p>
+<p class="lede">Every rule you add fixes one case and breaks two others. The exception list grows faster than the rule list.</p>
+<p class="muted mt2">This is not a failure of effort. For anything involving human meaning, the rules genuinely do not exist in a writable form.</p>
 <aside class="notes">
 <p>The 1970s-80s "expert systems" era is the historical proof: enormous investment, thousands of
  hand-written rules, and systems that were brittle the moment they met the real world.</p>
 </aside>
 </section>
 <section class="statement statement--dark vc t-center text-harmony text-harmony--prose">
-<p class="lede">So stop writing rules.<br/>
-<span class="gold">Collect examples instead,<br/>and let the machine find the rule.</span></p>
+<p class="lede">So stop writing rules. <span class="gold">Collect examples instead, and let the machine find the rule.</span></p>
 <aside class="notes"><p>The turn. Say it as a relief, not a technicality.</p></aside>
 </section>
 <section class="vc text-harmony text-harmony--bullets">
@@ -1341,8 +1341,7 @@ body.notes-open .deck-footer { right: calc(30vw + 26px); }
 <section class="statement vc text-harmony text-harmony--prose">
 <span class="eyebrow">Section 1 · what to carry forward</span>
 <div class="takeaway"><span class="lbl">Takeaway</span>
-<p style="margin:0">If you can write the rule, write the rule. Use machine learning only when the
- rule cannot be written, which, for anything involving human meaning, is almost always.</p></div>
+<p style="margin:0">If you can write the rule, write the rule. Use machine learning only when the rule cannot be written, which, for anything involving human meaning, is almost always.</p></div>
 <p class="muted mt2 small">Playbook line 1: <em>"Before reaching for AI, ask whether a rule would do."</em></p>
 <aside class="notes"><p>Each section ends with one playbook line. By 17:00 they will have about a dozen.</p></aside>
 </section>
@@ -1376,8 +1375,7 @@ body.notes-open .deck-footer { right: calc(30vw + 26px); }
 </section>
 <section class="statement vc text-harmony text-harmony--prose">
 <span class="eyebrow">① Data</span>
-<p class="lede">A dataset is a table where somebody
- <span class="accent">already wrote down the answer.</span></p>
+<p class="lede">A dataset is a table where somebody <span class="accent">already wrote down the answer.</span></p>
 <p class="muted mt2">That "somebody" is a person. Remember them, we come back to them in four slides.</p>
 <aside class="notes"><p>Foreshadowing the labelling-is-a-human-judgement slide. Don't explain yet.</p></aside>
 </section>
@@ -1444,8 +1442,7 @@ body.notes-open .deck-footer { right: calc(30vw + 26px); }
 </aside>
 </section>
 <section class="statement statement--dark vc t-center text-harmony text-harmony--prose">
-<p class="lede">A model cannot be fairer,<br/>broader, or more current<br/>
-<span class="gold">than the table it was trained on.</span></p>
+<p class="lede">A model cannot be fairer, broader, or more current <span class="gold">than the table it was trained on.</span></p>
 <p class="muted mt2">No amount of computing power fixes a missing column.</p>
 <aside class="notes"><p>If they remember one sentence from section 2, make it this one.</p></aside>
 </section>
@@ -1481,8 +1478,7 @@ body.notes-open .deck-footer { right: calc(30vw + 26px); }
 </section>
 <section class="statement vc text-harmony text-harmony--prose">
 <span class="eyebrow">② Training · the deflating truth</span>
-<p class="lede">"The model" is nothing but<br/>
-<span class="accent">the final positions of the dials.</span></p>
+<p class="lede">"The model" is nothing but <span class="accent">the final positions of the dials.</span></p>
 <p class="muted mt2">A large file full of numbers. No rules, no facts, no sentences stored anywhere, just settings that happen to produce useful behaviour.</p>
 <aside class="notes">
 <p>This is the mental image that makes hallucination inevitable rather than surprising.
@@ -1690,10 +1686,8 @@ body.notes-open .deck-footer { right: calc(30vw + 26px); }
 <section class="statement vc text-harmony text-harmony--prose">
 <span class="eyebrow">Section 2 · what to carry forward</span>
 <div class="takeaway"><span class="lbl">Takeaway</span>
-<p style="margin:0">Data is a human artefact with human limits. Training is dumb repetition at
- vast scale. Evaluation is only honest on data the machine has never seen.</p></div>
-<p class="muted mt2 small">Playbook line 3: <em>"Never accept an accuracy number without the baseline
- and the failure cases."</em></p>
+<p style="margin:0">Data is a human artefact with human limits. Training is dumb repetition at vast scale. Evaluation is only honest on data the machine has never seen.</p></div>
+<p class="muted mt2 small">Playbook line 3: <em>"Never accept an accuracy number without the baseline and the failure cases."</em></p>
 <aside class="notes"><p>Then straight into Exercise 1, they are ready to see this happen for real.</p></aside>
 </section>
 
@@ -1808,9 +1802,8 @@ AVERAGE training and test accuracy, with the baseline.
 </section>
 <section class="vc text-harmony text-harmony--prose">
 <span class="eyebrow">First, a warning about a word</span>
-<p class="lede">"Neural network" is a<br/><span class="accent">sixty-year-old metaphor</span><br/>that has long since outlived its accuracy.</p>
-<p class="muted mt2" style="max-width:26em">These systems were loosely inspired by neurons in the 1950s.
- They are not models of the brain, they are not how you think, and no neuroscientist would recognise them.</p>
+<p class="lede">"Neural network" is a <span class="accent">sixty-year-old metaphor</span> that has long since outlived its accuracy.</p>
+<p class="muted mt2" style="max-width:26em">These systems were loosely inspired by neurons in the 1950s. They are not models of the brain, they are not how you think, and no neuroscientist would recognise them.</p>
 <p class="caption">Keep this in mind whenever you read that an AI system "thinks like a human". It does not.</p>
 <aside class="notes">
 <p>Important for a humanities audience who will meet a lot of loose brain talk in the press.</p>
@@ -1865,10 +1858,8 @@ AVERAGE training and test accuracy, with the baseline.
 <span class="eyebrow">Architecture 2 · the problem</span>
 <h2>An image is a million numbers with no meaning</h2>
 <p class="lede lede--sm mt">Pixel 400,318 is dark grey. So what?</p>
-<p class="mt">Meaning in an image lives in <b>local arrangement</b>: this dark pixel next to that light one
- makes an edge; these edges together make a curve; these curves make an eye.</p>
-<p class="muted mt small">And it must work wherever the thing appears. A face in the top-left corner
- is still a face. A feed-forward network has to learn "face" separately for every possible position, hopeless.</p>
+<p class="mt">Meaning in an image lives in <b>local arrangement</b>: this dark pixel next to that light one makes an edge; these edges together make a curve; these curves make an eye.</p>
+<p class="muted mt small">And it must work wherever the thing appears. A face in the top-left corner is still a face. A feed-forward network has to learn "face" separately for every possible position, hopeless.</p>
 <aside class="notes">
 <p>This is the invariance problem, stated without the word. It is genuinely the key insight
  behind convolutional networks.</p>
@@ -2216,17 +2207,14 @@ noisy, and how many points each one dropped.
 </aside>
 </section>
 <section class="statement statement--dark vc t-center text-harmony text-harmony--prose">
-<p class="lede">Two walls:<br/>
-<span class="gold">it forgets what is far away,<br/>and it cannot be made bigger.</span></p>
+<p class="lede">Two walls: <span class="gold">it forgets what is far away, and it cannot be made bigger.</span></p>
 <p class="muted mt2">In 2017 one architecture knocked down both at once.</p>
 <aside class="notes"><p>Cliffhanger into the break, or straight into section 4 if you are on time.</p></aside>
 </section>
 <section class="statement vc text-harmony text-harmony--prose">
 <span class="eyebrow">Section 3 · what to carry forward</span>
 <div class="takeaway"><span class="lbl">Takeaway</span>
-<p style="margin:0">Each architecture is a bet about the <b>shape</b> of the data: fixed-size (feed-forward),
- spatial (CNN), sequential (RNN). And each learns whatever shortcut works, including ones you would
- never accept if you could see them.</p></div>
+<p style="margin:0">Each architecture is a bet about the <b>shape</b> of the data: fixed-size (feed-forward), spatial (CNN), sequential (RNN). And each learns whatever shortcut works, including ones you would never accept if you could see them.</p></div>
 <p class="muted mt2 small">Playbook line 5: <em>"When a model performs suspiciously well, look for the shortcut before celebrating."</em></p>
 <aside class="notes"><p>Break here, 15 minutes. Announce the exact return time and hold to it.</p></aside>
 </section>
@@ -2243,10 +2231,9 @@ noisy, and how many points each one dropped.
 </section>
 <section class="vc text-harmony text-harmony--prose">
 <span class="eyebrow">2017</span>
-<p class="lede">A paper with an arrogant title<br/>and, as it turned out, an accurate one.</p>
+<p class="lede">A paper with an arrogant title and, as it turned out, an accurate one.</p>
 <blockquote class="mt2">"Attention Is All You Need"<cite>Vaswani et al., 2017, the paper that every system in this course descends from</cite></blockquote>
-<p class="muted mt">Its proposal: throw away the sequential reading entirely.
- Let every word look at every other word, all at once.</p>
+<p class="muted mt">Its proposal: throw away the sequential reading entirely. Let every word look at every other word, all at once.</p>
 <aside class="notes">
 <p>Worth naming: this came out of Google, was aimed at machine translation, and nobody involved
  predicted ChatGPT. Useful antidote to narratives of inevitability.</p>
@@ -2440,8 +2427,7 @@ noisy, and how many points each one dropped.
 </section>
 <section class="statement statement--dark vc t-center text-harmony text-harmony--prose">
 <span class="eyebrow">Now, the training objective</span>
-<p class="lede">Take a piece of text.<br/>Hide the last token.<br/>
-<span class="gold">Guess it.</span></p>
+<p class="lede">Take a piece of text. Hide the last token. <span class="gold">Guess it.</span></p>
 <p class="muted mt2">Repeat approximately a trillion times.</p>
 <aside class="notes">
 <p>Deliver this slowly, then stop talking for three full seconds. Most people expect something
@@ -2464,11 +2450,8 @@ noisy, and how many points each one dropped.
 </section>
 <section class="statement vc text-harmony text-harmony--prose">
 <span class="eyebrow">Say it plainly</span>
-<p class="lede">That is the whole trick.<br/>
-<span class="accent">There is no other mechanism.</span></p>
-<p class="muted mt2">Everything else, answering questions, writing code, translating, summarising,
- reasoning step by step, is this one operation, repeated, on text that was arranged to make the
- useful continuation the likely one.</p>
+<p class="lede">That is the whole trick. <span class="accent">There is no other mechanism.</span></p>
+<p class="muted mt2">Everything else, answering questions, writing code, translating, summarising, reasoning step by step, is this one operation, repeated, on text that was arranged to make the useful continuation the likely one.</p>
 <aside class="notes">
 <p>Pause. Take questions. This is where the disbelief surfaces, and it is worth spending two minutes on.</p>
 <p>The honest caveat if pressed: instruction tuning and RLHF shape <em>which</em> continuations are
@@ -2727,8 +2710,7 @@ noisy, and how many points each one dropped.
 <section class="failure vc text-harmony text-harmony--prose">
 <span class="eyebrow">The one you came for</span>
 <h1 style="font-size:2.1em">Hallucination</h1>
-<p class="lede lede--sm mt">Not a bug. Not a glitch. Not something the next version fixes.
- <span class="gold">A direct consequence of everything on the last ten slides.</span></p>
+<p class="lede lede--sm mt">Not a bug. Not a glitch. Not something the next version fixes. <span class="gold">A direct consequence of everything on the last ten slides.</span></p>
 <aside class="notes"><p>Slow right down. This is the most consequential five minutes of the morning for their research practice.</p></aside>
 </section>
 <section class="failure vc text-harmony text-harmony--bullets">
@@ -2784,8 +2766,7 @@ noisy, and how many points each one dropped.
  The afternoon is entirely about moving work from the left column to the right.</p>
 </aside></section>
 <section class="statement statement--dark vc t-center text-harmony text-harmony--prose">
-<p class="lede">Give it the material.<br/>
-<span class="gold">Ask it to transform, not to remember.</span></p>
+<p class="lede">Give it the material. <span class="gold">Ask it to transform, not to remember.</span></p>
 <p class="muted mt2">That single habit removes most of the risk and keeps almost all of the value.</p>
 <aside class="notes"><p>Playbook line 6, and the design principle behind the whole afternoon.</p></aside>
 </section>
