@@ -231,37 +231,42 @@ footer, header, hgroup, main, menu, nav, section {
    ============================================================ */
 .reveal-viewport, body { background: var(--paper); }
 
+/* Never full-slide red/bordeaux — all frames sit on white paper */
 body.bg-paper    { --accent: var(--bordeaux); background: #FFFFFF; }
 body.bg-title    { --accent: var(--bordeaux); background: #FFFFFF; }
-body.bg-divider  { --accent: #FFFFFF; background: var(--bordeaux); }
+body.bg-divider  { --accent: var(--bordeaux); background: #FFFFFF; }
 body.bg-exercise { --accent: var(--teal-d); background: #FFFFFF; }
 body.bg-failure  { --accent: var(--alert); background: #FFFFFF; }
-body.bg-dark     { --accent: #FFFFFF; background: var(--bordeaux); }
+body.bg-dark     { --accent: var(--bordeaux); background: #FFFFFF; }
 
-/* thin institutional top rule on content slides (not chapter/title) */
+/* thin institutional top rule on all content slides */
 #accent-band {
   position: fixed; top: 0; left: 0; right: 0; height: 0;
   background: transparent; z-index: 45;
 }
 body.bg-paper #accent-band,
+body.bg-title #accent-band,
+body.bg-divider #accent-band,
+body.bg-dark #accent-band,
 body.bg-exercise #accent-band,
 body.bg-failure #accent-band {
   height: 4px;
   background: var(--bordeaux);
 }
 
-/* ---------- title slide — split diagonal like \titlebackground* ---------- */
+/* ---------- title / cover — white paper, Sapienza accents (no red panel) ---------- */
 section.title {
   position: relative;
-  padding-right: 38% !important;
+  padding-right: 6% !important;
 }
 section.title::after {
+  /* thin accent rail instead of full burgundy panel */
   content: "";
   position: absolute;
-  top: -40px; right: -8%; bottom: -50px;
-  width: 46%;
+  top: -40px; right: 0; bottom: -50px;
+  width: 10px;
   background: var(--bordeaux);
-  clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%);
+  clip-path: none;
   z-index: 0;
   pointer-events: none;
 }
@@ -275,52 +280,41 @@ section.title hr {
 section.title .big, section.title .small { color: var(--ink); font-weight: 400; }
 section.title .big { font-size: 1.15em; font-weight: 500; color: var(--bordeaux); }
 
-body.bg-title .logo-sapienza { opacity: 0; } /* title uses split panel; logo on right via ::before */
-section.title::before {
-  content: "";
-  position: absolute;
-  right: 4%; bottom: 8%;
-  width: 160px; height: 48px;
-  background: var(--logo-neg) center/contain no-repeat;
-  z-index: 2;
-  pointer-events: none;
-}
+/* Corner colour logo on covers (no negative mark on a red field) */
+body.bg-title .logo-sapienza { opacity: 1; }
+section.title::before { display: none; }
 
-/* ---------- chapter / divider — Beamer \begin{chapter}{maincolor} ---------- */
+/* ---------- chapter / divider — white paper, bordeaux accents ---------- */
 section.divider {
-  color: #fff !important;
+  color: var(--ink) !important;
 }
 section.divider h2,
 section.divider .lede,
-section.divider .muted,
 section.divider .big,
 section.divider .eyebrow {
-  color: #fff !important;
+  color: var(--bordeaux) !important;
+}
+section.divider .muted {
+  color: var(--ink-soft) !important;
+  opacity: 1;
 }
 section.divider .num {
   font-family: var(--sans); font-size: 4.8em; line-height: .85;
-  color: #fff; opacity: .28; font-weight: 700;
-}
-section.divider .muted { opacity: .85; }
-
-/* Burgundy slides: use negative (white) mark only — no white plate/halo */
-body.bg-divider .logo-sapienza,
-body.bg-dark .logo-sapienza {
-  background: transparent;
-  padding: 0;
-  box-shadow: none;
-  filter: none;
+  color: var(--bordeaux); opacity: .22; font-weight: 700;
 }
 
 /* ---------- statement slides ---------- */
 section.statement .lede { font-size: 1.85em; max-width: 18em; }
+/* former “dark” statements: still emphatic, now on white with bordeaux type */
 section.statement--dark,
 section.statement--dark .lede,
 section.statement--dark .eyebrow,
-section.statement--dark .muted,
 section.statement--dark .gold,
 section.statement--dark .accent {
-  color: #fff !important;
+  color: var(--bordeaux) !important;
+}
+section.statement--dark .muted {
+  color: var(--ink-soft) !important;
 }
 section.statement--dark .lede { font-weight: 700; }
 
@@ -638,8 +632,7 @@ section.failure h4 { color: var(--alert); }
   font-family: var(--sans); font-size: .68em; font-weight: 800;
   display: flex; align-items: center; justify-content: center;
 }
-body.bg-divider .steps li::before,
-body.bg-dark .steps li::before { background: #fff; color: var(--bordeaux); }
+/* steps markers stay bordeaux-on-white on all frames */
 
 .stat { text-align: center; }
 .stat .n { font-family: var(--sans); font-size: 2.5em; line-height: 1; color: var(--bordeaux); font-weight: 700; }
@@ -747,14 +740,10 @@ hr.rule { border: 0; border-top: 1px solid var(--rule); margin: .9em 0; }
   color: var(--ink-faint); z-index: 30; pointer-events: none;
   text-transform: none;
 }
-body.bg-divider .deck-footer,
-body.bg-dark .deck-footer,
-body.bg-title .deck-footer { color: rgba(255,255,255,.75); }
+/* footers stay ink-soft on white (no inverted burgundy chrome) */
 .deck-footer .rt { display: flex; gap: 1em; align-items: center; }
 .deck-footer .lf { display: flex; align-items: center; gap: .7em; }
 #sn { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ink-soft); }
-body.bg-divider #sn,
-body.bg-dark #sn { color: #fff; }
 
 .reveal .progress { color: var(--bordeaux); height: 3px; }
 
@@ -813,8 +802,6 @@ body.notes-open .deck-footer { right: calc(30vw + 26px); }
   font-size: 11px; color: var(--ink-faint); letter-spacing: .06em; z-index: 30;
   pointer-events: none; text-transform: uppercase; opacity: .5;
 }
-body.bg-divider .notes-hint,
-body.bg-dark .notes-hint { color: rgba(255,255,255,.45); }
 
 .reveal aside.notes { display: none; }
 
@@ -994,8 +981,8 @@ body.bg-dark .notes-hint { color: rgba(255,255,255,.45); }
 }
 .reveal .slides > section.text-harmony--prose.statement--dark .lede,
 .reveal .slides > section.text-harmony--prose.statement--dark .eyebrow {
-  /* keep dark-statement palette; still centered */
   text-align: center !important;
+  color: var(--bordeaux) !important;
 }
 
 
@@ -2982,7 +2969,8 @@ var BG = [
   ['statement--dark',  'bg-dark']
 ];
 var ALL_BG = BG.map(function(x) { return x[1]; }).concat(['bg-paper']);
-var DARK = { 'bg-divider': 1, 'bg-dark': 1, 'bg-title': 1 };
+/* No full-slide red fields — never swap to the negative (white) logo. */
+var DARK = { };
 /* Cap copy to painted figure height; center media-split so the *visual*
    gap below the title equals the gap above .deck-footer (outside the slide). */
 function fitMediaSplit(section) {
