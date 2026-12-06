@@ -896,15 +896,21 @@ body.notes-open .deck-footer { right: calc(30vw + 26px); }
 .reveal .slides > section.text-harmony--bullets > ul,
 .reveal .slides > section.text-harmony--bullets > ol {
   text-align: left;
-  max-width: 36em;
+  max-width: 34em;
   width: 100%;
-  margin: 0.15em 0 0;
-  font-size: 1.18em;
-  line-height: 1.38;
+  margin: 0.25em 0 0;
+  font-size: 1.12em;
+  line-height: 1.36;
+  text-wrap: pretty;
 }
 .reveal .slides > section.text-harmony--bullets > ul li,
 .reveal .slides > section.text-harmony--bullets > ol li {
-  margin: 0.32em 0;
+  margin: 0.55em 0;
+}
+.reveal .slides > section.text-harmony--bullets > ul li > b:first-child,
+.reveal .slides > section.text-harmony--bullets > ol li > b:first-child {
+  color: var(--ink);
+  font-weight: 700;
 }
 .reveal .slides > section.text-harmony--bullets > p:not(.lede):not(.body) {
   max-width: 36em;
@@ -1740,10 +1746,10 @@ body.notes-open .deck-footer { right: calc(30vw + 26px); }
 <section class="exercise vc text-harmony text-harmony--bullets">
 <h2>Four things to watch for</h2>
 <ul class="mt">
-<li><b>Is the accuracy real?.</b> Compare it to the do-nothing baseline. If they're close, your model has learned nothing.</li>
-<li><b>Are the errors sensible?.</b> Read the mistakes. Would you have got them right? Sometimes the label is simply wrong.</li>
-<li><b>Are the top words embarrassing?.</b> If the model keys on a signature, a date format, or a scanning artefact, it found a shortcut, not a concept.</li>
-<li><b>Did 20 examples nearly work?.</b> If so, your task is easier than you thought. If accuracy collapsed, you now know data volume matters.</li>
+<li><b>Is the accuracy real?</b> Compare it to the do-nothing baseline. If they're close, your model has learned nothing.</li>
+<li><b>Are the errors sensible?</b> Read the mistakes. Would you have got them right? Sometimes the label is simply wrong.</li>
+<li><b>Are the top words embarrassing?</b> If the model keys on a signature, a date format, or a scanning artefact, it found a shortcut, not a concept.</li>
+<li><b>Did 20 examples nearly work?</b> If so, your task is easier than you thought. If accuracy collapsed, you now know data volume matters.</li>
 </ul>
 <aside class="notes">
 <p>You cannot look over shoulders. Do the substitute: share your screen, run prompt 5 yourself,
@@ -1766,7 +1772,7 @@ AVERAGE training and test accuracy, with the baseline.
 <ul class="mt">
 <li><b>Training.</b> 100%. It memorised pure nonsense, perfectly.</li>
 <li><b>Test.</b> ~49%, against a ~51% baseline. It learned nothing at all.</li>
-<li><b>Why 20 times?.</b> One run has a ±4-point margin of error. Averaging is the difference between a number and a measurement.</li>
+<li><b>Why 20 times?</b> One run has a ±4-point margin of error. Averaging is the difference between a number and a measurement.</li>
 </ul>
 <aside class="notes">
 <p>If you do only one thing from this exercise on your shared screen, do this one. Run it live and let them watch the two numbers appear.</p>
@@ -1813,7 +1819,7 @@ AVERAGE training and test accuracy, with the baseline.
 <h2>One "neuron" is a weighted vote</h2>
 <ul class="mt">
 <li>It receives some numbers. It multiplies each by an importance weight. It adds them up. If the total passes a threshold, it fires. That is the entire mechanism. There is nothing else inside it.</li>
-<li><b>Is this letter angry?.</b> exclamations × 0.7 "unacceptable" × 0.9 "kind regards" × −0.4 Total above threshold → angry</li>
+<li><b>Is this letter angry?</b> exclamations × 0.7 "unacceptable" × 0.9 "kind regards" × −0.4 Total above threshold → angry</li>
 </ul>
 <p class="muted mt small">Training is nothing but finding those three numbers, 0.7, 0.9, −0.4, automatically.</p>
 <aside class="notes">
