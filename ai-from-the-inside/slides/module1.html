@@ -686,8 +686,10 @@ section.failure h4 { color: var(--alert); }
   background: #14131A;
   color: #F2EEE6;
   border-radius: 8px;
-  margin: 0.95em 0 0;            /* room for floating badge */
-  padding: 1.1em 1.2em 1.1em;
+  margin: 0.35em 0 0;
+  /* Top padding reserves space for the in-box PROMPT badge.
+     Do not use a negative-top floating badge: overflow-y:auto clips it. */
+  padding: 1.85em 1.2em 1.1em;
   font-family: var(--mono);
   font-size: 26px;
   line-height: 1.42;
@@ -698,6 +700,7 @@ section.failure h4 { color: var(--alert); }
   position: relative;
   border: 1px solid #3A3648;
   max-height: min(460px, 52vh);
+  overflow-x: hidden;
   overflow-y: auto;
   box-sizing: border-box;
   flex: 0 1 auto;
@@ -706,16 +709,28 @@ section.failure h4 { color: var(--alert); }
   max-height: min(420px, 48vh);
   font-size: 22px;
   line-height: 1.38;
-  padding: 1em 1.05em 1.05em;
-  margin: 0.95em 0 0;
+  padding: 1.75em 1.05em 1.05em;
+  margin: 0.35em 0 0;
 }
 .prompt::before {
   content: "PROMPT";
-  position: absolute; top: -.72em; left: 1em;
-  background: var(--bordeaux); color: #FFFFFF;
-  font-family: var(--sans); font-size: 14px; font-weight: 800;
-  letter-spacing: .12em; padding: .22em .7em; border-radius: 3px;
+  position: absolute;
+  top: 0.7em;
+  left: 1em;
+  background: var(--bordeaux);
+  color: #FFFFFF;
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  padding: 0.35em 0.75em;
+  border-radius: 3px;
   z-index: 2;
+  line-height: 1.35;
+  display: inline-block;
+  box-sizing: border-box;
+  overflow: visible;
+  -webkit-font-smoothing: antialiased;
 }
 .prompt.is-bad::before      { content: "WEAK PROMPT";   background: var(--alert); }
 .prompt.is-good::before     { content: "STRONG PROMPT"; background: var(--teal-d); }
@@ -1064,6 +1079,23 @@ body.notes-open .deck-footer { right: calc(30vw + 26px); }
   margin-bottom: 0.32em;
   line-height: 1.28;
 }
+.reveal .slides > section.text-harmony--bullets > .grid.g2 > div > .col-label {
+  margin: 0 0 0.35em;
+  font-size: 1.05em;
+  line-height: 1.25;
+  color: var(--ink);
+  font-weight: 700;
+}
+.reveal .slides > section.text-harmony--bullets > .grid.g2 > div > ul {
+  margin: 0;
+  padding-left: 1.15em;
+  font-size: 1.02em;
+  line-height: 1.34;
+  max-width: none;
+}
+.reveal .slides > section.text-harmony--bullets > .grid.g2 > div > ul > li {
+  margin: 0.32em 0;
+}
 .reveal .slides > section.prompt-slide > ul,
 .reveal .slides > section.prompt-slide > ol {
   font-size: 1.05em;
@@ -1237,10 +1269,26 @@ body.notes-open .deck-footer { right: calc(30vw + 26px); }
 </section>
 <section class="vc text-harmony text-harmony--bullets">
 <h2>What this course is, and is not</h2>
-<ul class="mt">
-<li><b>It is.</b> A working understanding of how these systems actually behave A method for getting a machine to build tools for you A trained instinct for when the output is nonsense Seven hands-on exercises you keep</li>
-<li><b>It is not.</b> A programming course A mathematics course A tour of the newest products A promise that AI will do your research for you</li>
+<div class="grid g2 mt" style="gap:0.85em 1.6em;align-items:start">
+<div>
+<p class="col-label"><b>It is</b></p>
+<ul>
+<li>A working understanding of how these systems actually behave</li>
+<li>A method for getting a machine to build tools for you</li>
+<li>A trained instinct for when the output is nonsense</li>
+<li>Seven hands-on exercises you keep</li>
 </ul>
+</div>
+<div>
+<p class="col-label"><b>It is not</b></p>
+<ul>
+<li>A programming course</li>
+<li>A mathematics course</li>
+<li>A tour of the newest products</li>
+<li>A promise that AI will do your research for you</li>
+</ul>
+</div>
+</div>
 <aside class="notes">
 <p>Manage expectations early. Especially the last one on the right, some students arrive
  hoping to automate a literature review. We will show them what is realistic.</p>
@@ -1250,7 +1298,7 @@ body.notes-open .deck-footer { right: calc(30vw + 26px); }
 <h2>The skill that used to matter, and the one that does now</h2>
 <ul class="mt">
 <li><b>Until recently.</b> To make a computer do something new, you had to learn its language. That took months, and most researchers reasonably decided it was not worth it.</li>
-<li><b>Now.</b> The computer learned ours . The bottleneck moved from syntax to specification : saying precisely what you want, and checking what you got.</li>
+<li><b>Now.</b> The computer learned ours. The bottleneck moved from syntax to specification: saying precisely what you want, and checking what you got.</li>
 </ul>
 <div class="takeaway mt2"><span class="lbl">Why this matters for you</span>
  Precise specification and rigorous verification are the two things a doctorate trains you to do.
@@ -2262,7 +2310,7 @@ next to the do-nothing score.
 <section class="failure vc text-harmony text-harmony--bullets">
 <h2>It finds shortcuts, not concepts</h2>
 <ul class="mt">
-<li><b>Wolves and huskies.</b> A famous classifier separated wolves from huskies almost perfectly. It had learned to detect snow in the background .</li>
+<li><b>Wolves and huskies.</b> A famous classifier separated wolves from huskies almost perfectly. It had learned to detect snow in the background.</li>
 <li><b>Adversarial patches.</b> A small printed sticker, meaningless to you, placed in the corner of an image, flips the classification with high confidence.</li>
 <li><b>Out of distribution.</b> Trained on clean museum photography, then given a damaged, badly lit archive scan: how often it is right collapses, confidence does not.</li>
 <li><b>Scanner signature.</b> If one collection was digitised on one machine, the model can learn the machine rather than the content, and score beautifully on your test set.</li>
@@ -2516,8 +2564,8 @@ it claims to be, clean versus noisy, and how many points each dropped.
 <section class="vc text-harmony text-harmony--bullets">
 <h2>It resolves things a sequence cannot</h2>
 <ul class="mt">
-<li>"The trophy would not fit in the suitcase because it was too big ." "it" = the trophy</li>
-<li>"The trophy would not fit in the suitcase because it was too small ." "it" = the suitcase</li>
+<li>"The trophy would not fit in the suitcase because it was too big." "it" = the trophy</li>
+<li>"The trophy would not fit in the suitcase because it was too small." "it" = the suitcase</li>
 </ul>
 <p class="mt2">One word changes, and the referent of <em>it</em> flips. Nothing local tells you this, you need the whole sentence at once, and you need to know about trophies and suitcases.</p>
 <p class="muted small">Attention makes "look at the whole sentence at once" the default rather than the exception.</p>
@@ -2603,7 +2651,7 @@ it claims to be, clean versus noisy, and how many points each dropped.
 <h2>The model does not see words. It sees tokens.</h2>
 <p class="mt">Text is chopped into fragments, common words stay whole, rarer ones get split.</p>
 <ul class="mt">
-<li>"The archivist catalogued an unremarkable manuscript." The arch ivist catalog ued an un remark able manuscript . 11 tokens for 6 words. Roughly: 1 token ≈ 4 characters of English.</li>
+<li>"The archivist catalogued an unremarkable manuscript." The arch ivist catalog ued an un remark able manuscript. 11 tokens for 6 words. Roughly: 1 token ≈ 4 characters of English.</li>
 </ul>
 <p class="muted mt small">Why? A fixed vocabulary of ~100,000 fragments can build any word, including
  ones never seen before, without needing a dictionary of every word in every language.</p>
@@ -2615,7 +2663,7 @@ it claims to be, clean versus noisy, and how many points each dropped.
 <section class="failure vc text-harmony text-harmony--bullets">
 <h2>Three famous failures, all caused by this one slide</h2>
 <ul class="mt">
-<li><b>It cannot spell.</b> Ask how many r 's are in "strawberry". It often gets it wrong, it never saw letters, only the chunks str, aw and berry .</li>
+<li><b>It cannot spell.</b> Ask how many r's are in "strawberry". It often gets it wrong, it never saw letters, only the chunks str, aw and berry.</li>
 <li><b>Some languages cost more.</b> Italian, and far more so Greek, Arabic or Chinese, need more tokens per word than English. Same text: more expensive, and more of your context window consumed.</li>
 <li><b>It stumbles on rare names.</b> An unusual surname or place shatters into many fragments, and the model handles fragments it has barely seen much less reliably.</li>
 </ul>
