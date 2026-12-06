@@ -245,7 +245,6 @@ body.bg-dark     { --accent: var(--bordeaux); background: #FFFFFF; }
   background: transparent; z-index: 45;
 }
 body.bg-paper #accent-band,
-body.bg-title #accent-band,
 body.bg-divider #accent-band,
 body.bg-dark #accent-band,
 body.bg-exercise #accent-band,
@@ -253,20 +252,21 @@ body.bg-failure #accent-band {
   height: 4px;
   background: var(--bordeaux);
 }
+/* Cover keeps its own red panel; no top rule */
+body.bg-title #accent-band { height: 0; background: transparent; }
 
-/* ---------- title / cover — white paper, Sapienza accents (no red panel) ---------- */
+/* ---------- title / cover — restore split bordeaux panel (covers only) ---------- */
 section.title {
   position: relative;
-  padding-right: 6% !important;
+  padding-right: 38% !important;
 }
 section.title::after {
-  /* thin accent rail instead of full burgundy panel */
   content: "";
   position: absolute;
-  top: -40px; right: 0; bottom: -50px;
-  width: 10px;
+  top: -40px; right: -8%; bottom: -50px;
+  width: 46%;
   background: var(--bordeaux);
-  clip-path: none;
+  clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%);
   z-index: 0;
   pointer-events: none;
 }
@@ -280,9 +280,19 @@ section.title hr {
 section.title .big, section.title .small { color: var(--ink); font-weight: 400; }
 section.title .big { font-size: 1.15em; font-weight: 500; color: var(--bordeaux); }
 
-/* Corner colour logo on covers (no negative mark on a red field) */
-body.bg-title .logo-sapienza { opacity: 1; }
-section.title::before { display: none; }
+/* Corner logo hidden; negative mark sits on the red panel */
+body.bg-title .logo-sapienza { opacity: 0; }
+section.title::before {
+  content: "";
+  position: absolute;
+  right: 4%; bottom: 8%;
+  width: 160px; height: 48px;
+  background: var(--logo-neg) center/contain no-repeat;
+  z-index: 2;
+  pointer-events: none;
+  display: block;
+}
+body.bg-title .deck-footer { color: rgba(255,255,255,.75); }
 
 /* ---------- chapter / divider — white paper, bordeaux accents ---------- */
 section.divider {
