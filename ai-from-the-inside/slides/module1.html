@@ -924,16 +924,38 @@ body.bg-dark .notes-hint { color: rgba(255,255,255,.45); }
   font-size: 1.08em;
 }
 
-/* (2) Prose-only: KEEP centered vertically — exception to fixed title band */
+/* (2) Prose-only: centered horizontally + vertically (exception to fixed title band) */
 .reveal .slides > section.text-harmony--prose {
+  display: flex !important;
+  flex-direction: column;
   justify-content: center !important;
-  align-items: center;
-  text-align: center;
-  padding: 6% 9% !important;
+  align-items: center !important;
+  text-align: center !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  box-sizing: border-box;
+  padding: 6% 9% !important; /* symmetric — keeps vertical center true */
   gap: 0.7em;
 }
+/* Presenter notes must not displace the flex center */
+.reveal .slides > section.text-harmony--prose > aside.notes {
+  display: none !important;
+}
+.reveal .slides > section.text-harmony--prose > .eyebrow,
+.reveal .slides > section.text-harmony--prose > h1,
+.reveal .slides > section.text-harmony--prose > h2,
+.reveal .slides > section.text-harmony--prose > p,
+.reveal .slides > section.text-harmony--prose > .lede,
+.reveal .slides > section.text-harmony--prose > .body,
+.reveal .slides > section.text-harmony--prose > .muted {
+  align-self: center;
+  text-align: center !important;
+  margin-left: auto;
+  margin-right: auto;
+}
 .reveal .slides > section.text-harmony--prose .eyebrow {
-  margin: 0;
+  margin-top: 0;
+  margin-bottom: 0;
   font-size: 20px;
   letter-spacing: 0.02em;
   color: var(--bordeaux);
@@ -943,16 +965,17 @@ body.bg-dark .notes-hint { color: rgba(255,255,255,.45); }
   font-size: 2.15em;
   line-height: 1.15;
   max-width: 17em;
-  margin: 0 auto;
-  text-align: center;
+  margin-top: 0;
+  margin-bottom: 0;
   text-wrap: balance;
 }
 .reveal .slides > section.text-harmony--prose .body {
   font-size: 1.18em;
   line-height: 1.4;
   max-width: 28em;
-  margin: 0 auto;
-  text-align: justify;
+  margin-top: 0;
+  margin-bottom: 0;
+  text-align: justify !important;
   text-align-last: center;
   hyphens: auto;
   color: var(--ink-soft);
@@ -961,14 +984,19 @@ body.bg-dark .notes-hint { color: rgba(255,255,255,.45); }
   color: var(--ink);
   font-size: 1.22em;
   line-height: 1.36;
-  margin: 0 auto;
   max-width: 28em;
   text-wrap: balance;
+  text-align: center !important;
 }
 .reveal .slides > section.text-harmony--prose .body b,
 .reveal .slides > section.text-harmony--prose .body strong {
   color: var(--bordeaux);
   font-weight: 700;
+}
+.reveal .slides > section.text-harmony--prose.statement--dark .lede,
+.reveal .slides > section.text-harmony--prose.statement--dark .eyebrow {
+  /* keep dark-statement palette; still centered */
+  text-align: center !important;
 }
 
 
@@ -1017,7 +1045,7 @@ body.bg-dark .notes-hint { color: rgba(255,255,255,.45); }
 <p>This is the promise the whole day is measured against — come back to it at 17:00.</p>
 </aside>
 </section>
-<section class="statement statement--dark vc t-center">
+<section class="statement statement--dark vc t-center text-harmony text-harmony--prose">
 <p class="lede">You will describe what you want.<br/>
   The machine will write the program.<br/>
 <span class="gold">Your job is to know what to ask for —<br/>and to know when the answer is wrong.</span></p>
@@ -1028,7 +1056,6 @@ body.bg-dark .notes-hint { color: rgba(255,255,255,.45); }
 </aside>
 </section>
 <section class="vc text-harmony text-harmony--bullets">
-
 <h2>What this course is, and is not</h2>
 <ul class="mt">
 <li><b>It is.</b> A working understanding of how these systems actually behave A method for getting a machine to build tools for you A trained instinct for when the output is nonsense Seven hands-on exercises you keep</li>
@@ -1040,7 +1067,6 @@ body.bg-dark .notes-hint { color: rgba(255,255,255,.45); }
 </aside>
 </section>
 <section class="vc text-harmony text-harmony--bullets">
-
 <h2>The skill that used to matter, and the one that does now</h2>
 <ul class="mt">
 <li><b>Until recently.</b> To make a computer do something new, you had to learn its language. That took months, and most researchers reasonably decided it was not worth it.</li>
@@ -1068,7 +1094,6 @@ body.bg-dark .notes-hint { color: rgba(255,255,255,.45); }
 </aside>
 </section>
 <section class="vc text-harmony text-harmony--bullets">
-
 <h2>Where we are going</h2>
 <table class="mt">
 <tr><th style="width:7.5em">Time</th><th>Morning · understanding</th></tr>
@@ -1090,7 +1115,6 @@ body.bg-dark .notes-hint { color: rgba(255,255,255,.45); }
 <aside class="notes"><p>Keep this brief — 40 seconds. It exists so people can orient, not so you can read it.</p></aside>
 </section>
 <section class="vc text-harmony text-harmony--bullets">
-
 <h2>How today works</h2>
 <ol class="steps mt" style="font-size:.9em">
 <li><b>Use the chat, freely.</b> If a word goes past that you don't know, put it in the chat.
@@ -1112,7 +1136,6 @@ body.bg-dark .notes-hint { color: rgba(255,255,255,.45); }
 </aside>
 </section>
 <section class="exercise vc text-harmony text-harmony--bullets">
-
 <h2>Setup</h2>
 <ol class="steps mt" style="font-size:.92em"><li>Open a browser and go to <span class="fill">fabsilvestri.github.io/ai-from-the-inside</span></li><li>Click <b>Warm-up</b> under Notebooks. It opens in Google Colab.</li><li>Sign in with any Google account.</li><li><b>Click <span class="fill">Copy to Drive</span> in the toolbar.</b> Every notebook opens
         read-only — this one click makes it yours, and is the difference between keeping today's
@@ -1131,7 +1154,7 @@ body.bg-dark .notes-hint { color: rgba(255,255,255,.45); }
     it usually means people are still finding their Google password.</p>
 </aside>
 </section>
-<section class="statement vc">
+<section class="statement vc text-harmony text-harmony--prose">
 <span class="eyebrow">Hold on to this</span>
 <p class="lede">Everything you will use today —<br/>every chatbot, every assistant, every "AI" —<br/>
   is a machine that guesses <span class="accent">the next fragment of text</span>, over and over,
@@ -1193,7 +1216,6 @@ body.bg-dark .notes-hint { color: rgba(255,255,255,.45); }
     precisely why machine learning exists.</p>
 </aside></section>
 <section class="vc text-harmony text-harmony--bullets">
-
 <h2>Rules are wonderful — when the world is tidy</h2>
 <ul class="mt">
 <li><b>Is this year a leap year?</b> A four-line rule. Perfect, forever, no data needed.</li>
@@ -1210,7 +1232,6 @@ body.bg-dark .notes-hint { color: rgba(255,255,255,.45); }
 </aside>
 </section>
 <section class="vc text-harmony text-harmony--bullets">
-
 <h2>Now write me the rules for "this letter is angry"</h2>
 <ul class="mt">
 <li><b>Attempted rules:</b> “!” means angry; “unacceptable” means angry; ALL CAPS means angry.</li>
@@ -1226,7 +1247,6 @@ body.bg-dark .notes-hint { color: rgba(255,255,255,.45); }
 </aside>
 </section>
 <section class="vc text-harmony text-harmony--bullets">
-
 <h2>Now write me the rules for "this galaxy is a spiral"</h2>
 <ul class="mt">
 <li><b>Attempted rules:</b> visible arms; bright core fading outward; more elongated than round.</li>
@@ -1255,13 +1275,12 @@ body.bg-dark .notes-hint { color: rgba(255,255,255,.45); }
     hand-written rules, and systems that were brittle the moment they met the real world.</p>
 </aside>
 </section>
-<section class="statement statement--dark vc t-center">
+<section class="statement statement--dark vc t-center text-harmony text-harmony--prose">
 <p class="lede">So stop writing rules.<br/>
 <span class="gold">Collect examples instead,<br/>and let the machine find the rule.</span></p>
 <aside class="notes"><p>The turn. Say it as a relief, not a technicality.</p></aside>
 </section>
 <section class="vc text-harmony text-harmony--bullets">
-
 <h2>Machine learning</h2>
 <blockquote>A program that improves at a task by being shown examples,
   rather than by being given instructions.</blockquote>
@@ -1280,7 +1299,6 @@ body.bg-dark .notes-hint { color: rgba(255,255,255,.45); }
 </aside>
 </section>
 <section class="vc text-harmony text-harmony--bullets">
-
 <h2>Four words, nested inside each other</h2>
 <div class="nest-wrap mt">
 <div class="nest nest--1">
@@ -1308,7 +1326,6 @@ body.bg-dark .notes-hint { color: rgba(255,255,255,.45); }
 </aside>
 </section>
 <section class="vc text-harmony text-harmony--bullets">
-
 <h2>What "learning" means here</h2>
 <ul class="mt">
 <li><b>It builds structure.</b> From examples it derives internal structure that generalises — it works on letters nobody showed it. That is real, and it is why any of this is useful.</li>
@@ -1325,7 +1342,7 @@ body.bg-dark .notes-hint { color: rgba(255,255,255,.45); }
     That is a solvable engineering problem, and Module 2 solves a version of it.</p>
 </aside>
 </section>
-<section class="statement vc">
+<section class="statement vc text-harmony text-harmony--prose">
 <span class="eyebrow">Section 1 · what to carry forward</span>
 <div class="takeaway"><span class="lbl">Takeaway</span>
 <p style="margin:0">If you can write the rule, write the rule. Use machine learning only when the
@@ -1346,7 +1363,6 @@ body.bg-dark .notes-hint { color: rgba(255,255,255,.45); }
 </aside>
 </section>
 <section class="vc text-harmony text-harmony--bullets">
-
 <h2>Three parts. That is all there is.</h2>
 <div class="flow mt2" style="font-size:.86em">
 <div class="step"><b>① DATA</b>Examples where the answer is already known</div>
@@ -1362,7 +1378,7 @@ body.bg-dark .notes-hint { color: rgba(255,255,255,.45); }
 <p>And it is true: the overwhelming majority of AI failures in the wild are data problems, not model problems.</p>
 </aside>
 </section>
-<section class="statement vc">
+<section class="statement vc text-harmony text-harmony--prose">
 <span class="eyebrow">① Data</span>
 <p class="lede">A dataset is a table where somebody
   <span class="accent">already wrote down the answer.</span></p>
@@ -1370,7 +1386,6 @@ body.bg-dark .notes-hint { color: rgba(255,255,255,.45); }
 <aside class="notes"><p>Foreshadowing the labelling-is-a-human-judgement slide. Don't explain yet.</p></aside>
 </section>
 <section class="vc text-harmony text-harmony--bullets">
-
 <h2>What a dataset actually looks like</h2>
 <table class="mt">
 <tr><th>Text (the input)</th><th style="width:9em">Label (the answer)</th></tr>
@@ -1390,7 +1405,6 @@ body.bg-dark .notes-hint { color: rgba(255,255,255,.45); }
 </aside>
 </section>
 <section class="vc text-harmony text-harmony--bullets">
-
 <h2>"Ground truth" is a remarkably confident name</h2>
 <blockquote>Ground truth <span class="faint">(n.)</span> — the labels in the right-hand column,
   treated by the system as if they were facts about the world.</blockquote>
@@ -1404,7 +1418,6 @@ body.bg-dark .notes-hint { color: rgba(255,255,255,.45); }
 </aside>
 </section>
 <section class="vc text-harmony text-harmony--bullets">
-
 <h2>Who labelled it, and by what definition?</h2>
 <ul class="mt">
 <li><b>Who?</b> Domain experts? Students? Crowdworkers paid per item?</li>
@@ -1420,7 +1433,6 @@ body.bg-dark .notes-hint { color: rgba(255,255,255,.45); }
 </aside>
 </section>
 <section class="failure vc text-harmony text-harmony--bullets">
-
 <h2>The machine learns the data, not the world</h2>
 <ul class="mt">
 <li><b>Hiring.</b> A system trained on a decade of a company's hiring decisions learns to reproduce that decade's hiring decisions — including whom it declined to hire, and why.</li>
@@ -1436,14 +1448,13 @@ body.bg-dark .notes-hint { color: rgba(255,255,255,.45); }
     scientist go quiet — their instrument metadata is full of exactly that kind of tell.</p>
 </aside>
 </section>
-<section class="statement statement--dark vc t-center">
+<section class="statement statement--dark vc t-center text-harmony text-harmony--prose">
 <p class="lede">A model cannot be fairer,<br/>broader, or more current<br/>
 <span class="gold">than the table it was trained on.</span></p>
 <p class="muted mt2">No amount of computing power fixes a missing column.</p>
 <aside class="notes"><p>If they remember one sentence from section 2, make it this one.</p></aside>
 </section>
 <section class="vc text-harmony text-harmony--bullets">
-
 <h2>What "training" actually does</h2>
 <p class="lede lede--sm">Guess. Check. Adjust. Repeat — a few million times.</p>
 <ol class="steps mt" style="font-size:.9em">
@@ -1461,7 +1472,6 @@ body.bg-dark .notes-hint { color: rgba(255,255,255,.45); }
 </aside>
 </section>
 <section class="vc text-harmony text-harmony--bullets">
-
 <h2>A wall of dials</h2>
 <ul class="mt">
 <li>Picture a machine with a wall of dials. Text in → a judgement out.</li>
@@ -1474,7 +1484,7 @@ body.bg-dark .notes-hint { color: rgba(255,255,255,.45); }
 <p>The scale comparison is the point: nothing conceptually new happens between the two columns.</p>
 </aside>
 </section>
-<section class="statement vc">
+<section class="statement vc text-harmony text-harmony--prose">
 <span class="eyebrow">② Training · the deflating truth</span>
 <p class="lede">"The model" is nothing but<br/>
 <span class="accent">the final positions of the dials.</span></p>
@@ -1491,7 +1501,6 @@ body.bg-dark .notes-hint { color: rgba(255,255,255,.45); }
 <aside class="notes"><p>Sit up. This is the section that protects them as researchers and referees.</p></aside>
 </section>
 <section class="vc text-harmony text-harmony--bullets">
-
 <h2>Training versus testing (the holdout)</h2>
 <ul class="mt">
 <li><b>Training set (~80%).</b> The machine sees these examples <em>and</em> their answers — it studies them.</li>
@@ -1504,7 +1513,6 @@ body.bg-dark .notes-hint { color: rgba(255,255,255,.45); }
 </aside>
 </section>
 <section class="failure vc text-harmony text-harmony--bullets">
-
 <h2>Testing on data the machine has already seen</h2>
 <p class="lede lede--sm mt">It sounds too obvious to be a real problem.<br/>It is the most common serious error in applied AI.</p>
 <ul class="mt tight">
@@ -1520,7 +1528,6 @@ body.bg-dark .notes-hint { color: rgba(255,255,255,.45); }
 </aside>
 </section>
 <section class="vc text-harmony text-harmony--bullets">
-
 <h2>Overfitting: the student who memorised past papers</h2>
 <ul class="mt">
 <li><b>Learning.</b> Finds a pattern that still works on a new question.</li>
@@ -1604,7 +1611,6 @@ body.bg-dark .notes-hint { color: rgba(255,255,255,.45); }
 </aside>
 </section>
 <section class="vc text-harmony text-harmony--bullets">
-
 <h2>You cannot see it from inside the training set</h2>
 <ul class="mt">
 <li><b>Always report both</b> training and test scores side by side.</li>
@@ -1625,7 +1631,6 @@ body.bg-dark .notes-hint { color: rgba(255,255,255,.45); }
 </aside>
 </section>
 <section class="vc text-harmony text-harmony--bullets">
-
 <h2>"95% accurate" can be worthless</h2>
 <ul class="mt">
 <li>Suppose 5 scans in every 100 show the fracture you are looking for — or, if you prefer, 5 letters in every 100 of your archive are anonymous denunciations. You build a detector. My detector says "nothing here" every single time. It is a single line of code. It contains no intelligence whatsoever. Its accuracy is 95%.</li>
@@ -1639,7 +1644,6 @@ body.bg-dark .notes-hint { color: rgba(255,255,255,.45); }
 </aside>
 </section>
 <section class="vc text-harmony text-harmony--bullets">
-
 <h2>Precision and recall, in research terms</h2>
 <p class="mt">You ask a system to find every letter in an archive that mentions a certain family —
   or every image in a survey that contains a lensing arc. Same two questions either way.</p>
@@ -1657,7 +1661,6 @@ body.bg-dark .notes-hint { color: rgba(255,255,255,.45); }
 </aside>
 </section>
 <section class="vc text-harmony text-harmony--bullets">
-
 <h2>Every mistake is one of two kinds</h2>
 <table class="mt">
 <tr><th></th><th>Truly relevant</th><th>Truly irrelevant</th></tr>
@@ -1675,7 +1678,6 @@ body.bg-dark .notes-hint { color: rgba(255,255,255,.45); }
 </aside>
 </section>
 <section class="vc text-harmony text-harmony--bullets">
-
 <h2>Six questions for any AI claim you meet</h2>
 <ol class="steps mt" style="font-size:.82em"><li>What exactly was the training data, and who is missing from it?</li><li>Who assigned the labels, under what definition, and did they agree with each other?</li><li>Was the test data genuinely held out — including from your own tuning decisions?</li><li>What would a do-nothing baseline score on this same test?</li></ol>
 <p class="muted mt2 small">You now know enough to referee an AI paper. Genuinely — that is not flattery.</p>
@@ -1685,7 +1687,6 @@ body.bg-dark .notes-hint { color: rgba(255,255,255,.45); }
     proposes "let's just use AI for this".</p>
 </aside>
 </section><section class="vc text-harmony text-harmony--bullets">
-
 <h2>Six questions for any AI claim you meet (continued)</h2>
 <ol class="steps mt" style="font-size:.82em"><li>Precision or recall — which one does this application actually need?</li><li>On what kind of input does it fail, and did anyone look?</li></ol><aside class="notes">
 <p>Tell them to photograph this slide. Several will.</p>
@@ -1693,7 +1694,7 @@ body.bg-dark .notes-hint { color: rgba(255,255,255,.45); }
     proposes "let's just use AI for this".</p>
 </aside>
 </section>
-<section class="statement vc">
+<section class="statement vc text-harmony text-harmony--prose">
 <span class="eyebrow">Section 2 · what to carry forward</span>
 <div class="takeaway"><span class="lbl">Takeaway</span>
 <p style="margin:0">Data is a human artefact with human limits. Training is dumb repetition at
@@ -1706,7 +1707,6 @@ body.bg-dark .notes-hint { color: rgba(255,255,255,.45); }
 <!-- ==== 03-exercise1.html ==== -->
 <!-- ============ EXERCISE 1 (6 slides · 30 min) ============ -->
 <section class="exercise vc text-harmony text-harmony--bullets">
-
 <h1 style="font-size:2em">Teach a machine<br/>to sort your texts</h1>
 <p class="big mt" style="max-width:24em">You are about to build, train and evaluate a working
   machine-learning system — and then break it on purpose.</p>
@@ -1719,7 +1719,6 @@ body.bg-dark .notes-hint { color: rgba(255,255,255,.45); }
 </aside>
 </section>
 <section class="exercise vc text-harmony text-harmony--bullets">
-
 <h2>Colab writes the code. You write the request.</h2>
 <ol class="steps mt" style="font-size:.86em"><li>Each cell in the notebook has a <b>grey instruction box</b> above it. That is the prompt.</li><li>In the empty code cell, <b>click the word <span class="kbd">generate</span></b>
         — the cell reads <em>Start coding or generate with AI</em>. An AI box opens.</li><li>Paste or retype the prompt. Colab writes the code.
@@ -1733,7 +1732,6 @@ body.bg-dark .notes-hint { color: rgba(255,255,255,.45); }
 <p>Demo this once on your shared screen — generate a cell from a prompt, read what it wrote, run it — before setting them off. Online, showing beats explaining by a wide margin.</p>
 </aside>
 </section><section class="exercise vc text-harmony text-harmony--bullets">
-
 <h2>Colab writes the code. You write the request. (continued)</h2>
 <ol class="steps mt" style="font-size:.86em"><li>If it errors, don't panic and don't fix it by hand. Say so to the AI: that is step 6 of every exercise.</li></ol><aside class="notes">
 <p>Step 4 is the one people skip and the one that matters. Reading generated code you cannot write
@@ -1742,7 +1740,6 @@ body.bg-dark .notes-hint { color: rgba(255,255,255,.45); }
 </aside>
 </section>
 <section class="exercise vc text-harmony text-harmony--bullets">
-
 <h2>Your sequence</h2>
 <ul class="mt">
 <li>Download …/corpus.zip and unzip it into the current folder. Load the file letters.csv into a table. Show me its shape, the column names, and 10 random rows with the full text visible. — see what you actually have Download and unzip corpus.zip, then using letters.csv, split it 80/20 keeping the label balance. Train a TF-IDF + logistic regression classifier, call it `model`, and report test accuracy as `acc`. Use the 'label' column, not 'true_label'. — the whole of machine learning, in one prompt What accuracy would I get by always predicting the most common label? Print both numbers side by side. — the baseline. Never skip this.</li>
@@ -1756,7 +1753,6 @@ body.bg-dark .notes-hint { color: rgba(255,255,255,.45); }
 </aside>
 </section>
 <section class="exercise vc text-harmony text-harmony--bullets">
-
 <h2>Four things to watch for</h2>
 <ul class="mt">
 <li><b>Is the accuracy real?.</b> Compare it to the do-nothing baseline. If they're close, your model has learned nothing.</li>
@@ -1792,7 +1788,7 @@ AVERAGE training and test accuracy, with the baseline.
 <p>Land the point: a high number on data the model has seen is not evidence of anything at all.</p>
 </aside>
 </section>
-<section class="statement vc">
+<section class="statement vc text-harmony text-harmony--prose">
 <span class="eyebrow">Exercise 1 · debrief</span>
 <p class="lede lede--sm">You just did the whole thing: collected data, trained a model,
   evaluated honestly, inspected what it learned, and broke it.</p>
@@ -1830,7 +1826,6 @@ AVERAGE training and test accuracy, with the baseline.
 </aside>
 </section>
 <section class="vc text-harmony text-harmony--bullets">
-
 <h2>One "neuron" is a weighted vote</h2>
 <ul class="mt">
 <li>It receives some numbers. It multiplies each by an importance weight. It adds them up. If the total passes a threshold, it fires. That is the entire mechanism. There is nothing else inside it.</li>
@@ -1843,7 +1838,6 @@ AVERAGE training and test accuracy, with the baseline.
 </aside>
 </section>
 <section class="vc text-harmony text-harmony--bullets">
-
 <h2>Stack them, and something new appears</h2>
 <div class="flow mt" style="font-size:.74em">
 <div class="step"><b>Input</b>the raw text or image</div>
@@ -1866,7 +1860,6 @@ AVERAGE training and test accuracy, with the baseline.
 </aside>
 </section>
 <section class="vc text-harmony text-harmony--bullets">
-
 <h2>Feed-forward: information goes one way</h2>
 <ul class="mt">
 <li><b>Good at:</b> fixed-size inputs — a form, a table row, “given these 30 numbers, predict this one”.</li>
@@ -2040,7 +2033,6 @@ AVERAGE training and test accuracy, with the baseline.
 </aside>
 </section>
 <section class="vc text-harmony text-harmony--bullets">
-
 <h2>What CNNs are actually used for here</h2>
 <ul class="mt">
 <li><b>Cell biology.</b> Counting and classifying cells in microscopy; scoring which are dividing, stressed or dead, across plates no one could count by hand.</li>
@@ -2059,7 +2051,6 @@ AVERAGE training and test accuracy, with the baseline.
     this section is not for them.</p>
 </aside>
 </section><section class="vc text-harmony text-harmony--bullets">
-
 <h2>What CNNs are actually used for here (continued)</h2>
 <ul class="mt">
 <li><b>Medical imaging.</b> Flagging candidate lesions and fractures for a radiologist to read first, when the queue is longer than the day.</li>
@@ -2074,7 +2065,6 @@ AVERAGE training and test accuracy, with the baseline.
 </aside>
 </section>
 <section class="failure vc text-harmony text-harmony--bullets">
-
 <h2>It finds shortcuts, not concepts</h2>
 <ul class="mt">
 <li><b>Wolves and huskies.</b> A famous classifier separated wolves from huskies almost perfectly. It had learned to detect snow in the background .</li>
@@ -2088,7 +2078,6 @@ AVERAGE training and test accuracy, with the baseline.
 </aside>
 </section>
 <section class="exercise vc text-harmony text-harmony--bullets">
-
 <h1 style="font-size:1.9em">The same story,<br/>in pictures</h1>
 <p class="big mt" style="max-width:25em">400 galaxies, two classes, and a model that scores
   99% — then falls over on images from a different telescope.</p>
@@ -2103,7 +2092,6 @@ AVERAGE training and test accuracy, with the baseline.
 </aside>
 </section>
 <section class="exercise vc text-harmony text-harmony--bullets">
-
 <h2>Five prompts, and a trap you walk into</h2>
 <ul class="mt">
 <li>Load images_labels.csv, read every PNG in images/, and show me 8 spirals and 8 ellipticals captioned with label and survey. Cross-tab label against survey. — look first. The answer is already here. Flatten each image to pixels, split 80/20, train a logistic regression as `clf`, report accuracy and the baseline. — about 99%, against a 50% baseline Reshape the coefficients back into a 48×48 heatmap and show it. Compare the top-left corner to the average pixel. — the diagnostic. One prompt.</li>
@@ -2139,7 +2127,6 @@ noisy, and how many points each one dropped.
 </aside>
 </section>
 <section class="vc text-harmony text-harmony--bullets">
-
 <h2>A sentence is not a bag of words</h2>
 <ul class="mt">
 <li>"The senate condemned the consul."</li>
@@ -2224,7 +2211,6 @@ noisy, and how many points each one dropped.
 </aside>
 </section>
 <section class="failure vc text-harmony text-harmony--bullets">
-
 <h2>The summary is small, and the sentence is long</h2>
 <blockquote>The letters that the archivist we met last spring in the
   reading room of the small provincial library near Bologna had catalogued <b>were</b>…</blockquote>
@@ -2240,13 +2226,13 @@ noisy, and how many points each one dropped.
 <p>Point (2) is the commercial reason Transformers won. Flag it — the next section pays it off.</p>
 </aside>
 </section>
-<section class="statement statement--dark vc t-center">
+<section class="statement statement--dark vc t-center text-harmony text-harmony--prose">
 <p class="lede">Two walls:<br/>
 <span class="gold">it forgets what is far away,<br/>and it cannot be made bigger.</span></p>
 <p class="muted mt2">In 2017 one architecture knocked down both at once.</p>
 <aside class="notes"><p>Cliffhanger into the break, or straight into section 4 if you are on time.</p></aside>
 </section>
-<section class="statement vc">
+<section class="statement vc text-harmony text-harmony--prose">
 <span class="eyebrow">Section 3 · what to carry forward</span>
 <div class="takeaway"><span class="lbl">Takeaway</span>
 <p style="margin:0">Each architecture is a bet about the <b>shape</b> of the data: fixed-size (feed-forward),
@@ -2320,7 +2306,6 @@ noisy, and how many points each one dropped.
 </aside>
 </section>
 <section class="vc text-harmony text-harmony--bullets">
-
 <h2>It resolves things a sequence cannot</h2>
 <ul class="mt">
 <li>"The trophy would not fit in the suitcase because it was too big ." "it" = the trophy</li>
@@ -2408,7 +2393,6 @@ noisy, and how many points each one dropped.
 <aside class="notes"><p>Transition into the next-token section, the conceptual climax of the morning.</p></aside>
 </section>
 <section class="vc text-harmony text-harmony--bullets">
-
 <h2>The model does not see words. It sees tokens.</h2>
 <p class="mt">Text is chopped into fragments — common words stay whole, rarer ones get split.</p>
 <ul class="mt">
@@ -2422,7 +2406,6 @@ noisy, and how many points each one dropped.
 </aside>
 </section>
 <section class="failure vc text-harmony text-harmony--bullets">
-
 <h2>Three famous failures, all caused by this one slide</h2>
 <ul class="mt">
 <li><b>It cannot spell.</b> Ask how many r 's are in "strawberry". It often gets it wrong — it never saw letters, only the chunks str , aw and berry .</li>
@@ -2437,7 +2420,6 @@ noisy, and how many points each one dropped.
 </aside>
 </section>
 <section class="vc text-harmony text-harmony--bullets">
-
 <h2>Each token becomes a point in a space of meaning</h2>
 <p class="mt">Every token is turned into a long list of numbers — its coordinates. The model learns
   these coordinates so that <b>tokens used in similar contexts end up near each other</b>.</p>
@@ -2454,7 +2436,6 @@ noisy, and how many points each one dropped.
 </aside>
 </section>
 <section class="vc text-harmony text-harmony--bullets">
-
 <h2>Meaning-space has directions</h2>
 <ul class="mt">
 <li>Paris − France + Italy ≈ Rome The direction from a country to its capital turns out to be a consistent direction in the space — not because anyone put it there.</li>
@@ -2470,7 +2451,7 @@ noisy, and how many points each one dropped.
     The underlying point — geometry encodes relationships — does.</p>
 </aside>
 </section>
-<section class="statement statement--dark vc t-center">
+<section class="statement statement--dark vc t-center text-harmony text-harmony--prose">
 <span class="eyebrow">Now, the training objective</span>
 <p class="lede">Take a piece of text.<br/>Hide the last token.<br/>
 <span class="gold">Guess it.</span></p>
@@ -2482,7 +2463,6 @@ noisy, and how many points each one dropped.
 </aside>
 </section>
 <section class="vc text-harmony text-harmony--bullets">
-
 <h2>What "guess the next token" looks like</h2>
 <p class="mt">Input: <em>"The archivist opened the wooden"</em></p>
 <ul class="mt">
@@ -2495,7 +2475,7 @@ noisy, and how many points each one dropped.
     model 700-ish times. That is why it costs what it costs and why it streams word by word.</p>
 </aside>
 </section>
-<section class="statement vc">
+<section class="statement vc text-harmony text-harmony--prose">
 <span class="eyebrow">Say it plainly</span>
 <p class="lede">That is the whole trick.<br/>
 <span class="accent">There is no other mechanism.</span></p>
@@ -2511,7 +2491,6 @@ noisy, and how many points each one dropped.
 </aside>
 </section>
 <section class="vc text-harmony text-harmony--bullets">
-
 <h2>Perplexity: how surprised is the model?</h2>
 <ul class="mt">
 <li><b>Perplexity</b> measures how well the model predicts the next token on average.</li>
@@ -2524,7 +2503,6 @@ noisy, and how many points each one dropped.
 </aside>
 </section>
 <section class="vc text-harmony text-harmony--bullets">
-
 <h2>One metric, many later capabilities</h2>
 <ul class="mt">
 <li>Downstream benchmarks change every year and quickly saturate.</li>
@@ -2539,7 +2517,6 @@ noisy, and how many points each one dropped.
 <p>Walk GPT-3.5 ~0.99 → GPT-4 ~0.91 → below 0.8 transformative domains → ~0.76 hard math.</p>
 </aside></section>
 <section class="vc text-harmony text-harmony--bullets">
-
 <h2>What those log-perplexity numbers marked</h2>
 <ul class="mt">
 <li><b>~0.99 (GPT‑3.5).</b> Fluent conversation — basis for early ChatGPT.</li>
@@ -2549,7 +2526,6 @@ noisy, and how many points each one dropped.
 </ul>
 </section>
 <section class="failure vc text-harmony text-harmony--bullets">
-
 <h2>Perplexity is not the whole of intelligence</h2>
 <ul class="mt">
 <li><b>Not a task score</b> — it does not name the capability that will appear next.</li>
@@ -2562,7 +2538,6 @@ noisy, and how many points each one dropped.
 </aside>
 </section>
 <section class="vc text-harmony text-harmony--bullets">
-
 <h2>A simple mechanism is not a simple system</h2>
 <p class="mt">"It only predicts the next word" describes <b>what it was trained to do</b>.
   It does not describe <b>what it had to build inside itself</b> in order to do it well.</p>
@@ -2585,7 +2560,6 @@ noisy, and how many points each one dropped.
 </aside>
 </section>
 <section class="vc text-harmony text-harmony--bullets">
-
 <h2>The same machinery, pointed at other data</h2>
 <p class="mt">Attention does not care that the things it relates are words. Give it any set of
   pieces and let each one look at all the others, and the architecture works unchanged.</p>
@@ -2666,7 +2640,6 @@ noisy, and how many points each one dropped.
 </aside>
 </section>
 <section class="vc text-harmony text-harmony--bullets">
-
 <h2>"But it answers my questions!"</h2>
 <p class="mt">Consider what the most likely continuation of this text is:</p>
 <ul class="mt">
@@ -2685,7 +2658,6 @@ noisy, and how many points each one dropped.
 </aside>
 </section>
 <section class="vc text-harmony text-harmony--bullets">
-
 <h2>Temperature: how adventurous the picking is</h2>
 <ul class="mt">
 <li><b>Low · 0.0–0.3.</b> Almost always takes the most likely token. Repetitive, predictable, stable. Use for extraction, classification, structured output, anything you will check.</li>
@@ -2701,7 +2673,6 @@ noisy, and how many points each one dropped.
 </aside>
 </section>
 <section class="vc text-harmony text-harmony--bullets">
-
 <h2>Stage 1 · Pre-training: read almost everything</h2>
 <ul class="mt">
 <li>Web pages, books, code repositories, scientific papers, forums, subtitles, digitised archives. Trillions of tokens. Months of computation on tens of thousands of specialised processors. Tens of millions of euros for a frontier model.</li>
@@ -2715,7 +2686,6 @@ noisy, and how many points each one dropped.
 </aside>
 </section>
 <section class="vc text-harmony text-harmony--bullets">
-
 <h2>Stages 2 and 3 · Being taught to behave</h2>
 <div class="flow mt" style="font-size:.72em">
 <div class="step"><b>① Pre-training</b>Read everything. Learn language and, incidentally, facts.</div>
@@ -2737,7 +2707,6 @@ noisy, and how many points each one dropped.
 </aside>
 </section>
 <section class="vc text-harmony text-harmony--bullets">
-
 <h2>The context window is everything it can see</h2>
 <p class="mt">Before generating each token, the model looks at one thing only: the text currently in
   front of it. That text is the <b>context window</b>, and it has a fixed maximum size.</p>
@@ -2754,7 +2723,6 @@ noisy, and how many points each one dropped.
 </aside>
 </section>
 <section class="failure vc text-harmony text-harmony--bullets">
-
 <h2>It did not forget. It never had it.</h2>
 <ul class="mt tight">
 <li><b>Long conversations.</b> When the transcript exceeds the window, the earliest parts are dropped
@@ -2780,7 +2748,6 @@ noisy, and how many points each one dropped.
 <aside class="notes"><p>Slow right down. This is the most consequential five minutes of the morning for their research practice.</p></aside>
 </section>
 <section class="failure vc text-harmony text-harmony--bullets">
-
 <h2>Why it is inevitable</h2>
 <ol class="steps mt" style="font-size:.86em">
 <li>There is <b>no database inside</b>. The model is a wall of dials, not a store of facts.</li>
@@ -2797,7 +2764,6 @@ noisy, and how many points each one dropped.
 </aside>
 </section>
 <section class="failure vc text-harmony text-harmony--bullets">
-
 <h2>Fluency is not knowledge, and confidence is a style</h2>
 <ul class="mt">
 <li><b>In a human.</b> Fluent, specific, confident prose is weak evidence of expertise. We are trained from childhood to read it that way.</li>
@@ -2811,7 +2777,6 @@ noisy, and how many points each one dropped.
 </aside>
 </section>
 <section class="failure vc text-harmony text-harmony--bullets">
-
 <h2>Fabricated citations</h2>
 <ul class="mt">
 <li>Ask for sources on a niche topic and you will get: a plausible author who works in that field, a plausible co-author, a plausible title, a real journal, a plausible year, plausible page numbers, and a well-formed DOI. And the paper does not exist.</li>
@@ -2835,7 +2800,7 @@ noisy, and how many points each one dropped.
 <p>Recall = the model's memory, unverifiable. Transformation = your material, verifiable.
     The afternoon is entirely about moving work from the left column to the right.</p>
 </aside></section>
-<section class="statement statement--dark vc t-center">
+<section class="statement statement--dark vc t-center text-harmony text-harmony--prose">
 <p class="lede">Give it the material.<br/>
 <span class="gold">Ask it to transform, not to remember.</span></p>
 <p class="muted mt2">That single habit removes most of the risk and keeps almost all of the value.</p>
