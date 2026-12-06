@@ -258,15 +258,16 @@ body.bg-title #accent-band { height: 0; background: transparent; }
 /* ---------- title / cover — restore split bordeaux panel (covers only) ---------- */
 section.title {
   position: relative;
-  padding-right: 38% !important;
+  padding-right: 48% !important; /* clear ~half-slide red field */
 }
 section.title::after {
   content: "";
   position: absolute;
-  top: -40px; right: -8%; bottom: -50px;
-  width: 46%;
+  top: -40px; right: -6%; bottom: -50px;
+  /* ~half the slide; broader base (full panel width at bottom) */
+  width: 54%;
   background: var(--bordeaux);
-  clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%);
+  clip-path: polygon(28% 0, 100% 0, 100% 100%, 0 100%);
   z-index: 0;
   pointer-events: none;
 }
