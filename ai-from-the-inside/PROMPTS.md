@@ -79,7 +79,8 @@ Using the letters.csv data, split it 80/20 into a training set and a test
 set, keeping the balance of labels the same in both.
 Train a text classifier that learns which words predict each label
 on the training set only, and call the fitted model `model`.
-Report its accuracy on the test set and store it in a variable called `acc`.
+Report how often it is right on the held-out letters and store that
+share in a variable called `acc`.
 Use the 'label' column as the answer, not 'true_label'.
 ```
 
@@ -87,7 +88,7 @@ Use the 'label' column as the answer, not 'true_label'.
 
 <br>
 
-### 3 · The baseline — the number nobody reports
+### 3 · The do-nothing score — the number nobody reports
 
 *Goes in: code cell*
 
@@ -96,7 +97,7 @@ On the same test set, score how often the model is right.
 Also score what I would get by ignoring the text completely and always
 guessing the most common label.
 Print both numbers side by side, then explain in plain language what the
-gap means and which number I should trust. Do not assume I know metric names.
+gap means and which number I should trust.
 ```
 
 **Why:** **If these two numbers are close, your model has learned nothing.** Ask this of every performance figure you ever meet, including in papers you referee.
@@ -145,17 +146,17 @@ That is a **shortcut**, and it is the same failure as the skin-lesion classifier
 ```text
 Retrain the same kind of model on only the first 20 training letters,
 then on 50, then on 100, then on 150, then on all of them.
-Plot test accuracy against the number of training examples,
-and draw the do-nothing baseline as a horizontal line.
+Plot how often it is right on held-out letters against the number of
+training examples, and draw the do-nothing score as a horizontal line.
 ```
 
 **Why:** This curve is how you answer 'do I need to label more data?' — a question that costs real money in real projects.
 
-Read the shape, not the individual points — each carries a few percentage points of noise, so a dip in the middle means nothing. On this corpus the curve is **still climbing at the right-hand edge**, and that is the useful answer: it says more labelled letters would still buy you accuracy. A curve that had gone flat would have said the opposite — stop labelling, you have enough.
+Read the shape, not the individual points — each carries a few percentage points of noise, so a dip in the middle means nothing. On this corpus the curve is **still climbing at the right-hand edge**, and that is the useful answer: it says more labelled letters would still help. A curve that had gone flat would have said the opposite — stop labelling, you have enough.
 
 <br>
 
-### 7 · Train and test accuracy, as the model is given more freedom
+### 7 · How often right on training vs held-out, as freedom grows
 
 *Goes in: code cell*
 
@@ -168,16 +169,16 @@ Train the same kind of text classifier seven times, each time freer to
 memorise the training letters. Use these freedom settings (C): 0.01, 0.1,
 1, 10, 100, 1000, 10000 — small C is rigid, large C is free.
 
-For each one record BOTH the accuracy on the training set and the accuracy
-on the test set. Print a table with the two numbers and the gap between
-them, then plot both curves against C with a logarithmic x-axis, and draw
-the do-nothing baseline as a horizontal line.
-Print which freedom setting gave the best TEST accuracy.
+For each one record BOTH how often it is right on the training letters and
+how often it is right on the held-out letters. Print a table with the two
+numbers and the gap between them, then plot both curves against C with a
+logarithmic x-axis, and draw the do-nothing score as a horizontal line.
+Print which freedom setting did best on the held-out letters.
 ```
 
-**Why:** **Look at the gap, not the level.** Training accuracy climbs to 100% and stays there. Test accuracy stops improving somewhere in the middle and then drifts *down*. Everything to the right of that peak is the model memorising — including memorising the roughly one-in-eight labels that are deliberately wrong.
+**Why:** **Look at the gap, not the level.** On training letters it climbs to always-right and stays there. On held-out letters it stops improving somewhere in the middle and then drifts *down*. Everything to the right of that peak is the model memorising — including memorising the roughly one-in-eight labels that are deliberately wrong.
 
-This is why reporting a single accuracy figure is not enough, and why a model that scores 100% on its training data is a warning rather than an achievement.
+This is why a single success number is not enough, and why a model that is never wrong on its training data is a warning rather than an achievement.
 
 <br>
 
@@ -190,8 +191,8 @@ Randomly shuffle the training labels so they no longer match their letters,
 then train a text classifier on that shuffled data. Give this one plenty of
 freedom to memorise those scrambled answers tightly (a large C, around 100).
 Repeat the whole thing 20 times with 20 different shuffles, and report the
-AVERAGE training accuracy and the AVERAGE test accuracy, with the
-do-nothing baseline next to them.
+AVERAGE how often it is right on training and on held-out letters, with the
+do-nothing score next to them.
 ```
 
 **Why:** **Why twenty times?** The test set is 160 letters, so a single run still carries a margin of error of about 4 percentage points — one run tells you very little. Averaging twenty runs is the difference between a number and a measurement, and that is itself one of the lessons.
@@ -235,9 +236,9 @@ Using the images in images/ and the labels in images_labels.csv,
 flatten each image to a row of pixel values and split 80/20,
 keeping the balance of labels.
 Train a model that predicts the label from those pixels, call it `clf`,
-and report its accuracy on the held-out 20% as `acc`.
-Also report what a classifier that always predicts the most common
-label would score, and show 8 test images it got wrong.
+and report how often it is right on the held-out 20% as `acc`.
+Also report what always guessing the most common label would score,
+and show 8 test images it got wrong.
 ```
 
 **Why:** Note how little changed from Notebook 1. A row of pixel values behaves, for these purposes, exactly like a row of word counts.
@@ -277,8 +278,8 @@ Load images_clean_labels.csv and the images in images_clean/ the
 same way as before.
 Use the ALREADY-TRAINED classifier `clf` to predict them - do not
 retrain anything.
-Print its accuracy on this set next to its accuracy on the earlier
-held-out test set, and print the difference in percentage points.
+Print how often it is right on this set next to how often it was right
+on the earlier held-out set, and print the difference in percentage points.
 Then show a cross-tab of label against survey for this new set.
 ```
 
@@ -301,7 +302,7 @@ Retrain the same kind of pixel classifier on the masked training images.
 
 Print a small table with three rows: the original model's score on
 the other survey, the retrained model's score on the other survey,
-and the baseline. Then draw the new weight heatmap.
+and the do-nothing score. Then draw the new weight heatmap.
 ```
 
 **Why:** Masking is the blunt fix and it is the right one here because we *know* what the artefact is. When you do not know, the honest answer is to collect data that does not have the correlation in it.
@@ -316,7 +317,7 @@ and the baseline. Then draw the new weight heatmap.
 Load the built-in handwritten digits dataset from scikit-learn.
 Show me 10 example images with their labels.
 Then split 80/20 and train a model that predicts the digit from the
-pixels on the training part, and report its accuracy on the held-out 20%.
+pixels on the training part, and report how often it is right on the held-out 20%.
 Keep the fitted model in a variable called `clf`.
 Finally show a grid of the test images it got wrong, each labelled
 with the true digit and what it guessed.
@@ -335,8 +336,8 @@ Add random speckles to the test images (pixel values run 0 to 16;
 use noise of size about 4), and clip the result back into that range.
 
 Then print a small table comparing CLEAN versus NOISY:
-  - accuracy on each
-  - the model's MEAN CONFIDENCE on each (the highest predicted
+  - how often it is right on each
+  - how sure it claims to be on each (the highest predicted
     probability, averaged over all test images)
 Print how many percentage points each one dropped.
 
@@ -570,7 +571,7 @@ of `gold`. Treat a version with nothing pasted as 'not run' rather than 0%.
 Show how often each version is exactly right as a bar chart, print every
 case where version 4 was right and version 1 was wrong, then explain in
 plain language which prompt won and why — including whether near misses
-should count. Do not assume I know metric names.
+should count.
 ```
 
 **Why:** Note what the prompt has to spell out: the ID shape, the XXXX convention, and the NOT STATED string. Without those three facts the AI writes a reader that silently drops a quarter of the answers — the lesson of this notebook, applied to itself. The reference scorer also copes with several answers arriving on one line, which is what the assistant usually does.
