@@ -77,8 +77,8 @@ archive/ and pdfs/ folders are alongside this notebook.
 
 Using the letters.csv data, split it 80/20 into a training set and a test
 set, keeping the balance of labels the same in both.
-Train a TF-IDF + logistic regression text classifier on the training set
-only, and call the fitted model `model`.
+Train a text classifier that learns which words predict each label
+on the training set only, and call the fitted model `model`.
 Report its accuracy on the test set and store it in a variable called `acc`.
 Use the 'label' column as the answer, not 'true_label'.
 ```
@@ -162,14 +162,15 @@ Download https://fabsilvestri.github.io/ai-from-the-inside/corpus.zip
 and unzip it into the current folder, so that letters.csv and the
 archive/ and pdfs/ folders are alongside this notebook.
 
-Train the same TF-IDF + logistic regression classifier at each of these
-values of C: 0.01, 0.1, 1, 10, 100, 1000, 10000.
+Train the same kind of text classifier seven times, each time freer to
+memorise the training letters. Use these freedom settings (C): 0.01, 0.1,
+1, 10, 100, 1000, 10000 — small C is rigid, large C is free.
 
 For each one record BOTH the accuracy on the training set and the accuracy
 on the test set. Print a table with the two numbers and the gap between
 them, then plot both curves against C with a logarithmic x-axis, and draw
 the do-nothing baseline as a horizontal line.
-Print which C gave the best TEST accuracy.
+Print which freedom setting gave the best TEST accuracy.
 ```
 
 **Why:** **Look at the gap, not the level.** Training accuracy climbs to 100% and stays there. Test accuracy stops improving somewhere in the middle and then drifts *down*. Everything to the right of that peak is the model memorising — including memorising the roughly one-in-eight labels that are deliberately wrong.
@@ -185,7 +186,7 @@ This is why reporting a single accuracy figure is not enough, and why a model th
 ```text
 Randomly shuffle the training labels so they no longer match their letters,
 then train a text classifier on that shuffled data. Give this one plenty of
-freedom to memorise: use LogisticRegression with C=100.
+freedom to memorise those scrambled answers tightly (a large C, around 100).
 Repeat the whole thing 20 times with 20 different shuffles, and report the
 AVERAGE training accuracy and the AVERAGE test accuracy, with the
 do-nothing baseline next to them.
@@ -231,8 +232,8 @@ archive/ and pdfs/ folders are alongside this notebook.
 Using the images in images/ and the labels in images_labels.csv,
 flatten each image to a row of pixel values and split 80/20,
 keeping the balance of labels.
-Train a LOGISTIC REGRESSION classifier, call it `clf`, and report
-its accuracy on the held-out 20% as `acc`.
+Train a model that predicts the label from those pixels, call it `clf`,
+and report its accuracy on the held-out 20% as `acc`.
 Also report what a classifier that always predicts the most common
 label would score, and show 8 test images it got wrong.
 ```
@@ -250,13 +251,11 @@ Download https://fabsilvestri.github.io/ai-from-the-inside/corpus.zip
 and unzip it into the current folder, so that letters.csv and the
 archive/ and pdfs/ folders are alongside this notebook.
 
-Take the fitted classifier's coefficients, reshape them back into a
-48x48 image, and display it as a heatmap with a colour bar, so that
-pixels pushing towards each of the two classes are visible.
+Turn what the model learned into a 48x48 heatmap with a colour bar,
+so pixels that push towards each of the two labels are visible.
 
-Then print the average absolute weight inside the top-left 6x6 corner
-of the image, and compare it to the average absolute weight over the
-whole image. Print the ratio.
+Then print how strongly the top-left 6x6 corner matters, on average,
+compared with an average pixel over the whole image. Print the ratio.
 ```
 
 **Why:** This is the single most useful diagnostic in applied computer vision, and it is one prompt. **Look at the picture before you read the number.**
@@ -296,7 +295,7 @@ archive/ and pdfs/ folders are alongside this notebook.
 
 Set the top-left 6x6 corner of EVERY image to zero, in both the
 training collection and the other survey's images.
-Retrain the same logistic regression on the masked training images.
+Retrain the same kind of pixel classifier on the masked training images.
 
 Print a small table with three rows: the original model's score on
 the other survey, the retrained model's score on the other survey,
@@ -314,14 +313,14 @@ and the baseline. Then draw the new weight heatmap.
 ```text
 Load the built-in handwritten digits dataset from scikit-learn.
 Show me 10 example images with their labels.
-Then split 80/20 and train a LOGISTIC REGRESSION classifier on the
-training part, and report its accuracy on the held-out 20%.
+Then split 80/20 and train a model that predicts the digit from the
+pixels on the training part, and report its accuracy on the held-out 20%.
 Keep the fitted model in a variable called `clf`.
 Finally show a grid of the test images it got wrong, each labelled
 with the true digit and what it guessed.
 ```
 
-**Why:** The model type is pinned deliberately. Different classifiers behave very differently in the second half of this notebook — a random forest, for instance, *does* lose confidence under noise, which would demonstrate the opposite of the point being made.
+**Why:** Keep the model type simple and linear if the AI offers a choice — the confidence lesson in the next prompt only lands clearly with that family of models.
 
 <br>
 
@@ -330,8 +329,8 @@ with the true digit and what it guessed.
 *Goes in: code cell*
 
 ```text
-Add Gaussian noise with standard deviation 4.0 to the test images
-(the pixel scale runs 0 to 16), and clip the result back into that range.
+Add random speckles to the test images (pixel values run 0 to 16;
+use noise of size about 4), and clip the result back into that range.
 
 Then print a small table comparing CLEAN versus NOISY:
   - accuracy on each
@@ -344,7 +343,7 @@ answers on the noisy images, and show a few noisy images next to
 their clean originals.
 ```
 
-**Why:** The noise level is pinned because the demo only works in a narrow band: at sd=2 accuracy barely moves and there is nothing to see; at sd=8 the digits are destroyed and the failure is unsurprising.
+**Why:** The noise level is pinned in this notebook because the demo only works in a narrow band: too little and nothing moves; too much and the digits are destroyed and the failure is unsurprising.
 
 <br>
 
