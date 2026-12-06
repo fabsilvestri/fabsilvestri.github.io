@@ -92,12 +92,14 @@ Use the 'label' column as the answer, not 'true_label'.
 *Goes in: code cell*
 
 ```text
-What accuracy would I get on the same test set by ignoring the text
-completely and always predicting the most common label?
-Print that number next to the model's accuracy so I can compare them.
+On the same test set, score how often the model is right.
+Also score what I would get by ignoring the text completely and always
+guessing the most common label.
+Print both numbers side by side, then explain in plain language what the
+gap means and which number I should trust. Do not assume I know metric names.
 ```
 
-**Why:** **If these two numbers are close, your model has learned nothing.** Ask this of every accuracy figure you ever meet, including in papers you referee.
+**Why:** **If these two numbers are close, your model has learned nothing.** Ask this of every performance figure you ever meet, including in papers you referee.
 
 <br>
 
@@ -565,8 +567,10 @@ expression, ignoring bold markers, table pipes, arrows, bullets and any
 other text on the line, and compares them against the correct_date column
 of `gold`. Treat a version with nothing pasted as 'not run' rather than 0%.
 
-Show accuracy for each version as a bar chart and print every case where
-version 4 was right and version 1 was wrong.
+Show how often each version is exactly right as a bar chart, print every
+case where version 4 was right and version 1 was wrong, then explain in
+plain language which prompt won and why — including whether near misses
+should count. Do not assume I know metric names.
 ```
 
 **Why:** Note what the prompt has to spell out: the ID shape, the XXXX convention, and the NOT STATED string. Without those three facts the AI writes a reader that silently drops a quarter of the answers — the lesson of this notebook, applied to itself. The reference scorer also copes with several answers arriving on one line, which is what the assistant usually does.
