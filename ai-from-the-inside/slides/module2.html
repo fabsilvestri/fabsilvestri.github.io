@@ -157,6 +157,24 @@ footer, header, hgroup, main, menu, nav, section {
 .gold   { color: var(--gold); }
 .teal   { color: var(--teal-d); }
 
+/* Paper title emphasis (Attention Is All You Need, etc.) */
+.paper-title {
+  color: #0B3A6B; /* dark blue */
+  font-weight: 700;
+}
+.reveal blockquote .paper-title {
+  color: #0B3A6B;
+}
+
+/* Divider subtitle: avoid orphan last word without shrinking meaning */
+section.divider .muted.big.no-orphan {
+  font-size: 1.18em; /* slightly under .big 1.3em so the line can hold */
+  max-width: 28em;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
 .lede {
   font-family: var(--sans);
   font-weight: 700;
@@ -167,6 +185,24 @@ footer, header, hgroup, main, menu, nav, section {
   color: var(--bordeaux);
 }
 .lede--sm { font-size: 1.22em; font-weight: 600; }
+/* Three spoken beats: beat text-harmony--prose justify + fixed column */
+.reveal .slides > section.text-harmony--prose > .lede.lede--beats {
+  font-size: 1.35em;
+  width: auto;
+  max-width: 96%;
+  text-align: center !important;
+  text-align-last: center !important;
+  hyphens: none;
+  -webkit-hyphens: none;
+  text-wrap: unset;
+}
+.reveal .slides > section.text-harmony--prose > .lede.lede--beats .beat {
+  display: block;
+  white-space: nowrap;
+  width: max-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
 /* Secondary line under a hero lede: smaller, muted gray */
 .lede-quiet {
   font-family: var(--sans);
@@ -1097,7 +1133,7 @@ body.notes-open .deck-footer { right: calc(30vw + 26px); }
   margin-bottom: 0.38em;
   line-height: 1.32;
 }
-/* Long playbook lists (10–12 lines) still need to fit one frame */
+/* Long checklist lists (10–12 lines) still need to fit one frame */
 .reveal .slides > section.text-harmony--bullets > .steps:has(> li:nth-child(10)) {
   font-size: 0.98em;
 }
@@ -1371,7 +1407,7 @@ body.notes-open .deck-footer { right: calc(30vw + 26px); }
 <li><b>A bad turn poisons later ones.</b> Errors stay in the transcript as “facts”.</li>
 <li><b>A fresh chat really helps.</b> Clean desk. Not superstition, the correct fix.</li>
 </ul>
-<div class="takeaway mt"><span class="lbl">Playbook line 8</span>
+<div class="takeaway mt"><span class="lbl">Checklist line 8</span>
  When a conversation goes wrong, do not argue. Start a new chat and bring only the good parts forward.</div>
 <aside class="notes"><p>Poisoned transcript is the most immediately useful point.</p></aside>
 </section>
@@ -1435,7 +1471,7 @@ RULES for every answer:
 <li><b>Length wins.</b> After many turns, the system prompt competes with a lot of other text.</li>
 <li><b>Procedures beat prohibitions.</b> “Do this, in this order” beats “don’t do that”.</li>
 </ul>
-<div class="takeaway mt"><span class="lbl">Playbook line 9</span>
+<div class="takeaway mt"><span class="lbl">Checklist line 9</span>
  Write rules as procedures, not prohibitions.</div>
 </section>
 
@@ -1549,7 +1585,7 @@ Now do the same for:
 <li>Evidence lands on the desk <em>before</em> the conclusion.</li>
 <li>You can read that evidence yourself in seconds.</li>
 </ul>
-<div class="takeaway mt"><span class="lbl">Playbook line 10</span>
+<div class="takeaway mt"><span class="lbl">Checklist line 10</span>
  Ask for the evidence before the conclusion. Always.</div>
 </section>
 <section class="vc text-harmony text-harmony--bullets">
@@ -1616,7 +1652,7 @@ If a PDF has no text layer, write "NO TEXT LAYER" and continue, do not stop the 
 3. Tell me which specific input would break it.
 4. Do not defend your work. Only find problems.
 </div>
-<div class="takeaway mt"><span class="lbl">Playbook line 11</span>
+<div class="takeaway mt"><span class="lbl">Checklist line 11</span>
  Never accept the first output. Make it attack its own work, then check the attacks.</div>
 </section>
 <section class="exercise vc text-harmony text-harmony--bullets">
@@ -1761,7 +1797,7 @@ For each: Original | Normalised | Confidence | Why
 
 Then wait. Do not write code until I confirm.
 </div>
-<div class="takeaway mt"><span class="lbl">Playbook line 14</span>
+<div class="takeaway mt"><span class="lbl">Checklist line 14</span>
  For anything non-trivial, make it state assumptions before it acts.</div>
 </section>
 <section class="failure vc text-harmony text-harmony--bullets">
@@ -1781,7 +1817,7 @@ Then wait. Do not write code until I confirm.
 <li>When one disappoints, edit it there, do not start over in a chat.</li>
 <li>Reuse. Most research tasks are the same few shapes.</li>
 </ol>
-<div class="takeaway mt"><span class="lbl">Playbook line 15</span>
+<div class="takeaway mt"><span class="lbl">Checklist line 15</span>
  Your prompts are research instruments. Version them and reuse them.</div>
 </section>
 <section class="section-takeaway statement vc text-harmony text-harmony--prose">
@@ -1881,7 +1917,7 @@ QUESTION: ..
 <li>Ask something you are sure is <b>not</b> there, and confirm it says so.</li>
 <li>A system that never admits ignorance is not a research tool.</li>
 </ol>
-<div class="takeaway mt"><span class="lbl">Playbook line 12</span>
+<div class="takeaway mt"><span class="lbl">Checklist line 12</span>
  Test grounded systems on facts you know, including one they should not answer.</div>
 </section>
 <section class="exercise vc text-harmony text-harmony--bullets">
@@ -2112,7 +2148,7 @@ QUESTION: ..
 <li><b>Make every step visible</b> and <b>count</b> files found, read, rows written.</li>
 <li><b>Cap the loop.</b> A hard maximum number of steps, always.</li>
 </ol>
-<div class="takeaway mt"><span class="lbl">Playbook line 13</span>
+<div class="takeaway mt"><span class="lbl">Checklist line 13</span>
  Agents are for narrow, repetitive, verifiable tasks at a scale you cannot do by hand.</div>
 </section>
 <section class="exercise vc text-harmony text-harmony--bullets">
@@ -2293,11 +2329,11 @@ Stop after each file. Do not process everything at once.
 </section>
 
 <!-- ==== 04-close.html ==== -->
-<!-- ============ M2 · CLOSE + PLAYBOOK ============ -->
+<!-- ============ M2 · CLOSE + CHECKLIST ============ -->
 <section class="divider vc">
 <div class="num">6</div>
 <h2>Where this leaves you</h2>
-<p class="muted big">Playbook, obligations, and what to do next</p>
+<p class="muted big">Your checklist, your obligations, and what to do next</p>
 </section>
 <section class="vc text-harmony text-harmony--bullets">
 <h2>Layers you can now name</h2>
@@ -2334,7 +2370,7 @@ Stop after each file. Do not process everything at once.
 </div>
 <aside class="notes">
 <p>Plus: agents for narrow verifiable tasks; state assumptions; version your prompts.
- Full text is in the playbook document.</p>
+ Full text is in the written checklist document.</p>
 </aside>
 </section>
 <section class="failure vc text-harmony text-harmony--bullets">
