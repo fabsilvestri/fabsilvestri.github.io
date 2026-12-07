@@ -741,7 +741,7 @@ are entirely NOT STATED.
 
 ## The six reusable patterns
 
-These are not tied to any exercise. They are the ones worth keeping after today — the full versions, with commentary, are in `playbook/PROMPT_PLAYBOOK.md`.
+These are not tied to any exercise. They are the ones worth keeping after today — the full versions, with commentary, are in `PROMPT_CHECKLIST.md`.
 
 ### Pattern 1 — The structured extraction
 
