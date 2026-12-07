@@ -157,6 +157,24 @@ footer, header, hgroup, main, menu, nav, section {
 .gold   { color: var(--gold); }
 .teal   { color: var(--teal-d); }
 
+/* Paper title emphasis (Attention Is All You Need, etc.) */
+.paper-title {
+  color: #0B3A6B; /* dark blue */
+  font-weight: 700;
+}
+.reveal blockquote .paper-title {
+  color: #0B3A6B;
+}
+
+/* Divider subtitle: avoid orphan last word without shrinking meaning */
+section.divider .muted.big.no-orphan {
+  font-size: 1.18em; /* slightly under .big 1.3em so the line can hold */
+  max-width: 28em;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
 .lede {
   font-family: var(--sans);
   font-weight: 700;
@@ -167,6 +185,24 @@ footer, header, hgroup, main, menu, nav, section {
   color: var(--bordeaux);
 }
 .lede--sm { font-size: 1.22em; font-weight: 600; }
+/* Three spoken beats: beat text-harmony--prose justify + fixed column */
+.reveal .slides > section.text-harmony--prose > .lede.lede--beats {
+  font-size: 1.35em;
+  width: auto;
+  max-width: 96%;
+  text-align: center !important;
+  text-align-last: center !important;
+  hyphens: none;
+  -webkit-hyphens: none;
+  text-wrap: unset;
+}
+.reveal .slides > section.text-harmony--prose > .lede.lede--beats .beat {
+  display: block;
+  white-space: nowrap;
+  width: max-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
 /* Secondary line under a hero lede: smaller, muted gray */
 .lede-quiet {
   font-family: var(--sans);
@@ -1097,7 +1133,7 @@ body.notes-open .deck-footer { right: calc(30vw + 26px); }
   margin-bottom: 0.38em;
   line-height: 1.32;
 }
-/* Long playbook lists (10–12 lines) still need to fit one frame */
+/* Long checklist lists (10–12 lines) still need to fit one frame */
 .reveal .slides > section.text-harmony--bullets > .steps:has(> li:nth-child(10)) {
   font-size: 0.98em;
 }
@@ -1636,8 +1672,8 @@ body.notes-open .deck-footer { right: calc(30vw + 26px); }
 <span class="eyebrow">Section 1 · what to carry forward</span>
 <div class="takeaway"><span class="lbl">Takeaway</span>
 <p style="margin:0">If you can write the rule, write the rule. Use machine learning only when the rule cannot be written, which, for anything involving human meaning, is almost always.</p></div>
-<p class="muted mt2 small">Playbook line 1: <em>"Before reaching for AI, ask whether a rule would do."</em></p>
-<aside class="notes"><p>Each section ends with one playbook line. By 17:00 they will have about a dozen.</p></aside>
+<p class="muted mt2 small">Checklist line 1: <em>"Before reaching for AI, ask whether a rule would do."</em></p>
+<aside class="notes"><p>Each section ends with one checklist line. By 17:00 they will have about a dozen.</p></aside>
 </section>
 
 <!-- ==== 02-data-training-eval.html ==== -->
@@ -1713,7 +1749,7 @@ body.notes-open .deck-footer { right: calc(30vw + 26px); }
 <li><b>Did they agree?</b> If two labellers disagree 30% of the time, no model can be more than 70% "right".</li>
 <li><b>Who is missing?</b> Which languages, periods, genres, and people are not in the table at all?</li>
 </ul>
-<div class="takeaway mt2"><span class="lbl">Playbook line 2</span>
+<div class="takeaway mt2"><span class="lbl">Checklist line 2</span>
  "Whose judgement is encoded in this system's answers?", ask it of every AI tool you are asked to trust.</div>
 <aside class="notes">
 <p>The inter-annotator agreement point is the one that lands hardest with quantitative students:
@@ -1995,7 +2031,7 @@ means and which number I should trust.
 <span class="eyebrow">Section 2 · what to carry forward</span>
 <div class="takeaway"><span class="lbl">Takeaway</span>
 <p style="margin:0">Data is a human artefact. Training is dumb repetition at scale. Evaluation is only honest on unseen data, and you can ask the chatbot to compute and explain the scores.</p></div>
-<p class="muted mt">Playbook line 3: <em>"Never accept a success number without a do-nothing comparison and the failure cases."</em></p>
+<p class="muted mt">Checklist line 3: <em>"Never accept a success number without a do-nothing comparison and the failure cases."</em></p>
 <aside class="notes"><p>Then straight into Exercise 1, they are ready to see this happen for real.</p></aside>
 </section>
 
@@ -2112,7 +2148,7 @@ next to the do-nothing score.
 <span class="eyebrow">Exercise 1 · debrief</span>
 <p class="lede lede--sm">You just did the whole thing: collected data, trained a model,
  evaluated honestly, inspected what it learned, and broke it.</p>
-<div class="takeaway mt2"><span class="lbl">Playbook line 4</span>
+<div class="takeaway mt2"><span class="lbl">Checklist line 4</span>
  "Ask the machine to show me what it got wrong, and what features it used.", the two prompts that
  turn a black box into something you can actually judge.</div>
 <aside class="notes">
@@ -2129,7 +2165,7 @@ next to the do-nothing score.
 <section class="divider vc">
 <div class="num">3</div>
 <h2>Neurons, images, sequences</h2>
-<p class="muted big">Three architectures, three things they made possible, three things they could not do</p>
+<p class="muted big no-orphan">Three architectures, three things they made possible, <span class="nowrap">three things they could not do</span></p>
 <aside class="notes">
 <p>Frame this as a history with a purpose: each architecture exists because the previous one hit a wall.
  The wall that stopped the third one is what Transformers solved.</p>
@@ -2568,7 +2604,7 @@ it claims to be, clean versus noisy, and how many points each dropped.
 <span class="eyebrow">Section 3 · what to carry forward</span>
 <div class="takeaway"><span class="lbl">Takeaway</span>
 <p style="margin:0">Each architecture is a bet about the <b>shape</b> of the data: fixed-size (feed-forward), spatial (CNN), sequential (RNN). And each learns whatever shortcut works, including ones you would never accept if you could see them.</p></div>
-<p class="muted mt2 small">Playbook line 5: <em>"When a model performs suspiciously well, look for the shortcut before celebrating."</em></p>
+<p class="muted mt2 small">Checklist line 5: <em>"When a model performs suspiciously well, look for the shortcut before celebrating."</em></p>
 <aside class="notes"><p>Break here, 15 minutes. Announce the exact return time and hold to it.</p></aside>
 </section>
 
@@ -2585,7 +2621,7 @@ it claims to be, clean versus noisy, and how many points each dropped.
 <section class="vc text-harmony text-harmony--prose">
 <span class="eyebrow">2017</span>
 <p class="lede">A paper with an arrogant title and, as it turned out, an accurate one.</p>
-<blockquote class="mt2">"Attention Is All You Need"<cite>Vaswani et al., 2017, the paper that every system in this course descends from</cite></blockquote>
+<blockquote class="mt2"><span class="paper-title">"Attention Is All You Need"</span><cite>Vaswani et al., 2017, the paper that every system in this course descends from</cite></blockquote>
 <p class="muted mt">Its proposal: throw away the sequential reading entirely. Let every word look at every other word, all at once.</p>
 <aside class="notes">
 <p>Worth naming: this came out of Google, was aimed at machine translation, and nobody involved
@@ -2780,7 +2816,9 @@ it claims to be, clean versus noisy, and how many points each dropped.
 </section>
 <section class="statement statement--dark vc t-center text-harmony text-harmony--prose">
 <span class="eyebrow">Now, the training objective</span>
-<p class="lede">Take a piece of text. Hide the last token. <span class="gold">Guess it.</span></p>
+<p class="lede lede--beats"><span class="beat">Take a short piece of ordinary text.</span>
+<span class="beat">Hide the last token so you cannot see it.</span>
+<span class="beat gold">Then guess which token belongs there.</span></p>
 <p class="muted mt2">Repeat approximately a trillion times.</p>
 <aside class="notes">
 <p>Deliver this slowly, then stop talking for three full seconds. Most people expect something
@@ -3122,7 +3160,7 @@ it claims to be, clean versus noisy, and how many points each dropped.
 <section class="statement statement--dark vc t-center text-harmony text-harmony--prose">
 <p class="lede">Give it the material. <span class="gold">Ask it to transform, not to remember.</span></p>
 <p class="muted mt2">That single habit removes most of the risk and keeps almost all of the value.</p>
-<aside class="notes"><p>Playbook line 6, and the design principle behind the whole afternoon.</p></aside>
+<aside class="notes"><p>Checklist line 6, and the design principle behind the whole afternoon.</p></aside>
 </section>
 
 <!-- ==== 06-exercise3-close.html ==== -->
@@ -3179,7 +3217,7 @@ constructed rather than recalled.
 </div>
 <p class="mt">Sometimes this works remarkably well. Sometimes it confidently defends fiction.
  <b>You cannot tell which in advance: that is the point.</b></p>
-<div class="takeaway mt"><span class="lbl">Playbook line 7</span>
+<div class="takeaway mt"><span class="lbl">Checklist line 7</span>
  Asking a model to check itself is worth doing and is <em>not</em> verification. Only a source you
  opened yourself is verification.</div>
 <aside class="notes">
@@ -3193,7 +3231,7 @@ constructed rather than recalled.
 <span class="eyebrow">Section 4 · what to carry forward</span>
 <div class="takeaway"><span class="lbl">Takeaway</span>
 <p style="margin:0">A language model guesses the next word from what is on its desk. Give it the material and ask it to transform; do not quiz its memory as if it kept a library.</p></div>
-<p class="muted mt2 small">Playbook line 6: <em>"Give it the material; ask it to transform, not remember."</em></p>
+<p class="muted mt2 small">Checklist line 6: <em>"Give it the material; ask it to transform, not remember."</em></p>
 </section>
 
 <section class="divider vc">
@@ -3247,8 +3285,8 @@ constructed rather than recalled.
 <li>Give it the material. Ask it to transform, not to remember.</li>
 <li>Self-checking is worth a prompt and is never verification.</li>
 </ol>
-<p class="muted mt">Page 1 of your playbook is now full. The afternoon fills pages 2 and 3.</p>
-<aside class="notes"><p>The playbook document is in the course folder, remind them it is theirs to keep and extend.</p></aside>
+<p class="muted mt">Page 1 of your written checklist is now full. The afternoon fills pages 2 and 3.</p>
+<aside class="notes"><p>The written checklist document is in the course folder, remind them it is theirs to keep and extend.</p></aside>
 </section>
 <section class="failure vc text-harmony text-harmony--bullets">
 <h2>What I have not told you</h2>
