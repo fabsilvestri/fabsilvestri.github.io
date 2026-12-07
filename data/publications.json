@@ -1,20 +1,20 @@
 {
-  "last_updated": "2026-12-06",
-  "generated_at": "2026-12-06T12:51:04+00:00",
+  "last_updated": "2026-12-07",
+  "generated_at": "2026-12-07T14:37:33+00:00",
   "citations_fetched_at": "2026-11-23",
   "scholar_citations": 11382,
   "source": "https://api.openalex.org/works?filter=author.id:A5044165871",
-  "count": 257,
+  "count": 258,
   "counts_by_type": {
     "a_star_conf": 84,
     "q1_journal": 39,
     "other_conf": 65,
     "other_journal": 8,
-    "workshop": 22,
+    "workshop": 23,
     "preprint": 39
   },
   "counts_by_topic": {
-    "ir": 94,
+    "ir": 95,
     "recsys": 41,
     "llm": 29,
     "agents": 11,
@@ -4144,6 +4144,29 @@
       "url_publisher": "https://doi.org/10.1007/978-3-319-25252-0_26",
       "url_arxiv": null,
       "type": "other_conf",
+      "topics": [
+        "ir"
+      ],
+      "citations": 0
+    },
+    {
+      "key": "doi/10.1145/2740908.2744112",
+      "title": "Large-scale Contextual Query-to-Ad Matching and Retrieval System for Sponsored Search: (Abstract)",
+      "authors": [
+        "R. A. Baeza-Yates",
+        "N. Djuric",
+        "M. Grbovic",
+        "V. Radosavljević",
+        "F. Silvestri"
+      ],
+      "year": 2015,
+      "venue": "International World Wide Web Conference",
+      "venue_short": "WWW",
+      "abbrev": "www",
+      "url": "https://doi.org/10.1145/2740908.2744112",
+      "url_publisher": "https://doi.org/10.1145/2740908.2744112",
+      "url_arxiv": null,
+      "type": "workshop",
       "topics": [
         "ir"
       ],
