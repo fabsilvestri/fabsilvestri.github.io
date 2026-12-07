@@ -686,8 +686,10 @@ section.failure h4 { color: var(--alert); }
   background: #14131A;
   color: #F2EEE6;
   border-radius: 8px;
-  margin: 0.95em 0 0;            /* room for floating badge */
-  padding: 1.1em 1.2em 1.1em;
+  margin: 0.35em 0 0;
+  /* Top padding reserves space for the in-box PROMPT badge.
+     Do not use a negative-top floating badge: overflow-y:auto clips it. */
+  padding: 1.85em 1.2em 1.1em;
   font-family: var(--mono);
   font-size: 26px;
   line-height: 1.42;
@@ -698,6 +700,7 @@ section.failure h4 { color: var(--alert); }
   position: relative;
   border: 1px solid #3A3648;
   max-height: min(460px, 52vh);
+  overflow-x: hidden;
   overflow-y: auto;
   box-sizing: border-box;
   flex: 0 1 auto;
@@ -706,16 +709,28 @@ section.failure h4 { color: var(--alert); }
   max-height: min(420px, 48vh);
   font-size: 22px;
   line-height: 1.38;
-  padding: 1em 1.05em 1.05em;
-  margin: 0.95em 0 0;
+  padding: 1.75em 1.05em 1.05em;
+  margin: 0.35em 0 0;
 }
 .prompt::before {
   content: "PROMPT";
-  position: absolute; top: -.72em; left: 1em;
-  background: var(--bordeaux); color: #FFFFFF;
-  font-family: var(--sans); font-size: 14px; font-weight: 800;
-  letter-spacing: .12em; padding: .22em .7em; border-radius: 3px;
+  position: absolute;
+  top: 0.7em;
+  left: 1em;
+  background: var(--bordeaux);
+  color: #FFFFFF;
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  padding: 0.35em 0.75em;
+  border-radius: 3px;
   z-index: 2;
+  line-height: 1.35;
+  display: inline-block;
+  box-sizing: border-box;
+  overflow: visible;
+  -webkit-font-smoothing: antialiased;
 }
 .prompt.is-bad::before      { content: "WEAK PROMPT";   background: var(--alert); }
 .prompt.is-good::before     { content: "STRONG PROMPT"; background: var(--teal-d); }
@@ -1063,6 +1078,23 @@ body.notes-open .deck-footer { right: calc(30vw + 26px); }
 .reveal .slides > section.text-harmony--bullets > .grid.g2 > .steps > li {
   margin-bottom: 0.32em;
   line-height: 1.28;
+}
+.reveal .slides > section.text-harmony--bullets > .grid.g2 > div > .col-label {
+  margin: 0 0 0.35em;
+  font-size: 1.05em;
+  line-height: 1.25;
+  color: var(--ink);
+  font-weight: 700;
+}
+.reveal .slides > section.text-harmony--bullets > .grid.g2 > div > ul {
+  margin: 0;
+  padding-left: 1.15em;
+  font-size: 1.02em;
+  line-height: 1.34;
+  max-width: none;
+}
+.reveal .slides > section.text-harmony--bullets > .grid.g2 > div > ul > li {
+  margin: 0.32em 0;
 }
 .reveal .slides > section.prompt-slide > ul,
 .reveal .slides > section.prompt-slide > ol {
