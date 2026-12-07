@@ -253,7 +253,7 @@ section.divider .muted.big.no-orphan {
   --frame-title-pad-right: 48px;
   --frame-title-gap: 0.55em;     /* space under title before body */
   --frame-title-size: 2.05em;    /* ~61px — match bullet-only titles */
-  --frame-title-line: 1.15;
+  --frame-title-line: 1.35;
 }
 .reveal .slides > section:not(.title):not(.divider):not(.statement--dark):not(.text-harmony--prose) {
   display: flex !important;
@@ -449,9 +449,10 @@ section.failure h4 { color: var(--alert); }
   margin: 0 0 var(--frame-title-gap);  /* body gap; fitMediaSplit still equalizes rest */
   font-size: var(--frame-title-size) !important;
   line-height: var(--frame-title-line);
+  overflow: visible;
 }
 .reveal .slides > section.fig-slide > .media-split {
-  flex: 0 1 auto;                 /* size to figure; JS equalizes margins */
+  flex: 0 0 auto;                 /* do not flex-shrink — that clips fig/copy via overflow:hidden */
   min-height: 0;
   width: 100%;
   overflow: hidden;
@@ -502,7 +503,7 @@ section.failure h4 { color: var(--alert); }
   justify-content: center;        /* same vertical midpoint as painted figure */
   box-sizing: border-box;
   padding-right: 0.15em;
-  padding-bottom: 0.4em;          /* keep last line above overflow clip */
+  padding-bottom: 0.55em;         /* keep descenders above overflow clip */
   /* base size; fitMediaSplit() raises toward ~42–48px when content fits */
   font-size: clamp(24px, 3.2vh, 36px);
   line-height: 1.28;
@@ -2668,6 +2669,8 @@ function fitFrameTitles(section) {
     if (best >= floor + 0.5 && el.scrollWidth <= avail + 1) {
       el.style.fontSize = best + 'px';
       el.style.whiteSpace = 'nowrap';
+      el.style.lineHeight = '1.35';
+      el.style.overflow = 'visible';
     } else {
       /* Still too long at floor: wrap at a slightly smaller size so two lines fit */
       el.style.whiteSpace = 'normal';
@@ -2830,6 +2833,8 @@ function fitMediaSplit(section) {
     copy.style.fontSize = '';
     fig.style.maxHeight = '';
     fig.style.height = 'auto';
+    fig.style.objectFit = '';
+    fig.style.objectPosition = '';
     fig.style.width = '100%';
     split.style.marginTop = '0';
     split.style.marginBottom = '0';
@@ -2843,13 +2848,16 @@ function fitMediaSplit(section) {
       var scale = sectionRect.height / section.clientHeight;
       if (!scale || scale < 0.05) return;
 
-      // Space from title to the visible bottom (section or fixed footer, whichever is higher)
+      // Space from title border-box to the visible bottom (section or fixed footer)
       var bottomLimit = Math.min(sectionRect.bottom, footerTop);
-      var availableInSection = (sectionRect.bottom - h2Rect.bottom) / scale;
-      var availableToFooter = (bottomLimit - h2Rect.bottom) / scale;
+      var h2Style = window.getComputedStyle(h2);
+      var h2MarginBottom = parseFloat(h2Style.marginBottom) || 0;
+      // getBoundingClientRect excludes margins — reserve h2 margin-bottom so flex does not shrink the split
+      var availableInSection = (sectionRect.bottom - h2Rect.bottom) / scale - h2MarginBottom;
+      var availableToFooter = (bottomLimit - h2Rect.bottom) / scale - h2MarginBottom;
       // Extra viewport gap between section bottom and footer (0 when footer overlaps the slide)
       var sectionToFooter = Math.max(0, (footerTop - sectionRect.bottom) / scale);
-      // Cap content so the block stays above the footline
+      // Cap content so marginTop + height + marginBottom fits without flex-shrink clipping
       var maxContent = Math.min(availableInSection - sectionToFooter, availableToFooter - 24);
       if (maxContent < 80) maxContent = Math.max(60, availableToFooter * 0.82);
 
@@ -2859,17 +2867,21 @@ function fitMediaSplit(section) {
         nh = fig.viewBox.baseVal.height || 0;
       }
       var colW = fig.clientWidth || (split.clientWidth * 0.6);
+      var naturalH = (nw > 0 && nh > 0 && colW > 0) ? (nh * (colW / nw)) : maxContent;
       var contentH;
       if (nw > 0 && nh > 0 && colW > 0) {
-        contentH = Math.min(maxContent, nh * (colW / nw));
+        contentH = Math.min(maxContent, naturalH);
       } else {
         contentH = maxContent;
       }
-      // Keep a little air for equal title/footer gaps, but prefer taller figures for copy
-      contentH = Math.max(40, Math.floor(contentH * 0.92));
+      // Prefer nearly full natural height; leave a little air for equal title/footer gaps
+      contentH = Math.max(40, Math.floor(Math.min(contentH, naturalH) * 0.96));
 
       function applyBox(h) {
         fig.style.maxHeight = h + 'px';
+        fig.style.height = h + 'px';
+        fig.style.objectFit = 'contain';
+        fig.style.objectPosition = 'center top';
         split.style.height = h + 'px';
         split.style.maxHeight = h + 'px';
         copy.style.height = h + 'px';
@@ -2890,29 +2902,27 @@ function fitMediaSplit(section) {
         copy.style.fontSize = Math.max(floor, lo) + 'px';
         return copy.scrollHeight <= copy.clientHeight + 2;
       }
-      var typeFloor = 18;
-      var typeCeil = split.classList.contains('media-split--fig-heavy') ? 52
+      var typeFloor = split.classList.contains('media-split--fig-heavy') ? 24 : 20;
+      var typeCeil = split.classList.contains('media-split--fig-heavy') ? 48
         : (split.classList.contains('media-split--caption') ? 52 : 40);
       var fits = fitCopyType(typeFloor, typeCeil);
-      // If copy still clips, or type is cramped while vertical room remains,
-      // grow the figure a bit so text can sit fully in the frame.
+      // Grow toward natural height (not past it) when copy is cramped or a large empty band remains
       var readable = 26;
       var fsNow = parseFloat(copy.style.fontSize) || 0;
-      // Grow into leftover gap when type is cramped, or when a large empty band remains
-      // under a short figure (landscape / SVG natural aspect).
-      if (contentH < maxContent && (!fits || fsNow < readable || (maxContent - contentH) > 72)) {
-        contentH = Math.min(maxContent, Math.max(contentH + 64, Math.floor(contentH + (maxContent - contentH) * 0.55)));
+      var growCap = Math.min(maxContent, Math.floor(naturalH));
+      if (contentH < growCap && (!fits || fsNow < readable || (growCap - contentH) > 72)) {
+        contentH = Math.min(growCap, Math.max(contentH + 48, Math.floor(contentH + (growCap - contentH) * 0.55)));
         applyBox(contentH);
         fits = fitCopyType(typeFloor, typeCeil);
         fsNow = parseFloat(copy.style.fontSize) || 0;
-        if ((!fits || fsNow < readable) && contentH < maxContent) {
-          contentH = maxContent;
+        if ((!fits || fsNow < readable) && contentH < growCap) {
+          contentH = growCap;
           applyBox(contentH);
           fitCopyType(typeFloor, typeCeil);
         }
       }
 
-      // Equalize visual gaps vs the footline (not the raw section bottom when footer overlaps)
+      // Equalize visual gaps vs the footline within the budget below the title margin
       var leftover = Math.max(0, availableToFooter - contentH);
       var gapVisual = leftover / 2;
       var marginTop = Math.max(0, Math.floor(gapVisual));
