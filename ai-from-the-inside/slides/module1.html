@@ -157,24 +157,6 @@ footer, header, hgroup, main, menu, nav, section {
 .gold   { color: var(--gold); }
 .teal   { color: var(--teal-d); }
 
-/* Paper title emphasis (Attention Is All You Need, etc.) */
-.paper-title {
-  color: #0B3A6B; /* dark blue */
-  font-weight: 700;
-}
-.reveal blockquote .paper-title {
-  color: #0B3A6B;
-}
-
-/* Divider subtitle: avoid orphan last word without shrinking meaning */
-section.divider .muted.big.no-orphan {
-  font-size: 1.18em; /* slightly under .big 1.3em so the line can hold */
-  max-width: 28em;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-
 .lede {
   font-family: var(--sans);
   font-weight: 700;
@@ -185,45 +167,6 @@ section.divider .muted.big.no-orphan {
   color: var(--bordeaux);
 }
 .lede--sm { font-size: 1.22em; font-weight: 600; }
-/* Three spoken beats: beat text-harmony--prose justify + fixed column */
-.reveal .slides > section.text-harmony--prose > .lede.lede--beats {
-  font-size: 1.35em;
-  width: auto;
-  max-width: 96%;
-  text-align: center !important;
-  text-align-last: center !important;
-  hyphens: none;
-  -webkit-hyphens: none;
-  text-wrap: unset;
-}
-.reveal .slides > section.text-harmony--prose > .lede.lede--beats .beat {
-  display: block;
-  white-space: nowrap;
-  width: max-content;
-  max-width: 100%;
-  margin-inline: auto;
-}
-/* Secondary line under a hero lede: smaller, muted gray */
-.lede-quiet {
-  font-family: var(--sans);
-  font-size: 1.02em;
-  font-weight: 500;
-  line-height: 1.4;
-  color: var(--ink-soft);
-  max-width: 22em;
-}
-.reveal .slides > section.text-harmony--prose > .lede-quiet {
-  align-self: center;
-  box-sizing: border-box;
-  width: min(20.5em, 88%);
-  max-width: 20.5em;
-  margin: 0.4em auto 0;
-  text-align: center !important;
-  color: var(--ink-soft);
-  font-size: 1.05em;
-  font-weight: 500;
-  line-height: 1.4;
-}
 
 /* Eyebrow ≈ Beamer framesubtitle (section · name) */
 .eyebrow {
@@ -277,10 +220,7 @@ section.divider .muted.big.no-orphan {
   margin: 0 0 var(--frame-title-gap) 0 !important;
   padding: 0 !important;
   flex: 0 0 auto;
-  align-self: stretch;
-  width: 100%;
-  max-width: 100%;
-  box-sizing: border-box;
+  align-self: flex-start;
   text-align: left;
   font-size: var(--frame-title-size) !important;
   line-height: var(--frame-title-line);
@@ -401,17 +341,10 @@ section.failure h4 { color: var(--alert); }
   padding: .45em 0 .45em .85em;
   border-radius: 0;
   font-size: max(22px, .82em);
-  line-height: 1.55; /* title+paragraph prose blocks: more air between lines */
 }
 .takeaway .lbl {
   display: block; font-size: 15px; font-weight: 700; letter-spacing: .06em;
-  text-transform: uppercase; color: var(--bordeaux); margin-bottom: .35em;
-  line-height: 1.35;
-}
-.takeaway p,
-.takeaway .takeaway__body {
-  margin: 0;
-  line-height: 1.55;
+  text-transform: uppercase; color: var(--bordeaux); margin-bottom: .25em;
 }
 
 /* ---------- slide figures + two-column fig slides ---------- */
@@ -746,18 +679,15 @@ section.failure h4 { color: var(--alert); }
   gap: 0.75em;
   align-items: stretch;
   width: 100%;
-  max-height: none;
+  max-height: calc(100% - 5.5em);
   min-height: 0;
-  flex: 1 1 auto;
 }
 .prompt {
   background: #14131A;
   color: #F2EEE6;
   border-radius: 8px;
-  margin: 0.35em 0 0;
-  /* Top padding reserves space for the in-box PROMPT badge (px, not em:
-     fitPrompts may shrink font-size; em padding would collapse and clip the badge). */
-  padding: 44px 1.2em 1.15em;
+  margin: 0.95em 0 0;            /* room for floating badge */
+  padding: 1.1em 1.2em 1.1em;
   font-family: var(--mono);
   font-size: 26px;
   line-height: 1.42;
@@ -767,53 +697,25 @@ section.failure h4 { color: var(--alert); }
   word-break: break-word;
   position: relative;
   border: 1px solid #3A3648;
-  /* Cap comes from fitPrompts() so boxes use free slide space instead of clipping. */
-  max-height: none;
-  overflow-x: hidden;
-  overflow-y: hidden;
+  max-height: min(460px, 52vh);
+  overflow-y: auto;
   box-sizing: border-box;
   flex: 0 1 auto;
-  min-height: 0;
 }
 .prompt-compare .prompt {
-  max-height: none;
+  max-height: min(420px, 48vh);
   font-size: 22px;
   line-height: 1.38;
-  padding: 42px 1.05em 1.05em;
-  margin: 0.35em 0 0;
-}
-.reveal .slides > section.prompt-slide {
-  display: flex !important;
-  flex-direction: column;
-}
-.reveal .slides > section.prompt-slide > .prompt,
-.reveal .slides > section.prompt-slide > .prompt-compare {
-  flex: 0 1 auto;
-  min-height: 0;
-}
-.reveal .slides > section.prompt-slide > .prompt-compare {
-  max-height: none;
-  flex: 1 1 auto; /* compare may use remaining band; children capped by fitPrompts */
+  padding: 1em 1.05em 1.05em;
+  margin: 0.95em 0 0;
 }
 .prompt::before {
   content: "PROMPT";
-  position: absolute;
-  top: 12px;
-  left: 14px;
-  background: var(--bordeaux);
-  color: #FFFFFF;
-  font-family: var(--sans);
-  font-size: 14px;
-  font-weight: 800;
-  letter-spacing: .12em;
-  padding: 0.35em 0.75em;
-  border-radius: 3px;
+  position: absolute; top: -.72em; left: 1em;
+  background: var(--bordeaux); color: #FFFFFF;
+  font-family: var(--sans); font-size: 14px; font-weight: 800;
+  letter-spacing: .12em; padding: .22em .7em; border-radius: 3px;
   z-index: 2;
-  line-height: 1.35;
-  display: inline-block;
-  box-sizing: border-box;
-  overflow: visible;
-  -webkit-font-smoothing: antialiased;
 }
 .prompt.is-bad::before      { content: "WEAK PROMPT";   background: var(--alert); }
 .prompt.is-good::before     { content: "STRONG PROMPT"; background: var(--teal-d); }
@@ -1099,26 +1001,22 @@ body.notes-open .deck-footer { right: calc(30vw + 26px); }
 .reveal .slides > section.text-harmony--bullets > h2 {
   font-size: var(--frame-title-size) !important;
   line-height: var(--frame-title-line);
-  max-width: 100%;
-  width: 100%;
-  box-sizing: border-box;
+  max-width: none;
   margin: 0 0 var(--frame-title-gap) 0 !important;
   padding: 0 !important;
   text-align: left;
   text-wrap: pretty;
-  align-self: stretch;
+  align-self: flex-start;
 }
 .reveal .slides > section.text-harmony--bullets > h1 {
   font-size: var(--frame-title-size) !important;
   line-height: var(--frame-title-line);
-  max-width: 100%;
-  width: 100%;
-  box-sizing: border-box;
+  max-width: none;
   margin: 0 0 var(--frame-title-gap) 0 !important;
   padding: 0 !important;
   text-align: left;
   text-wrap: pretty;
-  align-self: stretch;
+  align-self: flex-start;
 }
 .reveal .slides > section.text-harmony--bullets > ul,
 .reveal .slides > section.text-harmony--bullets > ol {
@@ -1149,7 +1047,7 @@ body.notes-open .deck-footer { right: calc(30vw + 26px); }
   margin-bottom: 0.38em;
   line-height: 1.32;
 }
-/* Long checklist lists (10–12 lines) still need to fit one frame */
+/* Long playbook lists (10–12 lines) still need to fit one frame */
 .reveal .slides > section.text-harmony--bullets > .steps:has(> li:nth-child(10)) {
   font-size: 0.98em;
 }
@@ -1165,23 +1063,6 @@ body.notes-open .deck-footer { right: calc(30vw + 26px); }
 .reveal .slides > section.text-harmony--bullets > .grid.g2 > .steps > li {
   margin-bottom: 0.32em;
   line-height: 1.28;
-}
-.reveal .slides > section.text-harmony--bullets > .grid.g2 > div > .col-label {
-  margin: 0 0 0.35em;
-  font-size: 1.05em;
-  line-height: 1.25;
-  color: var(--ink);
-  font-weight: 700;
-}
-.reveal .slides > section.text-harmony--bullets > .grid.g2 > div > ul {
-  margin: 0;
-  padding-left: 1.15em;
-  font-size: 1.02em;
-  line-height: 1.34;
-  max-width: none;
-}
-.reveal .slides > section.text-harmony--bullets > .grid.g2 > div > ul > li {
-  margin: 0.32em 0;
 }
 .reveal .slides > section.prompt-slide > ul,
 .reveal .slides > section.prompt-slide > ol {
@@ -1211,7 +1092,6 @@ body.notes-open .deck-footer { right: calc(30vw + 26px); }
   margin: 0.65em 0 0;
   text-align: left;
   font-size: 1.08em;
-  line-height: 1.55;
 }
 
 /* (2) Prose-only: centered horizontally + vertically (exception to fixed title band) */
@@ -1257,7 +1137,7 @@ body.notes-open .deck-footer { right: calc(30vw + 26px); }
 }
 .reveal .slides > section.text-harmony--prose .lede {
   font-size: 2.0em;
-  line-height: 1.36;
+  line-height: 1.28;
   margin-top: 0;
   margin-bottom: 0;
   text-align: justify !important;
@@ -1270,7 +1150,7 @@ body.notes-open .deck-footer { right: calc(30vw + 26px); }
 .reveal .slides > section.text-harmony--prose > p.muted,
 .reveal .slides > section.text-harmony--prose > .muted {
   font-size: 1.1em;
-  line-height: 1.55;
+  line-height: 1.42;
   margin-top: 0.45em;
   margin-bottom: 0;
   text-align: justify !important;
@@ -1315,49 +1195,11 @@ body.notes-open .deck-footer { right: calc(30vw + 26px); }
   margin-bottom: var(--frame-title-gap);
 }
 
-/* Section-end takeaway slides: larger pattern */
-.reveal .slides > section.section-takeaway {
-  gap: 0.85em;
-}
-.reveal .slides > section.section-takeaway > .eyebrow {
-  font-size: 24px;
-  letter-spacing: 0.02em;
-  margin-bottom: 0.15em;
-}
-.reveal .slides > section.section-takeaway > .takeaway {
-  align-self: center;
-  box-sizing: border-box;
-  width: min(22.5em, 92%);
-  max-width: 22.5em;
-  margin-left: auto;
-  margin-right: auto;
-  text-align: left;
-  font-size: 1.28em;
-  line-height: 1.55;
-  padding: 0.55em 0 0.55em 0.95em;
-  border-left-width: 5px;
-}
-.reveal .slides > section.section-takeaway > .takeaway .lbl {
-  font-size: 17px;
-  letter-spacing: 0.07em;
-  margin-bottom: 0.35em;
-}
-.reveal .slides > section.section-takeaway > .takeaway p {
-  margin: 0;
-  line-height: 1.55;
-}
-.reveal .slides > section.section-takeaway > .muted,
-.reveal .slides > section.section-takeaway > p.muted {
-  font-size: 1.05em;
-  line-height: 1.45;
-}
-
 </style>
 </head>
 <body>
 <div id="accent-band"></div>
 <div class="reveal">
-  <!-- softskills-prompt-fit:2026-12-07 -->
   <div class="slides">
 
 <!-- ==== 00-opening.html ==== -->
@@ -1379,7 +1221,7 @@ body.notes-open .deck-footer { right: calc(30vw + 26px); }
 <section class="vc text-harmony text-harmony--prose">
 <span class="eyebrow">The promise</span>
 <p class="lede">By the end of today you will have built a working <span class="accent">research assistant</span> that reads your documents and answers questions about them.</p>
-<p class="lede-quiet mt2">You will not write a single line of code.</p>
+<p class="lede lede--sm mt2">You will not write a single line of code.</p>
 <aside class="notes">
 <p>Pause after the second line. Let it land. Some people will not believe it.</p>
 <p>This is the promise the whole day is measured against, come back to it at 17:00.</p>
@@ -1395,26 +1237,10 @@ body.notes-open .deck-footer { right: calc(30vw + 26px); }
 </section>
 <section class="vc text-harmony text-harmony--bullets">
 <h2>What this course is, and is not</h2>
-<div class="grid g2 mt" style="gap:0.85em 1.6em;align-items:start">
-<div>
-<p class="col-label"><b>It is</b></p>
-<ul>
-<li>A working understanding of how these systems actually behave</li>
-<li>A method for getting a machine to build tools for you</li>
-<li>A trained instinct for when the output is nonsense</li>
-<li>Seven hands-on exercises you keep</li>
+<ul class="mt">
+<li><b>It is.</b> A working understanding of how these systems actually behave A method for getting a machine to build tools for you A trained instinct for when the output is nonsense Seven hands-on exercises you keep</li>
+<li><b>It is not.</b> A programming course A mathematics course A tour of the newest products A promise that AI will do your research for you</li>
 </ul>
-</div>
-<div>
-<p class="col-label"><b>It is not</b></p>
-<ul>
-<li>A programming course</li>
-<li>A mathematics course</li>
-<li>A tour of the newest products</li>
-<li>A promise that AI will do your research for you</li>
-</ul>
-</div>
-</div>
 <aside class="notes">
 <p>Manage expectations early. Especially the last one on the right, some students arrive
  hoping to automate a literature review. We will show them what is realistic.</p>
@@ -1424,7 +1250,7 @@ body.notes-open .deck-footer { right: calc(30vw + 26px); }
 <h2>The skill that used to matter, and the one that does now</h2>
 <ul class="mt">
 <li><b>Until recently.</b> To make a computer do something new, you had to learn its language. That took months, and most researchers reasonably decided it was not worth it.</li>
-<li><b>Now.</b> The computer learned ours. The bottleneck moved from syntax to specification: saying precisely what you want, and checking what you got.</li>
+<li><b>Now.</b> The computer learned ours . The bottleneck moved from syntax to specification : saying precisely what you want, and checking what you got.</li>
 </ul>
 <div class="takeaway mt2"><span class="lbl">Why this matters for you</span>
  Precise specification and rigorous verification are the two things a doctorate trains you to do.
@@ -1459,7 +1285,7 @@ body.notes-open .deck-footer { right: calc(30vw + 26px); }
 <table class="mt">
 <tr><th style="width:7.5em">Time</th><th>Afternoon · building</th></tr>
 <tr><td>14:00</td><td>From a model to a chatbot, and prompting as a craft</td></tr>
-<tr><td>15:22</td><td>Grounding the machine in <em>your</em> documents, what RAG really is, and Agentic Search as the next evolution</td></tr>
+<tr><td>15:22</td><td>Grounding the machine in <em>your</em> documents; RAG and Agentic Search</td></tr>
 <tr><td>16:06</td><td>Agents: tools, loops, and how they fail</td></tr>
 <tr><td>16:18</td><td><span class="badge badge--teal">Capstone</span> Build your own research agent</td></tr>
 </table>
@@ -1685,7 +1511,7 @@ body.notes-open .deck-footer { right: calc(30vw + 26px); }
  That is a solvable engineering problem, and Module 2 solves a version of it.</p>
 </aside>
 </section>
-<section class="section-takeaway statement vc text-harmony text-harmony--prose">
+<section class="statement vc text-harmony text-harmony--prose">
 <span class="eyebrow">Section 1 · what to carry forward</span>
 <div class="takeaway"><span class="lbl">Takeaway</span>
 <p style="margin:0">If you can write the rule, write the rule. Use machine learning only when the rule cannot be written, which, for anything involving human meaning, is almost always.</p></div>
@@ -1892,7 +1718,7 @@ body.notes-open .deck-footer { right: calc(30vw + 26px); }
 <text x="112" y="45">100%</text><text x="112" y="97">90%</text><text x="112" y="149">80%</text>
 <text x="112" y="201">70%</text><text x="112" y="253">60%</text><text x="112" y="305">50%</text>
 </g>
-<!-- the do-nothing score -->
+<!-- the do-nothing baseline -->
 <path d="M120 295H910" fill="none" stroke="#8A8A97" stroke-dasharray="5 4" stroke-width="1.5"></path>
 <text class="tiny" x="900" y="299">do-nothing ~51%</text>
 <!-- three regimes -->
@@ -2044,10 +1870,10 @@ means and which number I should trust.
  proposes "let's just use AI for this".</p>
 </aside>
 </section>
-<section class="section-takeaway statement vc text-harmony text-harmony--prose">
+<section class="statement vc text-harmony text-harmony--prose">
 <span class="eyebrow">Section 2 · what to carry forward</span>
 <div class="takeaway"><span class="lbl">Takeaway</span>
-<p style="margin:0">Data is a human artefact. Training is dumb repetition at scale. Evaluation is only honest on unseen data, and you can ask the chatbot to compute and explain the scores.</p></div>
+<p style="margin:0">Data is a human artefact. Training is dumb repetition at scale. Evaluation is only honest on unseen data — and you can ask the chatbot to compute and explain the scores.</p></div>
 <p class="muted mt">Checklist line 3: <em>"Never accept a success number without a do-nothing comparison and the failure cases."</em></p>
 <aside class="notes"><p>Then straight into Exercise 1, they are ready to see this happen for real.</p></aside>
 </section>
@@ -2182,7 +2008,7 @@ next to the do-nothing score.
 <section class="divider vc">
 <div class="num">3</div>
 <h2>Neurons, images, sequences</h2>
-<p class="muted big no-orphan">Three architectures, three things they made possible, <span class="nowrap">three things they could not do</span></p>
+<p class="muted big">Three architectures, three things they made possible, three things they could not do</p>
 <aside class="notes">
 <p>Frame this as a history with a purpose: each architecture exists because the previous one hit a wall.
  The wall that stopped the third one is what Transformers solved.</p>
@@ -2436,7 +2262,7 @@ next to the do-nothing score.
 <section class="failure vc text-harmony text-harmony--bullets">
 <h2>It finds shortcuts, not concepts</h2>
 <ul class="mt">
-<li><b>Wolves and huskies.</b> A famous classifier separated wolves from huskies almost perfectly. It had learned to detect snow in the background.</li>
+<li><b>Wolves and huskies.</b> A famous classifier separated wolves from huskies almost perfectly. It had learned to detect snow in the background .</li>
 <li><b>Adversarial patches.</b> A small printed sticker, meaningless to you, placed in the corner of an image, flips the classification with high confidence.</li>
 <li><b>Out of distribution.</b> Trained on clean museum photography, then given a damaged, badly lit archive scan: how often it is right collapses, confidence does not.</li>
 <li><b>Scanner signature.</b> If one collection was digitised on one machine, the model can learn the machine rather than the content, and score beautifully on your test set.</li>
@@ -2617,7 +2443,7 @@ it claims to be, clean versus noisy, and how many points each dropped.
 <p class="muted mt2">In 2017 one architecture knocked down both at once.</p>
 <aside class="notes"><p>Cliffhanger into the break, or straight into section 4 if you are on time.</p></aside>
 </section>
-<section class="section-takeaway statement vc text-harmony text-harmony--prose">
+<section class="statement vc text-harmony text-harmony--prose">
 <span class="eyebrow">Section 3 · what to carry forward</span>
 <div class="takeaway"><span class="lbl">Takeaway</span>
 <p style="margin:0">Each architecture is a bet about the <b>shape</b> of the data: fixed-size (feed-forward), spatial (CNN), sequential (RNN). And each learns whatever shortcut works, including ones you would never accept if you could see them.</p></div>
@@ -2638,7 +2464,7 @@ it claims to be, clean versus noisy, and how many points each dropped.
 <section class="vc text-harmony text-harmony--prose">
 <span class="eyebrow">2017</span>
 <p class="lede">A paper with an arrogant title and, as it turned out, an accurate one.</p>
-<blockquote class="mt2"><span class="paper-title">"Attention Is All You Need"</span><cite>Vaswani et al., 2017, the paper that every system in this course descends from</cite></blockquote>
+<blockquote class="mt2">"Attention Is All You Need"<cite>Vaswani et al., 2017, the paper that every system in this course descends from</cite></blockquote>
 <p class="muted mt">Its proposal: throw away the sequential reading entirely. Let every word look at every other word, all at once.</p>
 <aside class="notes">
 <p>Worth naming: this came out of Google, was aimed at machine translation, and nobody involved
@@ -2690,8 +2516,8 @@ it claims to be, clean versus noisy, and how many points each dropped.
 <section class="vc text-harmony text-harmony--bullets">
 <h2>It resolves things a sequence cannot</h2>
 <ul class="mt">
-<li>"The trophy would not fit in the suitcase because it was too big." "it" = the trophy</li>
-<li>"The trophy would not fit in the suitcase because it was too small." "it" = the suitcase</li>
+<li>"The trophy would not fit in the suitcase because it was too big ." "it" = the trophy</li>
+<li>"The trophy would not fit in the suitcase because it was too small ." "it" = the suitcase</li>
 </ul>
 <p class="mt2">One word changes, and the referent of <em>it</em> flips. Nothing local tells you this, you need the whole sentence at once, and you need to know about trophies and suitcases.</p>
 <p class="muted small">Attention makes "look at the whole sentence at once" the default rather than the exception.</p>
@@ -2777,7 +2603,7 @@ it claims to be, clean versus noisy, and how many points each dropped.
 <h2>The model does not see words. It sees tokens.</h2>
 <p class="mt">Text is chopped into fragments, common words stay whole, rarer ones get split.</p>
 <ul class="mt">
-<li>"The archivist catalogued an unremarkable manuscript." The arch ivist catalog ued an un remark able manuscript. 11 tokens for 6 words. Roughly: 1 token ≈ 4 characters of English.</li>
+<li>"The archivist catalogued an unremarkable manuscript." The arch ivist catalog ued an un remark able manuscript . 11 tokens for 6 words. Roughly: 1 token ≈ 4 characters of English.</li>
 </ul>
 <p class="muted mt small">Why? A fixed vocabulary of ~100,000 fragments can build any word, including
  ones never seen before, without needing a dictionary of every word in every language.</p>
@@ -2789,7 +2615,7 @@ it claims to be, clean versus noisy, and how many points each dropped.
 <section class="failure vc text-harmony text-harmony--bullets">
 <h2>Three famous failures, all caused by this one slide</h2>
 <ul class="mt">
-<li><b>It cannot spell.</b> Ask how many r's are in "strawberry". It often gets it wrong, it never saw letters, only the chunks str, aw and berry.</li>
+<li><b>It cannot spell.</b> Ask how many r 's are in "strawberry". It often gets it wrong, it never saw letters, only the chunks str, aw and berry .</li>
 <li><b>Some languages cost more.</b> Italian, and far more so Greek, Arabic or Chinese, need more tokens per word than English. Same text: more expensive, and more of your context window consumed.</li>
 <li><b>It stumbles on rare names.</b> An unusual surname or place shatters into many fragments, and the model handles fragments it has barely seen much less reliably.</li>
 </ul>
@@ -2812,7 +2638,7 @@ it claims to be, clean versus noisy, and how many points each dropped.
 <aside class="notes">
 <p>The Firth quotation (1957) is a nice bridge for any linguists listening.</p>
 <p>Flag hard: <b>these coordinates are what makes the afternoon's document search possible.</b>
- Everything in the RAG section depends on this slide (and on the next step: Agentic Search).</p>
+ Everything in the RAG section depends on this slide.</p>
 </aside>
 </section>
 <section class="vc text-harmony text-harmony--bullets">
@@ -2833,9 +2659,7 @@ it claims to be, clean versus noisy, and how many points each dropped.
 </section>
 <section class="statement statement--dark vc t-center text-harmony text-harmony--prose">
 <span class="eyebrow">Now, the training objective</span>
-<p class="lede lede--beats"><span class="beat">Take a short piece of ordinary text.</span>
-<span class="beat">Hide the last token so you cannot see it.</span>
-<span class="beat gold">Then guess which token belongs there.</span></p>
+<p class="lede">Take a piece of text. Hide the last token. <span class="gold">Guess it.</span></p>
 <p class="muted mt2">Repeat approximately a trillion times.</p>
 <aside class="notes">
 <p>Deliver this slowly, then stop talking for three full seconds. Most people expect something
@@ -3244,13 +3068,6 @@ constructed rather than recalled.
  citation had looked right, would you have checked?</p>
 </aside>
 </section>
-<section class="statement vc text-harmony text-harmony--prose section-takeaway">
-<span class="eyebrow">Section 4 · what to carry forward</span>
-<div class="takeaway"><span class="lbl">Takeaway</span>
-<p style="margin:0">A language model guesses the next word from what is on its desk. Give it the material and ask it to transform; do not quiz its memory as if it kept a library.</p></div>
-<p class="muted mt2 small">Checklist line 6: <em>"Give it the material; ask it to transform, not remember."</em></p>
-</section>
-
 <section class="divider vc">
 <span class="eyebrow">Morning close</span>
 <h2>What you now know</h2>
@@ -3303,7 +3120,7 @@ constructed rather than recalled.
 <li>Self-checking is worth a prompt and is never verification.</li>
 </ol>
 <p class="muted mt">Page 1 of your written checklist is now full. The afternoon fills pages 2 and 3.</p>
-<aside class="notes"><p>The written checklist document is in the course folder, remind them it is theirs to keep and extend.</p></aside>
+<aside class="notes"><p>The written checklist is in the course folder, remind them it is theirs to keep and extend.</p></aside>
 </section>
 <section class="failure vc text-harmony text-harmony--bullets">
 <h2>What I have not told you</h2>
@@ -3409,141 +3226,31 @@ function fitFrameTitles(section) {
       section.classList.contains('divider') ||
       section.classList.contains('statement--dark')) return;
   var titles = section.querySelectorAll(':scope > h1, :scope > h2');
-  var secCS = window.getComputedStyle(section);
-  var avail = section.clientWidth
-    - (parseFloat(secCS.paddingLeft) || 0)
-    - (parseFloat(secCS.paddingRight) || 0);
-  if (avail < 80) avail = section.clientWidth;
   titles.forEach(function (el) {
     el.style.whiteSpace = '';
     el.style.fontSize = '';
-    el.style.width = '100%';
-    el.style.maxWidth = '100%';
-    el.style.boxSizing = 'border-box';
     var cs = window.getComputedStyle(el);
     var base = parseFloat(cs.fontSize) || 61.5;
-    var floor = Math.max(40, base * 0.68);
+    var floor = Math.max(42, base * 0.72);
     el.style.whiteSpace = 'nowrap';
     el.style.fontSize = base + 'px';
     var lo = floor, hi = base, best = floor;
     for (var i = 0; i < 14; i++) {
       var mid = (lo + hi) / 2;
       el.style.fontSize = mid + 'px';
-      if (el.scrollWidth <= avail + 1) { best = mid; lo = mid; }
+      if (el.scrollWidth <= el.clientWidth + 1) { best = mid; lo = mid; }
       else { hi = mid; }
     }
-    if (best >= floor + 0.5 && el.scrollWidth <= avail + 1) {
+    if (best >= floor + 0.5 && el.scrollWidth <= el.clientWidth + 1) {
       el.style.fontSize = best + 'px';
       el.style.whiteSpace = 'nowrap';
     } else {
-      /* Still too long at floor: wrap at a slightly smaller size so two lines fit */
-      el.style.whiteSpace = 'normal';
-      el.style.fontSize = Math.max(floor, base * 0.88) + 'px';
-      el.style.overflowWrap = 'break-word';
+      /* Still too long at floor: allow wrap, restore size */
+      el.style.whiteSpace = '';
+      el.style.fontSize = '';
     }
   });
 }
-
-function fitPrompts(section) {
-  if (!section) return;
-  var prompts = section.querySelectorAll('.prompt');
-  if (!prompts.length) return;
-  var footer = document.querySelector('.deck-footer');
-  var sectionRect = section.getBoundingClientRect();
-  if (!sectionRect.height) return;
-  var scale = sectionRect.height / section.clientHeight;
-  if (!scale || scale < 0.05) return;
-  var footerTop = footer ? footer.getBoundingClientRect().top : sectionRect.bottom;
-  var bottomLimit = Math.min(sectionRect.bottom, footerTop);
-
-  prompts.forEach(function (el) {
-    el.style.maxHeight = '';
-    el.style.height = '';
-    el.style.fontSize = '';
-    el.style.overflowY = 'hidden';
-  });
-
-  var compares = section.querySelectorAll('.prompt-compare');
-  compares.forEach(function (cmp) {
-    cmp.style.maxHeight = '';
-    cmp.style.height = '';
-  });
-
-  // Reserve space for trailing siblings after the last prompt / compare block
-  var anchors = section.querySelectorAll(':scope > .prompt, :scope > .prompt-compare');
-  if (!anchors.length) return;
-  var last = anchors[anchors.length - 1];
-  var trail = 0;
-  var sib = last.nextElementSibling;
-  while (sib) {
-    if (sib.tagName === 'ASIDE') { sib = sib.nextElementSibling; continue; }
-    trail += sib.getBoundingClientRect().height / scale;
-    var cs = window.getComputedStyle(sib);
-    trail += (parseFloat(cs.marginTop) || 0) + (parseFloat(cs.marginBottom) || 0);
-    sib = sib.nextElementSibling;
-  }
-  trail += 10; // breathing room above footer
-
-  var topY = last.getBoundingClientRect().top;
-  var available = (bottomLimit - topY) / scale - trail;
-  if (available < 120) available = 120;
-
-  function fitOne(el, cap, baseSize, floor) {
-    el.style.maxHeight = Math.floor(cap) + 'px';
-    el.style.height = 'auto';
-    var lo = floor, hi = baseSize, best = floor;
-    el.style.fontSize = baseSize + 'px';
-    // If it already fits at base, keep base
-    if (el.scrollHeight <= el.clientHeight + 1) {
-      el.style.fontSize = baseSize + 'px';
-      return;
-    }
-    for (var i = 0; i < 16; i++) {
-      var mid = (lo + hi) / 2;
-      el.style.fontSize = mid + 'px';
-      if (el.scrollHeight <= el.clientHeight + 1) { best = mid; lo = mid; }
-      else { hi = mid; }
-    }
-    el.style.fontSize = Math.max(floor, best) + 'px';
-    // Last resort: allow internal scroll only if still overflowing at floor
-    if (el.scrollHeight > el.clientHeight + 2) {
-      el.style.overflowY = 'auto';
-    } else {
-      el.style.overflowY = 'hidden';
-    }
-  }
-
-  if (compares.length) {
-    compares.forEach(function (cmp) {
-      cmp.style.maxHeight = Math.floor(available) + 'px';
-      var kids = cmp.querySelectorAll('.prompt');
-      kids.forEach(function (el) {
-        var base = el.classList.contains('prompt--fit') ? 22
-          : (el.classList.contains('prompt--lg') ? 28 : 26);
-        var floor = el.classList.contains('prompt--fit') ? 13 : 14;
-        fitOne(el, available, base, floor);
-      });
-    });
-  }
-
-  // Standalone prompts (not inside compare)
-  prompts.forEach(function (el) {
-    if (el.closest('.prompt-compare')) return;
-    var base = el.classList.contains('prompt--lg') ? 28
-      : (el.classList.contains('prompt--fit') || el.classList.contains('prompt--sm') ? 22 : 26);
-    var floor = 14;
-    // Recompute available from this element's top (trailing already reserved from last)
-    var ownTop = el.getBoundingClientRect().top;
-    var ownAvail = (bottomLimit - ownTop) / scale - trail;
-    if (ownAvail < 120) ownAvail = 120;
-    // If this is not the last prompt block, don't subtract full trail
-    if (el !== last && !last.contains(el)) {
-      ownAvail = (bottomLimit - ownTop) / scale - 16;
-    }
-    fitOne(el, ownAvail, base, floor);
-  });
-}
-
 function fitSoloFig(section) {
   if (!section || !section.classList.contains('fig-slide--solo')) return;
   var h2 = section.querySelector(':scope > h2');
@@ -3559,8 +3266,7 @@ function fitSoloFig(section) {
   if (!scale || scale < 0.05) return;
   var available = (Math.min(sectionRect.bottom, footerTop) - h2Rect.bottom) / scale - 8;
   if (available < 80) available = 80;
-  // Slightly smaller than full band so the figure does not dominate the frame
-  fig.style.maxHeight = Math.floor(available * 0.82) + 'px';
+  fig.style.maxHeight = Math.floor(available) + 'px';
   fig.style.width = '100%';
 }
 function fitHeroSvg(section) {
@@ -3619,10 +3325,6 @@ function fitMediaSplit(section) {
       if (maxContent < 80) maxContent = Math.max(60, availableInSection * 0.85);
 
       var nw = fig.naturalWidth || 0, nh = fig.naturalHeight || 0;
-      if ((!nw || !nh) && fig.tagName && fig.tagName.toLowerCase() === 'svg' && fig.viewBox && fig.viewBox.baseVal) {
-        nw = fig.viewBox.baseVal.width || 0;
-        nh = fig.viewBox.baseVal.height || 0;
-      }
       var colW = fig.clientWidth || (split.clientWidth * 0.6);
       var contentH;
       if (nw > 0 && nh > 0 && colW > 0) {
@@ -3631,7 +3333,7 @@ function fitMediaSplit(section) {
         contentH = maxContent;
       }
       // ~10% smaller figures — leftover becomes equal title/footer gaps
-      contentH = Math.max(40, Math.floor(contentH * 0.82));
+      contentH = Math.max(40, Math.floor(contentH * 0.9));
 
       fig.style.maxHeight = contentH + 'px';
       split.style.height = contentH + 'px';
@@ -3642,7 +3344,7 @@ function fitMediaSplit(section) {
 
       // Grow/shrink copy type to the largest size that fits the figure height
       copy.style.fontSize = '';
-      var lo = 18, hi = split.classList.contains('media-split--fig-heavy') ? 52
+      var lo = 22, hi = split.classList.contains('media-split--fig-heavy') ? 52
         : (split.classList.contains('media-split--caption') ? 52 : 40);
       for (var iter = 0; iter < 14; iter++) {
         var mid = (lo + hi + 1) >> 1;
@@ -3650,7 +3352,7 @@ function fitMediaSplit(section) {
         if (copy.scrollHeight <= copy.clientHeight + 2) lo = mid;
         else hi = mid - 1;
       }
-      copy.style.fontSize = Math.max(18, lo) + 'px';
+      copy.style.fontSize = Math.max(22, lo) + 'px';
 
       var leftoverInSection = availableInSection - contentH;
       var totalLeftover = leftoverInSection + sectionToFooter;
@@ -3664,12 +3366,8 @@ function fitMediaSplit(section) {
       split.style.marginTop = marginTop + 'px';
       split.style.marginBottom = marginBottom + 'px';
     };
-    // <img> waits for decode; <svg class="slide-fig"> is already in the DOM
-    if (fig.tagName && fig.tagName.toLowerCase() === 'img' && !fig.complete) {
-      fig.addEventListener('load', apply, { once: true });
-    } else {
-      apply();
-    }
+    if (fig.complete) apply();
+    else fig.addEventListener('load', apply, { once: true });
     requestAnimationFrame(function () { requestAnimationFrame(apply); });
   });
 }
@@ -3698,13 +3396,11 @@ function refresh() {
   fitSoloFig(cur);
   fitHeroSvg(cur);
   fitMediaSplit(cur);
-  fitPrompts(cur);
   requestAnimationFrame(function () {
     fitFrameTitles(cur);
     fitSoloFig(cur);
     fitHeroSvg(cur);
     fitMediaSplit(cur);
-    fitPrompts(cur);
   });
 }
 Reveal.initialize(deckOptions).then(function () {
