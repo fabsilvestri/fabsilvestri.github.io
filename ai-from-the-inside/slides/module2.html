@@ -2118,13 +2118,15 @@ QUESTION: ..
 <li><b>Vector store</b>: the filing cabinet for those numbers.</li>
 <li><b>Top-k / grounding / hybrid search</b>: how many to fetch; stay inside passages; mix keyword + meaning.</li>
 </ul>
-<p class="muted mt">A “RAG platform” is these ideas with engineering around them.</p>
+<p class="muted mt">A “RAG platform” is these ideas with engineering around them.
+ <b>Agentic Search</b> is the next step: the system can revise the search itself before it answers.</p>
 </section>
 <section class="section-takeaway statement vc text-harmony text-harmony--prose">
 <span class="eyebrow">Section 3 · what to carry forward</span>
 <div class="takeaway"><span class="lbl">Takeaway</span>
 <p style="margin:0">RAG is <b>search, then answer</b>.
- It changes the question from “what do you remember?” to “what does this passage say?”.</p></div>
+ It changes the question from “what do you remember?” to “what does this passage say?”.
+ The next evolution is <b>Agentic Search</b>: plan, fetch, re-query, and check before answering.</p></div>
 </section>
 
 <!-- ==== 03-agents.html ==== -->
@@ -2384,6 +2386,87 @@ Stop after each file. Do not process everything at once.
 <p style="margin:0">Agents multiply steps. They do not multiply judgement. Plan, use tools, verify, iterate, and leave a trail you can defend.</p></div>
 </section>
 
+<!-- ==== reproduce-calendar (demo UI; invented events only) ==== -->
+<!-- Live instructor demo may be on a private Tailscale host; this deck uses a scrubbed mock. -->
+<section class="fig-slide">
+<span class="eyebrow">Reproduce this · idea to working app</span>
+<h2>A personal calendar you can rebuild</h2>
+<div class="media-split media-split--fig-heavy">
+<div class="media-split__copy">
+<ul class="mt">
+<li>A <b>week view</b> in the browser: days across, hours down.</li>
+<li>Events you add yourself: title, day, start, end.</li>
+<li>Built by describing the goal to Claude, then tightening what feels wrong.</li>
+<li>No coding course required: you own the goal and the checks.</li>
+</ul>
+</div>
+<svg class="slide-fig slide-fig--fill" viewBox="0 0 720 440" role="img" aria-label="Fake demo week calendar with office hours, paper reading, and lab meeting">
+  <rect x="0" y="0" width="720" height="440" fill="#F7F3EC"/>
+  <text x="24" y="36" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#822433">Demo week · invented events only</text>
+  <text x="24" y="58" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#6B6570">Not a real schedule. Sample titles for teaching.</text>
+  <g font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#4A4A57">
+    <text x="120" y="92" text-anchor="middle">Mon</text>
+    <text x="230" y="92" text-anchor="middle">Tue</text>
+    <text x="340" y="92" text-anchor="middle">Wed</text>
+    <text x="450" y="92" text-anchor="middle">Thu</text>
+    <text x="560" y="92" text-anchor="middle">Fri</text>
+  </g>
+  <g stroke="#D9D0C6" stroke-width="1">
+    <line x1="70" y1="104" x2="690" y2="104"/>
+    <line x1="70" y1="164" x2="690" y2="164"/>
+    <line x1="70" y1="224" x2="690" y2="224"/>
+    <line x1="70" y1="284" x2="690" y2="284"/>
+    <line x1="70" y1="344" x2="690" y2="344"/>
+    <line x1="70" y1="404" x2="690" y2="404"/>
+    <line x1="175" y1="104" x2="175" y2="404"/>
+    <line x1="285" y1="104" x2="285" y2="404"/>
+    <line x1="395" y1="104" x2="395" y2="404"/>
+    <line x1="505" y1="104" x2="505" y2="404"/>
+    <line x1="615" y1="104" x2="615" y2="404"/>
+  </g>
+  <g font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#8A8A97">
+    <text x="62" y="122" text-anchor="end">09:00</text>
+    <text x="62" y="182" text-anchor="end">11:00</text>
+    <text x="62" y="242" text-anchor="end">13:00</text>
+    <text x="62" y="302" text-anchor="end">15:00</text>
+    <text x="62" y="362" text-anchor="end">17:00</text>
+  </g>
+  <rect x="80" y="112" width="86" height="100" rx="6" fill="#822433"/>
+  <text x="123" y="148" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Office</text>
+  <text x="123" y="166" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">hours</text>
+  <rect x="300" y="172" width="86" height="100" rx="6" fill="#2A6B4F"/>
+  <text x="343" y="208" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Paper</text>
+  <text x="343" y="226" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">reading</text>
+  <rect x="520" y="292" width="86" height="100" rx="6" fill="#4A55A8"/>
+  <text x="563" y="328" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Lab</text>
+  <text x="563" y="346" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">meeting</text>
+  <rect x="410" y="232" width="86" height="100" rx="6" fill="#C47A2C"/>
+  <text x="453" y="268" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Seminar</text>
+  <text x="453" y="286" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">prep</text>
+</svg>
+</div>
+<aside class="notes">
+<p>Demo UI only. Invented benign titles. Do not show or describe any real private calendar from a Tailscale or personal host.</p>
+</aside>
+</section>
+<section class="prompt-slide">
+<span class="eyebrow">Reproduce this · starter ask</span>
+<h2>Ask Claude, then iterate</h2>
+<div class="prompt is-good mt prompt--fit">GOAL: a simple personal week calendar I can open in a browser.
+
+I want:
+- days Mon-Fri across the top, hours down the side
+- add an event with title, day, start time, end time
+- edit and delete an event
+- save events so they survive a refresh
+- clean layout, readable on a laptop
+
+Start with a working first version I can open locally.
+After each change, tell me exactly what to open and click to check it.
+</div>
+<p class="muted mt">Then iterate in plain English: “make the 09:00 row taller”, “add a colour per event type”, “stop losing events on refresh”. One request at a time. Keep what works.</p>
+</section>
+
 <!-- ==== 04-close.html ==== -->
 <!-- ============ M2 · CLOSE + CHECKLIST ============ -->
 <section class="divider vc">
@@ -2467,7 +2550,7 @@ Stop after each file. Do not process everything at once.
 <li><b>This week</b>: point the capstone notebook at something real from your work.</li>
 <li><b>This month</b>: refine one prompt you use every week.</li>
 <li><b>This year</b>: one literature or corpus task in an agentic IDE, with gates and verified rows.</li>
-<li>One solid habit beats fifty tools tried once.</li>
+<li>Watch for <b>Agentic Search</b> next to RAG: systems that replan the search before they answer.</li>
 </ul>
 </section>
 <section class="statement vc text-harmony text-harmony--prose">
