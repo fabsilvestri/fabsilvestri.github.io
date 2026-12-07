@@ -30,7 +30,7 @@ under time pressure, following a guideline document that was itself a compromise
 is a confident name for somebody's opinion.
 
 **3. Never accept a success number without a do-nothing comparison and the failure cases.**
-A detector for something that occurs 5% of the time can be right 95% of the time by always saying "no".
+A detector for something that occurs 5% of the time can look 95% successful by always saying "no".
 The first question about any performance figure is: *what would a system that does nothing score?*
 
 ### While you work
@@ -49,6 +49,8 @@ The single most useful distinction in the course.
 and you cannot see where it is lossy.
 *Transformation* ("here is the passage — summarise its argument in three claims") works on
 material you supplied and can check in seconds.
+Industry shorthand for search-then-answer is **RAG**; the next evolution is **Agentic Search**,
+where the system can replan the search before it answers.
 
 **7. Self-checking is worth a prompt and is never verification.**
 Asking a model to review its own output genuinely improves it on average. It never converts an
@@ -294,8 +296,8 @@ need them, not after.
 
 **Verify every factual claim yourself.** Every citation opened — the paper, not the abstract.
 Every quotation checked against the source. No exceptions. Fabricated citations have ended
-careers and produced court sanctions, and they are convincing precisely because a plausible
-citation and a real one are indistinguishable to the machinery that produced them.
+careers and produced court sanctions, and they are convincing precisely because a polished citation and a real one can look identical —
+and still need a careful check against the source.
 
 **Record what you did.** Which model, which version, which prompts, which date. Outputs are not
 reproducible — temperature makes them a dice roll, and models are updated and withdrawn without
