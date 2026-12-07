@@ -2176,6 +2176,85 @@ Stop after each file. Do not process everything at once.
 </section>
 
 <!-- ==== 04-close.html ==== -->
+<!-- ============ M2 · REPRODUCE THIS · PERSONAL CALENDAR ============ -->
+<section class="fig-slide">
+<span class="eyebrow">Reproduce this · idea to working app</span>
+<h2>A personal calendar you can rebuild</h2>
+<div class="media-split media-split--fig-heavy">
+<div class="media-split__copy">
+<ul class="mt">
+<li>A <b>week view</b> in the browser: days across, hours down.</li>
+<li>Events you add yourself: title, day, start, end.</li>
+<li>Built by describing the goal to Claude, then tightening what feels wrong.</li>
+<li>No coding course required: you own the goal and the checks.</li>
+</ul>
+</div>
+<svg aria-label="Fake demo week calendar with office hours, paper reading, and lab meeting" class="slide-fig slide-fig--fill" role="img" viewbox="0 0 720 440">
+<rect fill="#F7F3EC" height="440" width="720" x="0" y="0"></rect>
+<text fill="#822433" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="700" x="24" y="36">Demo week · invented events only</text>
+<text fill="#6B6570" font-family="Helvetica, Arial, sans-serif" font-size="13" x="24" y="58">Not a real schedule. Sample titles for teaching.</text>
+<g fill="#4A4A57" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700">
+<text text-anchor="middle" x="120" y="92">Mon</text>
+<text text-anchor="middle" x="230" y="92">Tue</text>
+<text text-anchor="middle" x="340" y="92">Wed</text>
+<text text-anchor="middle" x="450" y="92">Thu</text>
+<text text-anchor="middle" x="560" y="92">Fri</text>
+</g>
+<g stroke="#D9D0C6" stroke-width="1">
+<line x1="70" x2="690" y1="104" y2="104"></line>
+<line x1="70" x2="690" y1="164" y2="164"></line>
+<line x1="70" x2="690" y1="224" y2="224"></line>
+<line x1="70" x2="690" y1="284" y2="284"></line>
+<line x1="70" x2="690" y1="344" y2="344"></line>
+<line x1="70" x2="690" y1="404" y2="404"></line>
+<line x1="175" x2="175" y1="104" y2="404"></line>
+<line x1="285" x2="285" y1="104" y2="404"></line>
+<line x1="395" x2="395" y1="104" y2="404"></line>
+<line x1="505" x2="505" y1="104" y2="404"></line>
+<line x1="615" x2="615" y1="104" y2="404"></line>
+</g>
+<g fill="#8A8A97" font-family="Helvetica, Arial, sans-serif" font-size="12">
+<text text-anchor="end" x="62" y="122">09:00</text>
+<text text-anchor="end" x="62" y="182">11:00</text>
+<text text-anchor="end" x="62" y="242">13:00</text>
+<text text-anchor="end" x="62" y="302">15:00</text>
+<text text-anchor="end" x="62" y="362">17:00</text>
+</g>
+<rect fill="#822433" height="100" rx="6" width="86" x="80" y="112"></rect>
+<text fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" x="123" y="148">Office</text>
+<text fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" x="123" y="166">hours</text>
+<rect fill="#2A6B4F" height="100" rx="6" width="86" x="300" y="172"></rect>
+<text fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" x="343" y="208">Paper</text>
+<text fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" x="343" y="226">reading</text>
+<rect fill="#4A55A8" height="100" rx="6" width="86" x="520" y="292"></rect>
+<text fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" x="563" y="328">Lab</text>
+<text fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" x="563" y="346">meeting</text>
+<rect fill="#C47A2C" height="100" rx="6" width="86" x="410" y="232"></rect>
+<text fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" x="453" y="268">Seminar</text>
+<text fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" x="453" y="286">prep</text>
+</svg>
+</div>
+<aside class="notes">
+<p>Demo UI only. Invented benign titles. Do not show or describe any real private calendar from a Tailscale or personal host.</p>
+</aside>
+</section>
+<section class="prompt-slide">
+<span class="eyebrow">Reproduce this · starter ask</span>
+<h2>Ask Claude, then iterate</h2>
+<div class="prompt is-good mt prompt--fit">GOAL: a simple personal week calendar I can open in a browser.
+
+I want:
+- days Mon-Fri across the top, hours down the side
+- add an event with title, day, start time, end time
+- edit and delete an event
+- save events so they survive a refresh
+- clean layout, readable on a laptop
+
+Start with a working first version I can open locally.
+After each change, tell me exactly what to open and click to check it.
+</div>
+<p class="muted mt">Then iterate in plain English: “make the 09:00 row taller”, “add a colour per event type”, “stop losing events on refresh”. One request at a time. Keep what works.</p>
+</section>
 <!-- ============ M2 · CLOSE + CHECKLIST ============ -->
 <section class="divider vc">
 <div class="num">6</div>
