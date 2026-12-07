@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Artificial Intelligence, from the Inside — PhD Course Materials · Fabrizio Silvestri</title>
-  <meta name="description" content="A six-hour course on artificial intelligence for doctoral students of every discipline, taught at Sapienza University of Rome. No mathematics, no programming, no prior knowledge — students write no code at all. Slides, eight Colab notebooks, and a reusable prompt playbook, free to reuse." />
-  <meta name="keywords" content="AI course, artificial intelligence for humanities, PhD soft skills, Sapienza, machine learning without code, prompting, large language models, LLM, RAG, AI agents, Colab notebooks, teaching materials, Fabrizio Silvestri" />
+  <meta name="description" content="A six-hour course on artificial intelligence for doctoral students of every discipline, taught at Sapienza University of Rome. No mathematics, no programming, no prior knowledge — students write no code at all. Slides, eight Colab notebooks, and a reusable written checklist, free to reuse." />
+  <meta name="keywords" content="AI course, artificial intelligence for humanities, PhD soft skills, Sapienza, machine learning without code, prompting, large language models, LLM, RAG, Agentic Search, AI agents, Colab notebooks, teaching materials, Fabrizio Silvestri" />
   <meta name="author" content="Fabrizio Silvestri" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://fabsilvestri.github.io/ai-from-the-inside/" />
@@ -13,13 +13,13 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://fabsilvestri.github.io/ai-from-the-inside/" />
   <meta property="og:title" content="Artificial Intelligence, from the Inside — PhD Course Materials" />
-  <meta property="og:description" content="A six-hour AI course for doctoral students of every discipline. No mathematics, no programming — and students write no code at all. Slides, notebooks and playbook, free to reuse." />
+  <meta property="og:description" content="A six-hour AI course for doctoral students of every discipline. No mathematics, no programming — and students write no code at all. Slides, notebooks and written checklist, free to reuse." />
   <meta property="og:image" content="https://fabsilvestri.github.io/assets/img/profile.jpg" />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@fabreetseo" />
   <meta name="twitter:title" content="Artificial Intelligence, from the Inside — PhD Course Materials" />
-  <meta name="twitter:description" content="A six-hour AI course for doctoral students of every discipline. Students write no code at all. Slides, notebooks and playbook, free to reuse." />
+  <meta name="twitter:description" content="A six-hour AI course for doctoral students of every discipline. Students write no code at all. Slides, notebooks and written checklist, free to reuse." />
 
   <script type="application/ld+json">
   {
@@ -31,7 +31,7 @@
     "inLanguage": "en",
     "isAccessibleForFree": true,
     "educationalLevel": "Doctoral",
-    "teaches": ["Machine learning fundamentals", "Transformers and large language models", "Prompt engineering", "Retrieval-augmented generation", "AI agents", "Critical evaluation of AI systems"],
+    "teaches": ["Machine learning fundamentals", "Transformers and large language models", "Prompt engineering", "Retrieval-augmented generation and Agentic Search", "AI agents", "Critical evaluation of AI systems"],
     "provider": {
       "@type": "CollegeOrUniversity",
       "name": "Sapienza University of Rome",
@@ -201,7 +201,7 @@
         <li><a href="../#teaching">Teaching</a></li>
         <li><a href="#slides">Slides</a></li>
         <li><a href="#notebooks">Notebooks</a></li>
-        <li><a href="#playbook">Playbook</a></li>
+        <li><a href="#checklist">Checklist</a></li>
       </ul>
       <a class="nav-cta" href="https://github.com/fabsilvestri/fabsilvestri.github.io/tree/main/ai-from-the-inside" target="_blank" rel="noopener">Source ↗</a>
     </nav>
@@ -215,7 +215,7 @@
         A six-hour course for doctoral students of <strong>every</strong> discipline —
         including those who have never written a line of code, and do not intend to start.
         Students describe what they want; the machine writes the program. The course is about
-        <strong>knowing what to ask for, and knowing when the answer is wrong.</strong>
+        <strong>knowing what to ask for, and giving polished answers a careful check.</strong>
       </p>
       <div class="facts">
         <span class="fact"><b>6</b> hours</span>
@@ -227,7 +227,7 @@
       <div class="hero-cta">
         <a class="btn btn-primary" href="slides/module1.html">Open Module 1 ↗</a>
         <a class="btn btn-ghost" href="slides/module2.html">Open Module 2 ↗</a>
-        <a class="btn btn-ghost" href="playbook.html">The Playbook ↗</a>
+        <a class="btn btn-ghost" href="checklist.html">The Checklist ↗</a>
       </div>
     </section>
 
@@ -264,7 +264,7 @@
           <span class="mod">Module 1 · 9:00–12:00</span>
           <h3>Fundamentals: from Machine Learning to Transformers</h3>
           <p>
-            Rules versus examples. Data, training, evaluation, and the accuracy numbers that lie.
+            Rules versus examples. Data, training, evaluation, and the success numbers that lie.
             Neurons, CNNs, RNNs and what each one cannot see. Then attention, tokens, next-token
             prediction — and why hallucination is inevitable rather than accidental.
           </p>
@@ -276,8 +276,9 @@
           <h3>From Models to Tools: Chatbots and Agents</h3>
           <p>
             Why a chatbot is an illusion, and a useful one. Prompting as a craft with actual
-            rules. Putting your own documents on the model's desk. Agents, the research-agent
-            capstone, and conducting research with agentic AI — then the prompt playbook close.
+            rules. Putting your own documents on the model's desk (RAG, then Agentic Search).
+            Agents, the research-agent capstone, research with agentic AI, a personal calendar
+            rebuild with fake demo events — then the written checklist close.
           </p>
           <span class="meta">Reveal · Sapienza Presentation look · press N for notes</span><br>
           <span class="go">Open in browser →</span>
@@ -326,7 +327,7 @@
             <span class="nb-num">1</span>
             <div class="nb-body">
               <h4>Teach a machine to sort your texts <span class="nb-time">30 min</span></h4>
-              <p>Train a real classifier, compare it to a do-nothing baseline, read its mistakes — then train it on shuffled labels and watch it memorise nonsense.</p>
+              <p>Train a real classifier, compare it to a do-nothing score, read its mistakes — then train it on shuffled labels and watch it memorise nonsense.</p>
             </div>
             <a class="colab" target="_blank" rel="noopener" href="https://colab.research.google.com/github/fabsilvestri/fabsilvestri.github.io/blob/main/ai-from-the-inside/notebooks/01_teach_a_machine.ipynb">Open in Colab ↗</a>
           </li>
@@ -406,18 +407,19 @@
       </div>
     </section>
 
-    <section id="playbook" class="content">
+    <span id="playbook" hidden></span>
+    <section id="checklist" class="content">
       <h2 class="section-head"><span class="slash">//</span> Take-aways</h2>
       <div class="take-grid">
         <div class="take">
-          <h4>The Prompt Playbook</h4>
+          <h4>The Written Checklist</h4>
           <p>
             The student take-away: fifteen rules and seven reusable prompts — the structured
             extraction, the hostile reviewer, the reversed interrogation, the normaliser with a
             receipt, and the verification prompt that should end every session. Each with the
             reason it works, because the reason outlives the tool.
           </p>
-          <a class="btn btn-primary" href="playbook.html">Read the playbook ↗</a>
+          <a class="btn btn-primary" href="checklist.html">Read the checklist ↗</a>
         </div>
         <div class="take">
           <h4>Every prompt in the course</h4>
@@ -435,7 +437,7 @@
         <ol class="rules">
           <li><strong>If you can write the rule, write the rule.</strong> Using AI where an ordinary rule would do is slower, costlier and less auditable.</li>
           <li><strong>Ask whose judgement is encoded in the answers.</strong> "Ground truth" is a confident name for somebody's opinion.</li>
-          <li><strong>Never accept an accuracy number</strong> without the baseline and the failure cases.</li>
+          <li><strong>Never accept a success number</strong> without a do-nothing comparison and the failure cases.</li>
           <li><strong>Ask what it got wrong, and which features it used.</strong> Two prompts that turn a black box into something you can judge.</li>
           <li><strong>When a model performs suspiciously well, hunt the shortcut</strong> before celebrating.</li>
           <li><strong>Give it the material. Ask it to transform, not to remember.</strong> The single most useful distinction in the course.</li>
@@ -456,7 +458,7 @@
       <h2 class="section-head"><span class="slash">//</span> Reuse</h2>
       <div class="card prose">
         <p>
-          The slides, notebooks and playbook are free to reuse, adapt and pass on. If you teach a
+          The slides, notebooks and written checklist are free to reuse, adapt and pass on. If you teach a
           version of this in your own department, I would be glad to hear how it went — and
           especially which parts failed, since those are the ones worth rewriting.
         </p>
