@@ -80,10 +80,10 @@
       <li><a href="./">Course</a></li>
       <li><a href="./#slides">Slides</a></li>
       <li><a href="./#notebooks">Notebooks</a></li>
-      <li><a href="playbook.html">Written checklist</a></li>
+      <li><a href="checklist.html">Written checklist</a></li>
       <li><a href="prompts.html">Prompts</a></li>
     </ul>
-    <a class="nav-cta" href="PROMPT_PLAYBOOK.md" target="_blank" rel="noopener">Markdown ↗</a>
+    <a class="nav-cta" href="PROMPT_CHECKLIST.md" target="_blank" rel="noopener">Markdown ↗</a>
   </nav>
 </header>
 
@@ -116,7 +116,7 @@ Every model reproduces the labels it was trained on, and those labels were assig
 under time pressure, following a guideline document that was itself a compromise. "Ground truth"
 is a confident name for somebody's opinion.</p>
 <p><strong>3. Never accept a success number without a do-nothing comparison and the failure cases.</strong>
-A detector for something that occurs 5% of the time can be right 95% of the time by always saying "no".
+A detector for something that occurs 5% of the time can look 95% successful by always saying "no".
 The first question about any performance figure is: <em>what would a system that does nothing score?</em></p>
 <h3 id="while-you-work">While you work</h3>
 <p><strong>4. Ask the machine to show what it got wrong, and which features it used.</strong>
@@ -130,7 +130,9 @@ The single most useful distinction in the course.
 <em>Recall</em> ("what did Gramsci say about hegemony?") queries a lossy compression of the internet
 and you cannot see where it is lossy.
 <em>Transformation</em> ("here is the passage — summarise its argument in three claims") works on
-material you supplied and can check in seconds.</p>
+material you supplied and can check in seconds.
+Industry shorthand for search-then-answer is <strong>RAG</strong>; the next evolution is <strong>Agentic Search</strong>,
+where the system can replan the search before it answers.</p>
 <p><strong>7. Self-checking is worth a prompt and is never verification.</strong>
 Asking a model to review its own output genuinely improves it on average. It never converts an
 unverified claim into a verified one. Only a source you opened yourself does that.</p>
@@ -363,8 +365,8 @@ arguments equally. Point 4 is not optional.</p>
 need them, not after.</p>
 <p><strong>Verify every factual claim yourself.</strong> Every citation opened — the paper, not the abstract.
 Every quotation checked against the source. No exceptions. Fabricated citations have ended
-careers and produced court sanctions, and they are convincing precisely because a plausible
-citation and a real one are indistinguishable to the machinery that produced them.</p>
+careers and produced court sanctions, and they are convincing precisely because a polished citation and a real one can look identical —
+and still need a careful check against the source.</p>
 <p><strong>Record what you did.</strong> Which model, which version, which prompts, which date. Outputs are not
 reproducible — temperature makes them a dice roll, and models are updated and withdrawn without
 notice. Your <em>method</em> must be reproducible even when the output is not. "I used ChatGPT" is not
