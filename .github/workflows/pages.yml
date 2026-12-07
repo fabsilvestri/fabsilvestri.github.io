@@ -24,14 +24,10 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
-    # When triggered by workflow_run, only deploy if the upstream run
-    # actually succeeded — a Scholar captcha or DBLP outage shouldn't
-    # spawn a no-op redeploy. push/dispatch triggers always deploy.
+  # Split upload/deploy across jobs so deploy-pages sees the artifact
+  # (same-job race: actions/deploy-pages#451).
+  build:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -40,14 +36,18 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
-      # Use the default artifact name "github-pages". Custom names
-      # (github-pages-$run_id-$attempt) broke deploy-pages@v4 after the
-      # SoftSkills merge: upload succeeded but deploy found 0 artifacts.
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: "."
 
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
