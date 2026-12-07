@@ -167,6 +167,27 @@ footer, header, hgroup, main, menu, nav, section {
   color: var(--bordeaux);
 }
 .lede--sm { font-size: 1.22em; font-weight: 600; }
+/* Secondary line under a hero lede: smaller, muted gray */
+.lede-quiet {
+  font-family: var(--sans);
+  font-size: 1.02em;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink-soft);
+  max-width: 22em;
+}
+.reveal .slides > section.text-harmony--prose > .lede-quiet {
+  align-self: center;
+  box-sizing: border-box;
+  width: min(20.5em, 88%);
+  max-width: 20.5em;
+  margin: 0.4em auto 0;
+  text-align: center !important;
+  color: var(--ink-soft);
+  font-size: 1.05em;
+  font-weight: 500;
+  line-height: 1.4;
+}
 
 /* Eyebrow ≈ Beamer framesubtitle (section · name) */
 .eyebrow {
@@ -220,7 +241,10 @@ footer, header, hgroup, main, menu, nav, section {
   margin: 0 0 var(--frame-title-gap) 0 !important;
   padding: 0 !important;
   flex: 0 0 auto;
-  align-self: flex-start;
+  align-self: stretch;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
   text-align: left;
   font-size: var(--frame-title-size) !important;
   line-height: var(--frame-title-line);
@@ -341,10 +365,17 @@ section.failure h4 { color: var(--alert); }
   padding: .45em 0 .45em .85em;
   border-radius: 0;
   font-size: max(22px, .82em);
+  line-height: 1.55; /* title+paragraph prose blocks: more air between lines */
 }
 .takeaway .lbl {
   display: block; font-size: 15px; font-weight: 700; letter-spacing: .06em;
-  text-transform: uppercase; color: var(--bordeaux); margin-bottom: .25em;
+  text-transform: uppercase; color: var(--bordeaux); margin-bottom: .35em;
+  line-height: 1.35;
+}
+.takeaway p,
+.takeaway .takeaway__body {
+  margin: 0;
+  line-height: 1.55;
 }
 
 /* ---------- slide figures + two-column fig slides ---------- */
@@ -1016,22 +1047,26 @@ body.notes-open .deck-footer { right: calc(30vw + 26px); }
 .reveal .slides > section.text-harmony--bullets > h2 {
   font-size: var(--frame-title-size) !important;
   line-height: var(--frame-title-line);
-  max-width: none;
+  max-width: 100%;
+  width: 100%;
+  box-sizing: border-box;
   margin: 0 0 var(--frame-title-gap) 0 !important;
   padding: 0 !important;
   text-align: left;
   text-wrap: pretty;
-  align-self: flex-start;
+  align-self: stretch;
 }
 .reveal .slides > section.text-harmony--bullets > h1 {
   font-size: var(--frame-title-size) !important;
   line-height: var(--frame-title-line);
-  max-width: none;
+  max-width: 100%;
+  width: 100%;
+  box-sizing: border-box;
   margin: 0 0 var(--frame-title-gap) 0 !important;
   padding: 0 !important;
   text-align: left;
   text-wrap: pretty;
-  align-self: flex-start;
+  align-self: stretch;
 }
 .reveal .slides > section.text-harmony--bullets > ul,
 .reveal .slides > section.text-harmony--bullets > ol {
@@ -1124,6 +1159,7 @@ body.notes-open .deck-footer { right: calc(30vw + 26px); }
   margin: 0.65em 0 0;
   text-align: left;
   font-size: 1.08em;
+  line-height: 1.55;
 }
 
 /* (2) Prose-only: centered horizontally + vertically (exception to fixed title band) */
@@ -1169,7 +1205,7 @@ body.notes-open .deck-footer { right: calc(30vw + 26px); }
 }
 .reveal .slides > section.text-harmony--prose .lede {
   font-size: 2.0em;
-  line-height: 1.28;
+  line-height: 1.36;
   margin-top: 0;
   margin-bottom: 0;
   text-align: justify !important;
@@ -1182,7 +1218,7 @@ body.notes-open .deck-footer { right: calc(30vw + 26px); }
 .reveal .slides > section.text-harmony--prose > p.muted,
 .reveal .slides > section.text-harmony--prose > .muted {
   font-size: 1.1em;
-  line-height: 1.42;
+  line-height: 1.55;
   margin-top: 0.45em;
   margin-bottom: 0;
   text-align: justify !important;
@@ -1225,6 +1261,43 @@ body.notes-open .deck-footer { right: calc(30vw + 26px); }
   font-size: var(--frame-title-size) !important;
   line-height: var(--frame-title-line);
   margin-bottom: var(--frame-title-gap);
+}
+
+/* Section-end takeaway slides: larger pattern */
+.reveal .slides > section.section-takeaway {
+  gap: 0.85em;
+}
+.reveal .slides > section.section-takeaway > .eyebrow {
+  font-size: 24px;
+  letter-spacing: 0.02em;
+  margin-bottom: 0.15em;
+}
+.reveal .slides > section.section-takeaway > .takeaway {
+  align-self: center;
+  box-sizing: border-box;
+  width: min(22.5em, 92%);
+  max-width: 22.5em;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: left;
+  font-size: 1.28em;
+  line-height: 1.55;
+  padding: 0.55em 0 0.55em 0.95em;
+  border-left-width: 5px;
+}
+.reveal .slides > section.section-takeaway > .takeaway .lbl {
+  font-size: 17px;
+  letter-spacing: 0.07em;
+  margin-bottom: 0.35em;
+}
+.reveal .slides > section.section-takeaway > .takeaway p {
+  margin: 0;
+  line-height: 1.55;
+}
+.reveal .slides > section.section-takeaway > .muted,
+.reveal .slides > section.section-takeaway > p.muted {
+  font-size: 1.05em;
+  line-height: 1.45;
 }
 
 </style>
@@ -1368,6 +1441,12 @@ RULES for every answer:
 
 <!-- ==== 01-prompting.html ==== -->
 <!-- ============ M2 · PROMPTING AS A CRAFT ============ -->
+<section class="statement vc text-harmony text-harmony--prose section-takeaway">
+<span class="eyebrow">Section 1 · what to carry forward</span>
+<div class="takeaway"><span class="lbl">Takeaway</span>
+<p style="margin:0">A chatbot is the same next-word machine with the whole conversation resent every turn. What sits on the desk is the whole story: system rules, your words, and its previous answers.</p></div>
+</section>
+
 <section class="divider vc">
 <div class="num">2</div>
 <h2>Prompting, properly</h2>
@@ -1573,12 +1652,12 @@ including whether “near misses” should count.
  The assistant can compute the numbers and explain them afterward.</p>
 </aside>
 </section>
-<section class="statement vc text-harmony text-harmony--prose">
-<span class="eyebrow">Section 2 · carry forward</span>
+<section class="section-takeaway statement vc text-harmony text-harmony--prose">
+<span class="eyebrow">Section 2 · what to carry forward</span>
 <div class="takeaway"><span class="lbl">Takeaway</span>
 <p style="margin:0">Five parts: role, material, task, form, escape hatch.
  Show examples. Ask for evidence first. Demand a checkable shape.
- Improve the prompt, not the answer — and measure which prompt actually won.</p></div>
+ Improve the prompt, not the answer, and measure which prompt actually won.</p></div>
 </section>
 
 <!-- ==== 015-prompt-patterns.html ==== -->
@@ -1705,8 +1784,8 @@ Then wait. Do not write code until I confirm.
 <div class="takeaway mt"><span class="lbl">Playbook line 15</span>
  Your prompts are research instruments. Version them and reuse them.</div>
 </section>
-<section class="statement vc text-harmony text-harmony--prose">
-<span class="eyebrow">Interlude · carry forward</span>
+<section class="section-takeaway statement vc text-harmony text-harmony--prose">
+<span class="eyebrow">Interlude · what to carry forward</span>
 <div class="takeaway"><span class="lbl">Takeaway</span>
 <p style="margin:0">Supply the material. Demand a structure.
  Require uncertainty markers. Forbid flattery.
@@ -1949,8 +2028,8 @@ QUESTION: ..
 </ul>
 <p class="muted mt">A “RAG platform” is these ideas with engineering around them.</p>
 </section>
-<section class="statement vc text-harmony text-harmony--prose">
-<span class="eyebrow">Section 3 · carry forward</span>
+<section class="section-takeaway statement vc text-harmony text-harmony--prose">
+<span class="eyebrow">Section 3 · what to carry forward</span>
 <div class="takeaway"><span class="lbl">Takeaway</span>
 <p style="margin:0">RAG is <b>search, then answer</b>.
  It changes the question from “what do you remember?” to “what does this passage say?”.</p></div>
@@ -2091,6 +2170,12 @@ Stop after each file. Do not process everything at once.
 
 <!-- ==== 035-agentic-research.html ==== -->
 <!-- ============ M2 · RESEARCH WITH AGENTIC AI ============ -->
+<section class="statement vc text-harmony text-harmony--prose section-takeaway">
+<span class="eyebrow">Section 4 · what to carry forward</span>
+<div class="takeaway"><span class="lbl">Takeaway</span>
+<p style="margin:0">An agent is a chatbot allowed to use tools in a loop. Keep the goal narrow, the tools few, and a human gate on every consequential step.</p></div>
+</section>
+
 <section class="divider vc">
 <div class="num">5</div>
 <h2>Conducting research with agentic AI</h2>
@@ -2201,10 +2286,10 @@ Stop after each file. Do not process everything at once.
 <li><b>Version the prompt</b> that produced them.</li>
 </ul>
 </section>
-<section class="statement vc text-harmony text-harmony--prose">
-<span class="eyebrow">Carry this into the close</span>
-<p class="lede">Agents multiply steps. <span class="accent">They do not multiply judgement.</span></p>
-<p class="muted mt2">Plan, tool use, verify, iterate, and leave a trail you can defend.</p>
+<section class="statement vc text-harmony text-harmony--prose section-takeaway">
+<span class="eyebrow">Section 5 · what to carry forward</span>
+<div class="takeaway"><span class="lbl">Takeaway</span>
+<p style="margin:0">Agents multiply steps. They do not multiply judgement. Plan, use tools, verify, iterate, and leave a trail you can defend.</p></div>
 </section>
 
 <!-- ==== 04-close.html ==== -->
@@ -2380,28 +2465,37 @@ function fitFrameTitles(section) {
       section.classList.contains('divider') ||
       section.classList.contains('statement--dark')) return;
   var titles = section.querySelectorAll(':scope > h1, :scope > h2');
+  var secCS = window.getComputedStyle(section);
+  var avail = section.clientWidth
+    - (parseFloat(secCS.paddingLeft) || 0)
+    - (parseFloat(secCS.paddingRight) || 0);
+  if (avail < 80) avail = section.clientWidth;
   titles.forEach(function (el) {
     el.style.whiteSpace = '';
     el.style.fontSize = '';
+    el.style.width = '100%';
+    el.style.maxWidth = '100%';
+    el.style.boxSizing = 'border-box';
     var cs = window.getComputedStyle(el);
     var base = parseFloat(cs.fontSize) || 61.5;
-    var floor = Math.max(42, base * 0.72);
+    var floor = Math.max(40, base * 0.68);
     el.style.whiteSpace = 'nowrap';
     el.style.fontSize = base + 'px';
     var lo = floor, hi = base, best = floor;
     for (var i = 0; i < 14; i++) {
       var mid = (lo + hi) / 2;
       el.style.fontSize = mid + 'px';
-      if (el.scrollWidth <= el.clientWidth + 1) { best = mid; lo = mid; }
+      if (el.scrollWidth <= avail + 1) { best = mid; lo = mid; }
       else { hi = mid; }
     }
-    if (best >= floor + 0.5 && el.scrollWidth <= el.clientWidth + 1) {
+    if (best >= floor + 0.5 && el.scrollWidth <= avail + 1) {
       el.style.fontSize = best + 'px';
       el.style.whiteSpace = 'nowrap';
     } else {
-      /* Still too long at floor: allow wrap, restore size */
-      el.style.whiteSpace = '';
-      el.style.fontSize = '';
+      /* Still too long at floor: wrap at a slightly smaller size so two lines fit */
+      el.style.whiteSpace = 'normal';
+      el.style.fontSize = Math.max(floor, base * 0.88) + 'px';
+      el.style.overflowWrap = 'break-word';
     }
   });
 }

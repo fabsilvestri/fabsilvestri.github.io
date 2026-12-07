@@ -167,6 +167,27 @@ footer, header, hgroup, main, menu, nav, section {
   color: var(--bordeaux);
 }
 .lede--sm { font-size: 1.22em; font-weight: 600; }
+/* Secondary line under a hero lede: smaller, muted gray */
+.lede-quiet {
+  font-family: var(--sans);
+  font-size: 1.02em;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink-soft);
+  max-width: 22em;
+}
+.reveal .slides > section.text-harmony--prose > .lede-quiet {
+  align-self: center;
+  box-sizing: border-box;
+  width: min(20.5em, 88%);
+  max-width: 20.5em;
+  margin: 0.4em auto 0;
+  text-align: center !important;
+  color: var(--ink-soft);
+  font-size: 1.05em;
+  font-weight: 500;
+  line-height: 1.4;
+}
 
 /* Eyebrow ≈ Beamer framesubtitle (section · name) */
 .eyebrow {
@@ -220,7 +241,10 @@ footer, header, hgroup, main, menu, nav, section {
   margin: 0 0 var(--frame-title-gap) 0 !important;
   padding: 0 !important;
   flex: 0 0 auto;
-  align-self: flex-start;
+  align-self: stretch;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
   text-align: left;
   font-size: var(--frame-title-size) !important;
   line-height: var(--frame-title-line);
@@ -341,10 +365,17 @@ section.failure h4 { color: var(--alert); }
   padding: .45em 0 .45em .85em;
   border-radius: 0;
   font-size: max(22px, .82em);
+  line-height: 1.55; /* title+paragraph prose blocks: more air between lines */
 }
 .takeaway .lbl {
   display: block; font-size: 15px; font-weight: 700; letter-spacing: .06em;
-  text-transform: uppercase; color: var(--bordeaux); margin-bottom: .25em;
+  text-transform: uppercase; color: var(--bordeaux); margin-bottom: .35em;
+  line-height: 1.35;
+}
+.takeaway p,
+.takeaway .takeaway__body {
+  margin: 0;
+  line-height: 1.55;
 }
 
 /* ---------- slide figures + two-column fig slides ---------- */
@@ -1016,22 +1047,26 @@ body.notes-open .deck-footer { right: calc(30vw + 26px); }
 .reveal .slides > section.text-harmony--bullets > h2 {
   font-size: var(--frame-title-size) !important;
   line-height: var(--frame-title-line);
-  max-width: none;
+  max-width: 100%;
+  width: 100%;
+  box-sizing: border-box;
   margin: 0 0 var(--frame-title-gap) 0 !important;
   padding: 0 !important;
   text-align: left;
   text-wrap: pretty;
-  align-self: flex-start;
+  align-self: stretch;
 }
 .reveal .slides > section.text-harmony--bullets > h1 {
   font-size: var(--frame-title-size) !important;
   line-height: var(--frame-title-line);
-  max-width: none;
+  max-width: 100%;
+  width: 100%;
+  box-sizing: border-box;
   margin: 0 0 var(--frame-title-gap) 0 !important;
   padding: 0 !important;
   text-align: left;
   text-wrap: pretty;
-  align-self: flex-start;
+  align-self: stretch;
 }
 .reveal .slides > section.text-harmony--bullets > ul,
 .reveal .slides > section.text-harmony--bullets > ol {
@@ -1124,6 +1159,7 @@ body.notes-open .deck-footer { right: calc(30vw + 26px); }
   margin: 0.65em 0 0;
   text-align: left;
   font-size: 1.08em;
+  line-height: 1.55;
 }
 
 /* (2) Prose-only: centered horizontally + vertically (exception to fixed title band) */
@@ -1169,7 +1205,7 @@ body.notes-open .deck-footer { right: calc(30vw + 26px); }
 }
 .reveal .slides > section.text-harmony--prose .lede {
   font-size: 2.0em;
-  line-height: 1.28;
+  line-height: 1.36;
   margin-top: 0;
   margin-bottom: 0;
   text-align: justify !important;
@@ -1182,7 +1218,7 @@ body.notes-open .deck-footer { right: calc(30vw + 26px); }
 .reveal .slides > section.text-harmony--prose > p.muted,
 .reveal .slides > section.text-harmony--prose > .muted {
   font-size: 1.1em;
-  line-height: 1.42;
+  line-height: 1.55;
   margin-top: 0.45em;
   margin-bottom: 0;
   text-align: justify !important;
@@ -1227,6 +1263,43 @@ body.notes-open .deck-footer { right: calc(30vw + 26px); }
   margin-bottom: var(--frame-title-gap);
 }
 
+/* Section-end takeaway slides: larger pattern */
+.reveal .slides > section.section-takeaway {
+  gap: 0.85em;
+}
+.reveal .slides > section.section-takeaway > .eyebrow {
+  font-size: 24px;
+  letter-spacing: 0.02em;
+  margin-bottom: 0.15em;
+}
+.reveal .slides > section.section-takeaway > .takeaway {
+  align-self: center;
+  box-sizing: border-box;
+  width: min(22.5em, 92%);
+  max-width: 22.5em;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: left;
+  font-size: 1.28em;
+  line-height: 1.55;
+  padding: 0.55em 0 0.55em 0.95em;
+  border-left-width: 5px;
+}
+.reveal .slides > section.section-takeaway > .takeaway .lbl {
+  font-size: 17px;
+  letter-spacing: 0.07em;
+  margin-bottom: 0.35em;
+}
+.reveal .slides > section.section-takeaway > .takeaway p {
+  margin: 0;
+  line-height: 1.55;
+}
+.reveal .slides > section.section-takeaway > .muted,
+.reveal .slides > section.section-takeaway > p.muted {
+  font-size: 1.05em;
+  line-height: 1.45;
+}
+
 </style>
 </head>
 <body>
@@ -1253,7 +1326,7 @@ body.notes-open .deck-footer { right: calc(30vw + 26px); }
 <section class="vc text-harmony text-harmony--prose">
 <span class="eyebrow">The promise</span>
 <p class="lede">By the end of today you will have built a working <span class="accent">research assistant</span> that reads your documents and answers questions about them.</p>
-<p class="lede lede--sm mt2">You will not write a single line of code.</p>
+<p class="lede-quiet mt2">You will not write a single line of code.</p>
 <aside class="notes">
 <p>Pause after the second line. Let it land. Some people will not believe it.</p>
 <p>This is the promise the whole day is measured against, come back to it at 17:00.</p>
@@ -1559,7 +1632,7 @@ body.notes-open .deck-footer { right: calc(30vw + 26px); }
  That is a solvable engineering problem, and Module 2 solves a version of it.</p>
 </aside>
 </section>
-<section class="statement vc text-harmony text-harmony--prose">
+<section class="section-takeaway statement vc text-harmony text-harmony--prose">
 <span class="eyebrow">Section 1 · what to carry forward</span>
 <div class="takeaway"><span class="lbl">Takeaway</span>
 <p style="margin:0">If you can write the rule, write the rule. Use machine learning only when the rule cannot be written, which, for anything involving human meaning, is almost always.</p></div>
@@ -1918,10 +1991,10 @@ means and which number I should trust.
  proposes "let's just use AI for this".</p>
 </aside>
 </section>
-<section class="statement vc text-harmony text-harmony--prose">
+<section class="section-takeaway statement vc text-harmony text-harmony--prose">
 <span class="eyebrow">Section 2 · what to carry forward</span>
 <div class="takeaway"><span class="lbl">Takeaway</span>
-<p style="margin:0">Data is a human artefact. Training is dumb repetition at scale. Evaluation is only honest on unseen data — and you can ask the chatbot to compute and explain the scores.</p></div>
+<p style="margin:0">Data is a human artefact. Training is dumb repetition at scale. Evaluation is only honest on unseen data, and you can ask the chatbot to compute and explain the scores.</p></div>
 <p class="muted mt">Playbook line 3: <em>"Never accept a success number without a do-nothing comparison and the failure cases."</em></p>
 <aside class="notes"><p>Then straight into Exercise 1, they are ready to see this happen for real.</p></aside>
 </section>
@@ -2491,7 +2564,7 @@ it claims to be, clean versus noisy, and how many points each dropped.
 <p class="muted mt2">In 2017 one architecture knocked down both at once.</p>
 <aside class="notes"><p>Cliffhanger into the break, or straight into section 4 if you are on time.</p></aside>
 </section>
-<section class="statement vc text-harmony text-harmony--prose">
+<section class="section-takeaway statement vc text-harmony text-harmony--prose">
 <span class="eyebrow">Section 3 · what to carry forward</span>
 <div class="takeaway"><span class="lbl">Takeaway</span>
 <p style="margin:0">Each architecture is a bet about the <b>shape</b> of the data: fixed-size (feed-forward), spatial (CNN), sequential (RNN). And each learns whatever shortcut works, including ones you would never accept if you could see them.</p></div>
@@ -3116,6 +3189,13 @@ constructed rather than recalled.
  citation had looked right, would you have checked?</p>
 </aside>
 </section>
+<section class="statement vc text-harmony text-harmony--prose section-takeaway">
+<span class="eyebrow">Section 4 · what to carry forward</span>
+<div class="takeaway"><span class="lbl">Takeaway</span>
+<p style="margin:0">A language model guesses the next word from what is on its desk. Give it the material and ask it to transform; do not quiz its memory as if it kept a library.</p></div>
+<p class="muted mt2 small">Playbook line 6: <em>"Give it the material; ask it to transform, not remember."</em></p>
+</section>
+
 <section class="divider vc">
 <span class="eyebrow">Morning close</span>
 <h2>What you now know</h2>
@@ -3274,28 +3354,37 @@ function fitFrameTitles(section) {
       section.classList.contains('divider') ||
       section.classList.contains('statement--dark')) return;
   var titles = section.querySelectorAll(':scope > h1, :scope > h2');
+  var secCS = window.getComputedStyle(section);
+  var avail = section.clientWidth
+    - (parseFloat(secCS.paddingLeft) || 0)
+    - (parseFloat(secCS.paddingRight) || 0);
+  if (avail < 80) avail = section.clientWidth;
   titles.forEach(function (el) {
     el.style.whiteSpace = '';
     el.style.fontSize = '';
+    el.style.width = '100%';
+    el.style.maxWidth = '100%';
+    el.style.boxSizing = 'border-box';
     var cs = window.getComputedStyle(el);
     var base = parseFloat(cs.fontSize) || 61.5;
-    var floor = Math.max(42, base * 0.72);
+    var floor = Math.max(40, base * 0.68);
     el.style.whiteSpace = 'nowrap';
     el.style.fontSize = base + 'px';
     var lo = floor, hi = base, best = floor;
     for (var i = 0; i < 14; i++) {
       var mid = (lo + hi) / 2;
       el.style.fontSize = mid + 'px';
-      if (el.scrollWidth <= el.clientWidth + 1) { best = mid; lo = mid; }
+      if (el.scrollWidth <= avail + 1) { best = mid; lo = mid; }
       else { hi = mid; }
     }
-    if (best >= floor + 0.5 && el.scrollWidth <= el.clientWidth + 1) {
+    if (best >= floor + 0.5 && el.scrollWidth <= avail + 1) {
       el.style.fontSize = best + 'px';
       el.style.whiteSpace = 'nowrap';
     } else {
-      /* Still too long at floor: allow wrap, restore size */
-      el.style.whiteSpace = '';
-      el.style.fontSize = '';
+      /* Still too long at floor: wrap at a slightly smaller size so two lines fit */
+      el.style.whiteSpace = 'normal';
+      el.style.fontSize = Math.max(floor, base * 0.88) + 'px';
+      el.style.overflowWrap = 'break-word';
     }
   });
 }
