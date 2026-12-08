@@ -308,7 +308,10 @@ section.title .title-brand img {
   width: 100%;
   height: auto;
 }
-body.bg-title .deck-footer { color: rgba(255,255,255,.75); }
+/* Cover: no Soft Skills chrome — hide shared Reveal footer (rt + slide count) */
+body.bg-title .deck-footer { display: none !important; }
+/* Belt-and-suspenders if any leftover title eyebrow is reintroduced */
+section.title > .eyebrow { display: none !important; }
 
 /* ---------- chapter / divider — white paper, bordeaux accents ---------- */
 section.divider {
