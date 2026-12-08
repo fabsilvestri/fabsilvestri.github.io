@@ -259,16 +259,16 @@ body.bg-title #accent-band { height: 0; background: transparent; }
 section.title {
   position: relative;
   box-sizing: border-box; /* keep padding inside slide width so cover mark stays on-panel */
-  padding-right: 30% !important; /* match narrower red field; keep text off diagonal */
+  padding-right: 36% !important; /* clear diagonal; panel bottom base ~40% */
 }
 section.title::after {
   content: "";
   position: absolute;
   top: -40px; right: -3%; bottom: -50px;
-  /* both trapezoid bases halved vs prior 67% panel (same 24% top inset ratio) */
-  width: 33.5%;
+  /* longer (bottom) base +20%, shorter (top) base -5% vs prior 33.5%/24% inset */
+  width: 40.2%;
   background: var(--bordeaux);
-  clip-path: polygon(24% 0, 100% 0, 100% 100%, 0 100%);
+  clip-path: polygon(39.83% 0, 100% 0, 100% 100%, 0 100%);
   z-index: 0;
   pointer-events: none;
 }
@@ -1261,7 +1261,6 @@ body.notes-open .deck-footer { right: calc(30vw + 26px); }
 <div class="title-brand" aria-hidden="true">
 <img alt="Sapienza Università di Roma" src="../assets/sapienza-logo-cover.png"/>
 </div>
-<span class="eyebrow">Sapienza University of Rome · PhD Soft Skills 2026</span>
 <h1 style="font-size:2.1em">From Models to Tools</h1>
 <hr/>
 <p class="big" style="max-width:26em">This morning you learned what the machine is.
