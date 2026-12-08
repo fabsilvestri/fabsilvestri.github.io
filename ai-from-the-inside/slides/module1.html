@@ -1276,11 +1276,12 @@ body.notes-open .deck-footer { right: calc(30vw + 26px); }
 <tr><th style="width:7.5em">Time</th><th>Morning · understanding</th></tr>
 <tr><td>9:00</td><td>What "learning from examples" actually means</td></tr>
 <tr><td>9:55</td><td><span class="badge badge--teal">Exercise 1</span> Teach a machine to sort your texts</td></tr>
-<tr><td>10:20</td><td>Neurons and CNNs, how a machine sees</td></tr>
-<tr><td>10:36</td><td><span class="badge badge--teal">Exercise 2</span> Classify galaxies, and discover what the model really learned</td></tr>
-<tr><td>10:58</td><td><em>Break</em></td></tr>
-<tr><td>11:10</td><td>Sequences, then Transformers: why 2017 changed everything</td></tr>
-<tr><td>11:45</td><td><span class="badge badge--teal">Exercise 3</span> Make a language model hallucinate on purpose</td></tr>
+<tr><td>10:10</td><td><em>Break</em> (15 min)</td></tr>
+<tr><td>10:25</td><td>Neurons and CNNs, how a machine sees</td></tr>
+<tr><td>10:55</td><td><em>Break</em> (15 min)</td></tr>
+<tr><td>11:10</td><td>Transformers, looping, and thinking before answering</td></tr>
+<tr><td>11:40</td><td><em>Break</em> (15 min)</td></tr>
+<tr><td>11:55</td><td><span class="badge badge--teal">Exercise 3</span> Inside the model; morning close</td></tr>
 </table>
 <table class="mt">
 <tr><th style="width:7.5em">Time</th><th>Afternoon · building</th></tr>
@@ -2452,7 +2453,7 @@ it claims to be, clean versus noisy, and how many points each dropped.
 </section>
 
 <!-- ==== 05-transformers.html ==== -->
-<!-- ============ PART 4. TRANSFORMERS & LLMs (32 slides · 45 min) ============ -->
+<!-- ============ PART 4. TRANSFORMERS & LLMs (+ looped / reasoning; speak target 135 min module) ============ -->
 <section class="divider vc">
 <div class="num">4</div>
 <h2>Transformers, and the machine that guesses</h2>
@@ -2593,6 +2594,164 @@ it claims to be, clean versus noisy, and how many points each dropped.
 <p>Parallelism is why scale, more compute, larger models, became the commercial story after 2017.</p>
 </aside>
 </section>
+
+<!-- ==== 05b-looped-transformers.html ==== -->
+<!-- ============ PART 4b. LOOPED TRANSFORMERS + THINKING (19 slides) ============ -->
+<section class="divider vc">
+<span class="eyebrow">Same machinery, used twice</span>
+<h2>A second pass through the same readers</h2>
+<p class="muted big">Depth is one bet. Looping is another.</p>
+<aside class="notes"><p>New block for SoftSkills 2026 timing extension. Keep the non-CS voice.</p></aside>
+</section>
+
+<section class="fig-slide"><span class="eyebrow">The metaphor you already have</span><h2>A stack of careful readers</h2><div class="media-split media-split--fig-heavy"><div class="media-split__copy"><ul class="mt">
+<li>Picture several readers at one table, each looking at every word.</li>
+<li>That is the stack: one understanding pass after another.</li>
+<li>Attention is how each reader decides what matters on the page.</li>
+</ul><div class="takeaway takeaway--inline"><span class="lbl">Keep this picture</span><p class="takeaway__body">We will reuse it, not replace it.</p></div></div><img alt="Scholars reading the same manuscript together at a long table" class="slide-fig" src="../assets/figures/fig-stack-of-readers.jpg"/></div></section>
+
+<section class="vc text-harmony text-harmony--bullets">
+<h2>One pass leaves some questions half-answered</h2>
+<ul class="mt">
+<li>Easy sentences settle on the first careful reading.</li>
+<li>Hard ones leave loose ends: who is <em>it</em>, what depends on what, which rule applies.</li>
+<li>Adding more readers helps, until the table gets expensive and slow to grow.</li>
+<li>Another move: send the same notes through the <b>same</b> table again.</li>
+</ul>
+</section>
+
+<section class="fig-slide"><span class="eyebrow">Looped transformers, in plain English</span><h2>Run the same understanding pass again</h2><div class="media-split media-split--fig-heavy"><div class="media-split__copy"><ul class="mt">
+<li>Looping means: take what the stack just wrote, and feed it back in.</li>
+<li>Same readers. Same habits. Fresh look at the hard bits.</li>
+<li>Not a new architecture with a new name to memorise.</li>
+</ul><div class="takeaway takeaway--inline"><span class="lbl">One sentence</span><p class="takeaway__body">Looping is <b>re-reading</b>, not hiring a taller stack.</p></div></div><img alt="Annotated notebook page returned under a lamp for a second careful pass" class="slide-fig" src="../assets/figures/fig-second-pass.jpg"/></div></section>
+
+<section class="fig-slide"><span class="eyebrow">Two different bets</span><h2>Taller stack, or same stack again?</h2><div class="media-split media-split--fig-heavy"><div class="media-split__copy"><ul class="mt">
+<li><b>Taller stack:</b> more layers, more readers in a row.</li>
+<li><b>Loop:</b> fewer readers, used more than once.</li>
+<li>Both can deepen understanding. They spend time and money differently.</li>
+</ul><div class="takeaway takeaway--inline"><span class="lbl">For this room</span><p class="takeaway__body">You only need the difference in behaviour, not the equations.</p></div></div><img alt="Tall tower of books beside a short stack being re-read" class="slide-fig" src="../assets/figures/fig-taller-vs-loop.jpg"/></div></section>
+
+<section class="vc text-harmony text-harmony--bullets">
+<h2>Why a second pass helps on hard questions</h2>
+<ul class="mt">
+<li>First pass: gather who is talking to whom, and what the pieces are.</li>
+<li>Second pass: resolve the awkward references with that context already on the desk.</li>
+<li>Hard math, long arguments, and tangled sources benefit most.</li>
+<li>Easy lookups often gain nothing from the extra pass.</li>
+</ul>
+</section>
+
+<section class="vc text-harmony text-harmony--bullets">
+<h2>What you pay for</h2>
+<ul class="mt">
+<li>A looped pass takes <b>more time per answer</b>.</li>
+<li>It can cost more to run, because the machine works longer.</li>
+<li>It is not magic: a bad first reading can be rehearsed rather than fixed.</li>
+<li>So you still evaluate, in plain English, whether the second pass helped.</li>
+</ul>
+</section>
+
+<section class="fig-slide"><span class="eyebrow">How you would check</span><h2>Same hard question, with and without the loop</h2><div class="media-split media-split--fig-heavy"><div class="media-split__copy"><ul class="mt">
+<li>Pick one hard question you can grade by hand.</li>
+<li>Ask once for a quick answer, once with a forced second pass.</li>
+<li>Score which one is actually right, and which merely sounds sure.</li>
+</ul><div class="takeaway takeaway--inline"><span class="lbl">SoftSkills habit</span><p class="takeaway__body">Ask the chatbot to explain the comparison in ordinary words.</p></div></div><img alt="Two desks comparing a rushed answer with careful working steps" class="slide-fig" src="../assets/figures/fig-instant-vs-steps.jpg"/></div></section>
+
+<section class="vc text-harmony text-harmony--bullets">
+<h2>Where this shows up in tools you will use</h2>
+<ul class="mt">
+<li>Some systems offer a “think longer” or “reason” mode.</li>
+<li>Under the metaphor: they spend more passes before speaking.</li>
+<li>You do not need the brand names. You need the habit of checking the gain.</li>
+<li>Afternoon: you will also <b>ask</b> for working steps in the prompt itself.</li>
+</ul>
+</section>
+
+<section class="divider vc">
+<span class="eyebrow">A sister idea</span>
+<p class="lede">Looping is the machine re-reading.<br/><span class="gold">Reasoning is asking it to show the re-reading.</span></p>
+<aside class="notes"><p>Bridge into the short thinking-before-answering preview; M2 deepens this.</p></aside>
+</section>
+
+<section class="fig-slide"><span class="eyebrow">Thinking before answering</span><h2>Scratch paper before the final line</h2><div class="media-split media-split--fig-heavy"><div class="media-split__copy"><ul class="mt">
+<li>On a hard exam you draft on scrap paper first.</li>
+<li>Models that “think step by step” do a version of that.</li>
+<li>The final answer is cheaper to trust when the working is visible.</li>
+</ul></div><img alt="Scratch paper with working steps beside a closed answer booklet" class="slide-fig" src="../assets/figures/fig-scratch-before-answer.jpg"/></div></section>
+
+<section class="fig-slide"><span class="eyebrow">Why it often helps</span><h2>Hard questions reward a pause</h2><div class="media-split media-split--fig-heavy"><div class="media-split__copy"><ul class="mt">
+<li>Instant answers favour fluent guesses.</li>
+<li>A pause lets the model lay out constraints before committing.</li>
+<li>You can interrupt a bad chain early, before the verdict hardens.</li>
+</ul></div><img alt="Researcher pausing over a difficult letter before typing" class="slide-fig" src="../assets/figures/fig-pause-to-think.jpg"/></div></section>
+
+<section class="prompt-slide">
+<span class="eyebrow">Morning preview · afternoon craft</span>
+<h2>Ask for the working, then the answer</h2>
+<div class="prompt is-good mt prompt--lg">Before you answer, write short working notes:
+1. What is being asked, in your own words?
+2. Which facts in my text matter?
+3. What could go wrong in a quick guess?
+
+Then give the answer in one short paragraph.
+If the text is not enough, say NOT STATED instead of inventing.
+</div>
+<p class="muted mt">You will refine this pattern after lunch. For now: notice that you demanded a process, not a vibe.</p>
+</section>
+
+<section class="vc text-harmony text-harmony--bullets">
+<h2>Evaluate the working in plain English</h2>
+<ul class="mt">
+<li>Did the steps mention only evidence you can see?</li>
+<li>Did any step jump to a conclusion without a quote?</li>
+<li>Would a hurried student invent the same fluent story?</li>
+<li>Ask the model: “Which of your steps is weakest, and why?”</li>
+</ul>
+</section>
+
+<section class="failure vc text-harmony text-harmony--bullets">
+<h2>Fluent steps can still be wrong</h2>
+<ul class="mt">
+<li>Long working notes are not a certificate of truth.</li>
+<li>A model can invent a tidy story that never touches your sources.</li>
+<li>Force quotes. Force NOT STATED. Then score the answer.</li>
+<li>Reasoning is a tool you supervise, not a halo.</li>
+</ul>
+</section>
+
+<section class="vc text-harmony text-harmony--bullets">
+<h2>When not to force a long think</h2>
+<ul class="mt">
+<li>Simple lookups: a date on the page, a name already quoted.</li>
+<li>Mechanical transforms with a clear format.</li>
+<li>Anything you can check in two seconds by eye.</li>
+<li>Save the slow pass for questions that actually scare you.</li>
+</ul>
+</section>
+
+<section class="fig-slide"><span class="eyebrow">Keep the habit light</span><h2>Match the effort to the question</h2><div class="media-split media-split--fig-heavy"><div class="media-split__copy"><ul class="mt">
+<li>Easy task: short prompt, quick check.</li>
+<li>Hard task: second pass, visible working, hostile review.</li>
+<li>Your judgement chooses the mode. The model does not.</li>
+</ul></div><img alt="Simple kitchen table scene suggesting an easy lookup task" class="slide-fig" src="../assets/figures/fig-simple-lookup.jpg"/></div></section>
+
+<section class="vc text-harmony text-harmony--bullets">
+<h2>Three sentences to carry past the break</h2>
+<ol class="steps mt">
+<li>A transformer stack is a table of careful readers.</li>
+<li>Looping runs that table again instead of only building it taller.</li>
+<li>Asking for working notes makes the re-reading visible to you.</li>
+</ol>
+</section>
+
+<section class="statement vc text-harmony text-harmony--prose">
+<span class="eyebrow">Section 4b · what to carry forward</span>
+<div class="takeaway"><span class="lbl">Takeaway</span>
+<p style="margin:0">On hard questions, prefer a visible second pass over a fluent first guess. Looping reuses the same understanding machinery; “think step by step” asks the machine to show that pass. Always score whether the extra work changed the answer for the better.</p></div>
+<aside class="notes"><p>Natural break point after this takeaway (third morning break).</p></aside>
+</section>
+
 <section class="divider vc">
 <span class="eyebrow">Now the part that surprises everyone</span>
 <p class="lede">The architecture is only half the story.<br/>
