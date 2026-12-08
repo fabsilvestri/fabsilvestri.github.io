@@ -384,7 +384,7 @@ section.failure h4 { color: var(--alert); }
   line-height: var(--frame-title-line);
 }
 .reveal .slides > section.fig-slide > .media-split {
-  flex: 0 1 auto;                 /* size to figure; JS equalizes margins */
+  flex: 0 0 auto;                 /* do not flex-shrink — that clipped copy below the figure */
   min-height: 0;
   width: 100%;
   overflow: hidden;
@@ -435,8 +435,9 @@ section.failure h4 { color: var(--alert); }
   justify-content: center;        /* same vertical midpoint as painted figure */
   box-sizing: border-box;
   padding-right: 0.15em;
+  padding-bottom: 0.2em;          /* keep last-line glyphs inside the clip box */
   /* base size; fitMediaSplit() raises toward ~42–48px when content fits */
-  font-size: clamp(24px, 3.2vh, 36px);
+  font-size: clamp(22px, 3.0vh, 34px);
   line-height: 1.28;
 }
 
@@ -596,14 +597,15 @@ section.failure h4 { color: var(--alert); }
 .seq {
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 0 0 0.15em;
   counter-reset: seq;
   display: flex;
   flex-direction: column;
-  gap: 0.32em;
+  gap: 0.22em;
   flex: 1 1 auto;
   min-height: 0;
   overflow: hidden;
+  /* last-line breathing handled by fitSeq if present */
 }
 .seq > li {
   counter-increment: seq;
@@ -633,13 +635,13 @@ section.failure h4 { color: var(--alert); }
 .seq__prompt {
   margin: 0;
   font-family: var(--mono);
-  font-size: 18px;
+  font-size: 1em; /* scales with fitSeq on .seq — fixed 18px ignored the shrink */
   line-height: 1.34;
   background: #14131A;
   color: #F2EEE6;
   border: 1px solid #3A3648;
   border-radius: 6px;
-  padding: 0.42em 0.6em;
+  padding: 0.35em 0.55em;
   text-align: left;
   overflow-wrap: anywhere;
   word-break: break-word;
@@ -2806,6 +2808,48 @@ function fitPrompts(section) {
 }
 
 
+
+function fitSeq(section) {
+  if (!section) return;
+  var seq = section.querySelector(':scope > ol.seq, :scope > .seq');
+  if (!seq) return;
+  var footer = document.querySelector('.deck-footer');
+  var h2 = section.querySelector(':scope > h2, :scope > h1');
+  seq.style.fontSize = '';
+  seq.style.maxHeight = '';
+  var sectionRect = section.getBoundingClientRect();
+  var footerTop = footer ? footer.getBoundingClientRect().top : sectionRect.bottom;
+  var scale = sectionRect.height / section.clientHeight;
+  if (!scale || scale < 0.05) return;
+  // Measure from the seq's own top so seq-lede / h2 margin are not double-counted.
+  var seqTop = seq.getBoundingClientRect().top;
+  var available = (Math.min(sectionRect.bottom, footerTop) - seqTop) / scale - 14;
+  if (available < 120) available = 120;
+  seq.style.maxHeight = Math.floor(available) + 'px';
+  seq.style.overflow = 'hidden';
+  function measureSeqH() {
+    var prevMax = seq.style.maxHeight;
+    seq.style.maxHeight = 'none';
+    var h = seq.scrollHeight;
+    seq.style.maxHeight = prevMax;
+    return h;
+  }
+  var room = 10;
+  var lo = 13, hi = 20;
+  for (var i = 0; i < 14; i++) {
+    var mid = (lo + hi + 1) >> 1;
+    seq.style.fontSize = mid + 'px';
+    if (measureSeqH() <= available - room) lo = mid;
+    else hi = mid - 1;
+  }
+  seq.style.fontSize = Math.max(12, lo) + 'px';
+  var guard = 0;
+  while (measureSeqH() > available - room && parseFloat(seq.style.fontSize) > 11 && guard < 24) {
+    seq.style.fontSize = (parseFloat(seq.style.fontSize) - 0.5) + 'px';
+    guard++;
+  }
+}
+
 function fitMediaSplit(section) {
   if (!section) return;
   var h2 = section.querySelector(':scope > h2');
@@ -2834,6 +2878,12 @@ function fitMediaSplit(section) {
       var scale = sectionRect.height / section.clientHeight;
       if (!scale || scale < 0.05) return;
 
+      // CSS title margin sat between h2 border-box and the split; reclaim it so JS owns equal gaps.
+      // (Leaving it in place made marginTop+contentH+marginBottom overflow by ~34px; flex then
+      // shrunk the split while copy stayed tall → last-line mid-glyph clip.)
+      h2.style.setProperty('margin-bottom', '0px', 'important');
+      h2Rect = h2.getBoundingClientRect();
+
       // Space from title to section bottom, in slide CSS pixels
       var availableInSection = (sectionRect.bottom - h2Rect.bottom) / scale;
       // Extra viewport gap between section bottom and footer (slide CSS px)
@@ -2860,17 +2910,37 @@ function fitMediaSplit(section) {
       copy.style.height = contentH + 'px';
       copy.style.maxHeight = contentH + 'px';
 
-      // Grow/shrink copy type to the largest size that fits the figure height
+      // Grow/shrink copy type to the largest size that fits the figure height.
+      // Measure with height:auto — flex+fixed height makes scrollHeight===clientHeight when content fits,
+      // which would pin the binary search at the floor and leave huge empty columns.
+      function measureCopyH() {
+        var prevH = copy.style.height, prevMax = copy.style.maxHeight, prevJ = copy.style.justifyContent;
+        copy.style.justifyContent = 'flex-start';
+        copy.style.height = 'auto';
+        copy.style.maxHeight = 'none';
+        var h = copy.scrollHeight;
+        copy.style.height = prevH;
+        copy.style.maxHeight = prevMax;
+        copy.style.justifyContent = prevJ;
+        return h;
+      }
       copy.style.fontSize = '';
-      var lo = 22, hi = split.classList.contains('media-split--fig-heavy') ? 52
-        : (split.classList.contains('media-split--caption') ? 52 : 40);
-      for (var iter = 0; iter < 14; iter++) {
+      var room = 24; // px slack below last ink line
+      var lo = 18, hi = split.classList.contains('media-split--fig-heavy') ? 48
+        : (split.classList.contains('media-split--caption') ? 48 : 38);
+      for (var iter = 0; iter < 16; iter++) {
         var mid = (lo + hi + 1) >> 1;
         copy.style.fontSize = mid + 'px';
-        if (copy.scrollHeight <= copy.clientHeight + 2) lo = mid;
+        if (measureCopyH() <= contentH - room) lo = mid;
         else hi = mid - 1;
       }
-      copy.style.fontSize = Math.max(22, lo) + 'px';
+      copy.style.fontSize = Math.max(18, lo) + 'px';
+      // Final safety shrink if still overflowing (images/fonts settling)
+      var guard = 0;
+      while (measureCopyH() > contentH - room && parseFloat(copy.style.fontSize) > 16 && guard < 24) {
+        copy.style.fontSize = (parseFloat(copy.style.fontSize) - 1) + 'px';
+        guard++;
+      }
 
       var leftoverInSection = availableInSection - contentH;
       var totalLeftover = leftoverInSection + sectionToFooter;
@@ -2883,6 +2953,22 @@ function fitMediaSplit(section) {
       if (used > availableInSection) marginBottom = Math.max(0, marginBottom - (used - availableInSection));
       split.style.marginTop = marginTop + 'px';
       split.style.marginBottom = marginBottom + 'px';
+
+      // Post-layout sync: if anything still clipped the split, match copy to painted height and refit.
+      var painted = split.clientHeight || contentH;
+      if (painted > 0 && painted < contentH) {
+        contentH = painted;
+        fig.style.maxHeight = contentH + 'px';
+        split.style.height = contentH + 'px';
+        split.style.maxHeight = contentH + 'px';
+        copy.style.height = contentH + 'px';
+        copy.style.maxHeight = contentH + 'px';
+        guard = 0;
+        while (measureCopyH() > contentH - room && parseFloat(copy.style.fontSize) > 16 && guard < 24) {
+          copy.style.fontSize = (parseFloat(copy.style.fontSize) - 1) + 'px';
+          guard++;
+        }
+      }
     };
     if (fig.complete) apply();
     else fig.addEventListener('load', apply, { once: true });
@@ -2914,6 +3000,7 @@ function refresh() {
   fitSoloFig(cur);
   fitHeroSvg(cur);
   fitMediaSplit(cur);
+  fitSeq(cur);
     ensurePromptBadges(cur);
   fitPrompts(cur);
   requestAnimationFrame(function () {
@@ -2921,10 +3008,23 @@ function refresh() {
     fitSoloFig(cur);
     fitHeroSvg(cur);
     fitMediaSplit(cur);
+  fitSeq(cur);
   ensurePromptBadges(cur);
   fitPrompts(cur);
   });
 }
+
+Reveal.on('ready', function () {
+  document.querySelectorAll('img.slide-fig').forEach(function (img) {
+    if (img.complete) return;
+    img.addEventListener('load', function () {
+      var sec = img.closest('section');
+      if (sec && typeof fitMediaSplit === 'function') fitMediaSplit(sec);
+    }, { once: true });
+  });
+});
+/* softskills-img-refit */
+
 Reveal.initialize(deckOptions).then(function () {
   Reveal.on('slidechanged', refresh);
   Reveal.on('overviewshown', refresh);
