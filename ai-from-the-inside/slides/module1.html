@@ -679,15 +679,18 @@ section.failure h4 { color: var(--alert); }
   gap: 0.75em;
   align-items: stretch;
   width: 100%;
-  max-height: calc(100% - 5.5em);
+  max-height: none;
   min-height: 0;
+  flex: 1 1 auto;
 }
 .prompt {
   background: #14131A;
   color: #F2EEE6;
   border-radius: 8px;
-  margin: 0.95em 0 0;            /* room for floating badge */
-  padding: 1.1em 1.2em 1.1em;
+  margin: 0.35em 0 0;
+  /* Top padding reserves space for the in-box PROMPT badge (px, not em:
+     fitPrompts may shrink font-size; em padding would collapse and clip the badge). */
+  padding: 52px 1.2em 1.15em;
   font-family: var(--mono);
   font-size: 26px;
   line-height: 1.42;
@@ -697,29 +700,62 @@ section.failure h4 { color: var(--alert); }
   word-break: break-word;
   position: relative;
   border: 1px solid #3A3648;
-  max-height: min(460px, 52vh);
-  overflow-y: auto;
+  /* Cap comes from fitPrompts() so boxes use free slide space instead of clipping. */
+  max-height: none;
+  overflow-x: hidden;
+  overflow-y: hidden;
   box-sizing: border-box;
   flex: 0 1 auto;
+  min-height: 0;
 }
 .prompt-compare .prompt {
-  max-height: min(420px, 48vh);
+  max-height: none;
   font-size: 22px;
   line-height: 1.38;
-  padding: 1em 1.05em 1.05em;
-  margin: 0.95em 0 0;
+  padding: 50px 1.05em 1.05em;
+  margin: 0.35em 0 0;
 }
-.prompt::before {
-  content: "PROMPT";
-  position: absolute; top: -.72em; left: 1em;
-  background: var(--bordeaux); color: #FFFFFF;
-  font-family: var(--sans); font-size: 14px; font-weight: 800;
-  letter-spacing: .12em; padding: .22em .7em; border-radius: 3px;
-  z-index: 2;
+.reveal .slides > section.prompt-slide {
+  display: flex !important;
+  flex-direction: column;
 }
-.prompt.is-bad::before      { content: "WEAK PROMPT";   background: var(--alert); }
-.prompt.is-good::before     { content: "STRONG PROMPT"; background: var(--teal-d); }
-.prompt.is-followup::before { content: "FOLLOW-UP";     background: #4A55A8; }
+.reveal .slides > section.prompt-slide > .prompt,
+.reveal .slides > section.prompt-slide > .prompt-compare {
+  flex: 0 1 auto;
+  min-height: 0;
+}
+.reveal .slides > section.prompt-slide > .prompt-compare {
+  max-height: none;
+  flex: 1 1 auto; /* compare may use remaining band; children capped by fitPrompts */
+}
+
+.prompt::before { display: none !important; content: none !important; }
+.prompt-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 5;
+  background: var(--bordeaux);
+  color: #FFFFFF;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .10em;
+  text-transform: uppercase;
+  padding: 8px 12px;
+  border-radius: 3px;
+  line-height: 1.2;
+  display: inline-block;
+  box-sizing: border-box;
+  overflow: visible;
+  white-space: nowrap;
+  pointer-events: none;
+  -webkit-font-smoothing: antialiased;
+}
+.prompt.is-bad > .prompt-badge { background: var(--alert); }
+.prompt.is-good > .prompt-badge { background: var(--teal-d); }
+.prompt.is-followup > .prompt-badge { background: #4A55A8; }
+
 .prompt .hl { color: #FFE29A; }
 .prompt .cm { color: #B0AABA; font-style: italic; }
 /* Keep “small” variants still readable on the big canvas */
@@ -3447,6 +3483,126 @@ function fitHeroSvg(section) {
   svg.style.height = Math.floor(available) + 'px';
   svg.style.width = '100%';
 }
+
+function ensurePromptBadges(root) {
+  var scope = root || document;
+  var prompts = scope.querySelectorAll ? scope.querySelectorAll('.prompt') : [];
+  prompts.forEach(function (el) {
+    var badge = el.querySelector(':scope > .prompt-badge');
+    if (!badge) {
+      badge = document.createElement('span');
+      badge.className = 'prompt-badge';
+      el.insertBefore(badge, el.firstChild);
+    }
+    var label = 'PROMPT';
+    if (el.classList.contains('is-bad')) label = 'WEAK PROMPT';
+    else if (el.classList.contains('is-good')) label = 'STRONG PROMPT';
+    else if (el.classList.contains('is-followup')) label = 'FOLLOW-UP';
+    badge.textContent = label;
+  });
+}
+
+function fitPrompts(section) {
+  if (!section) return;
+  var prompts = section.querySelectorAll('.prompt');
+  if (!prompts.length) return;
+  var footer = document.querySelector('.deck-footer');
+  var sectionRect = section.getBoundingClientRect();
+  if (!sectionRect.height) return;
+  var scale = sectionRect.height / section.clientHeight;
+  if (!scale || scale < 0.05) return;
+  var footerTop = footer ? footer.getBoundingClientRect().top : sectionRect.bottom;
+  var bottomLimit = Math.min(sectionRect.bottom, footerTop);
+
+  prompts.forEach(function (el) {
+    el.style.maxHeight = '';
+    el.style.height = '';
+    el.style.fontSize = '';
+    el.style.overflowY = 'hidden';
+  });
+
+  var compares = section.querySelectorAll('.prompt-compare');
+  compares.forEach(function (cmp) {
+    cmp.style.maxHeight = '';
+    cmp.style.height = '';
+  });
+
+  // Reserve space for trailing siblings after the last prompt / compare block
+  var anchors = section.querySelectorAll(':scope > .prompt, :scope > .prompt-compare');
+  if (!anchors.length) return;
+  var last = anchors[anchors.length - 1];
+  var trail = 0;
+  var sib = last.nextElementSibling;
+  while (sib) {
+    if (sib.tagName === 'ASIDE') { sib = sib.nextElementSibling; continue; }
+    trail += sib.getBoundingClientRect().height / scale;
+    var cs = window.getComputedStyle(sib);
+    trail += (parseFloat(cs.marginTop) || 0) + (parseFloat(cs.marginBottom) || 0);
+    sib = sib.nextElementSibling;
+  }
+  trail += 10; // breathing room above footer
+
+  var topY = last.getBoundingClientRect().top;
+  var available = (bottomLimit - topY) / scale - trail;
+  if (available < 120) available = 120;
+
+  function fitOne(el, cap, baseSize, floor) {
+    el.style.maxHeight = Math.floor(cap) + 'px';
+    el.style.height = 'auto';
+    var lo = floor, hi = baseSize, best = floor;
+    el.style.fontSize = baseSize + 'px';
+    // If it already fits at base, keep base
+    if (el.scrollHeight <= el.clientHeight + 1) {
+      el.style.fontSize = baseSize + 'px';
+      return;
+    }
+    for (var i = 0; i < 16; i++) {
+      var mid = (lo + hi) / 2;
+      el.style.fontSize = mid + 'px';
+      if (el.scrollHeight <= el.clientHeight + 1) { best = mid; lo = mid; }
+      else { hi = mid; }
+    }
+    el.style.fontSize = Math.max(floor, best) + 'px';
+    // Last resort: allow internal scroll only if still overflowing at floor
+    if (el.scrollHeight > el.clientHeight + 2) {
+      el.style.overflowY = 'auto';
+    } else {
+      el.style.overflowY = 'hidden';
+    }
+  }
+
+  if (compares.length) {
+    compares.forEach(function (cmp) {
+      cmp.style.maxHeight = Math.floor(available) + 'px';
+      var kids = cmp.querySelectorAll('.prompt');
+      kids.forEach(function (el) {
+        var base = el.classList.contains('prompt--fit') ? 22
+          : (el.classList.contains('prompt--lg') ? 28 : 26);
+        var floor = el.classList.contains('prompt--fit') ? 13 : 14;
+        fitOne(el, available, base, floor);
+      });
+    });
+  }
+
+  // Standalone prompts (not inside compare)
+  prompts.forEach(function (el) {
+    if (el.closest('.prompt-compare')) return;
+    var base = el.classList.contains('prompt--lg') ? 28
+      : (el.classList.contains('prompt--fit') || el.classList.contains('prompt--sm') ? 22 : 26);
+    var floor = 14;
+    // Recompute available from this element's top (trailing already reserved from last)
+    var ownTop = el.getBoundingClientRect().top;
+    var ownAvail = (bottomLimit - ownTop) / scale - trail;
+    if (ownAvail < 120) ownAvail = 120;
+    // If this is not the last prompt block, don't subtract full trail
+    if (el !== last && !last.contains(el)) {
+      ownAvail = (bottomLimit - ownTop) / scale - 16;
+    }
+    fitOne(el, ownAvail, base, floor);
+  });
+}
+
+
 function fitMediaSplit(section) {
   if (!section) return;
   var h2 = section.querySelector(':scope > h2');
@@ -3555,11 +3711,15 @@ function refresh() {
   fitSoloFig(cur);
   fitHeroSvg(cur);
   fitMediaSplit(cur);
+    ensurePromptBadges(cur);
+  fitPrompts(cur);
   requestAnimationFrame(function () {
     fitFrameTitles(cur);
     fitSoloFig(cur);
     fitHeroSvg(cur);
     fitMediaSplit(cur);
+  ensurePromptBadges(cur);
+  fitPrompts(cur);
   });
 }
 Reveal.initialize(deckOptions).then(function () {
