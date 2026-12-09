@@ -1,6 +1,6 @@
 {
-  "last_updated": "2026-12-08",
-  "generated_at": "2026-12-08T15:08:09+00:00",
+  "last_updated": "2026-12-09",
+  "generated_at": "2026-12-09T17:35:40+00:00",
   "citations_fetched_at": "2026-11-23",
   "scholar_citations": 11382,
   "source": "https://api.openalex.org/works?filter=author.id:A5044165871",
@@ -9,9 +9,9 @@
     "a_star_conf": 84,
     "q1_journal": 39,
     "other_conf": 65,
-    "other_journal": 8,
+    "other_journal": 9,
     "workshop": 23,
-    "preprint": 39
+    "preprint": 38
   },
   "counts_by_topic": {
     "ir": 95,
@@ -891,6 +891,27 @@
       "type": "other_journal",
       "topics": [
         "llm"
+      ],
+      "citations": 0
+    },
+    {
+      "key": "doi/10.48550/arxiv.2512.00242",
+      "title": "Polynomial Neural Sheaf Diffusion: A Spectral Filtering Approach on Cellular Sheaves",
+      "authors": [
+        "A. Borgi",
+        "F. Silvestri",
+        "P. Lió"
+      ],
+      "year": 2026,
+      "venue": "Transactions on machine learning research",
+      "venue_short": "TMLR",
+      "abbrev": "",
+      "url": "https://openreview.net/forum?id=3pG3toq8vI",
+      "url_publisher": "https://openreview.net/forum?id=3pG3toq8vI",
+      "url_arxiv": "https://arxiv.org/abs/2512.00242",
+      "type": "other_journal",
+      "topics": [
+        "gnn"
       ],
       "citations": 0
     },
@@ -2014,27 +2035,6 @@
         "efficient"
       ],
       "citations": 0
-    },
-    {
-      "key": "journals/corr/abs-2512-00242",
-      "title": "Polynomial Neural Sheaf Diffusion: A Spectral Filtering Approach on Cellular Sheaves",
-      "authors": [
-        "A. Borgi",
-        "F. Silvestri",
-        "P. Lió"
-      ],
-      "year": 2025,
-      "venue": "CoRR",
-      "venue_short": "arXiv",
-      "abbrev": "corr",
-      "url": "https://arxiv.org/abs/2512.00242",
-      "url_publisher": null,
-      "url_arxiv": "https://arxiv.org/abs/2512.00242",
-      "type": "preprint",
-      "topics": [
-        "gnn"
-      ],
-      "citations": 10
     },
     {
       "key": "journals/corr/abs-2510-09551",
