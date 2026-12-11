@@ -1,30 +1,30 @@
 {
-  "last_updated": "2026-12-10",
-  "generated_at": "2026-12-10T19:10:47+00:00",
+  "last_updated": "2026-12-11",
+  "generated_at": "2026-12-11T20:24:48+00:00",
   "citations_fetched_at": "2026-11-23",
   "scholar_citations": 11382,
   "source": "https://api.openalex.org/works?filter=author.id:A5044165871",
-  "count": 258,
+  "count": 261,
   "counts_by_type": {
-    "a_star_conf": 84,
+    "a_star_conf": 85,
     "q1_journal": 39,
-    "other_conf": 65,
+    "other_conf": 67,
     "other_journal": 9,
-    "workshop": 23,
-    "preprint": 38
+    "workshop": 24,
+    "preprint": 37
   },
   "counts_by_topic": {
-    "ir": 95,
+    "ir": 96,
     "recsys": 41,
     "llm": 29,
-    "agents": 11,
-    "nlp": 22,
+    "agents": 10,
+    "nlp": 23,
     "gnn": 27,
     "trust": 44,
     "task_vectors": 7,
-    "efficient": 55,
+    "efficient": 57,
     "misinfo": 12,
-    "data_mining": 14,
+    "data_mining": 15,
     "social_net": 11,
     "misc": 29
   },
@@ -1267,6 +1267,30 @@
         "nlp"
       ],
       "citations": 3
+    },
+    {
+      "key": "doi/10.48550/arxiv.2410.09295",
+      "title": "Natural Language Counterfactual Explanations for Graphs Using Large Language Models",
+      "authors": [
+        "F. Giorgi",
+        "C. Campagnano",
+        "F. Silvestri",
+        "G. Tolomei"
+      ],
+      "year": 2025,
+      "venue": "International Conference on Artificial Intelligence and Statistics",
+      "venue_short": "AISTATS",
+      "abbrev": "aistats",
+      "url": "https://proceedings.mlr.press/v258/giorgi25a.html",
+      "url_publisher": "https://proceedings.mlr.press/v258/giorgi25a.html",
+      "url_arxiv": "https://arxiv.org/abs/2410.09295",
+      "type": "a_star_conf",
+      "topics": [
+        "llm",
+        "nlp",
+        "trust"
+      ],
+      "citations": 0
     },
     {
       "key": "doi/10.1109/cvpr52734.2025.01742",
@@ -2621,30 +2645,6 @@
       "citations": 14
     },
     {
-      "key": "journals/corr/abs-2410-09295",
-      "title": "Natural Language Counterfactual Explanations for Graphs Using Large Language Models",
-      "authors": [
-        "F. Giorgi",
-        "C. Campagnano",
-        "F. Silvestri",
-        "G. Tolomei"
-      ],
-      "year": 2024,
-      "venue": "CoRR",
-      "venue_short": "arXiv",
-      "abbrev": "corr",
-      "url": "https://arxiv.org/abs/2410.09295",
-      "url_publisher": null,
-      "url_arxiv": "https://arxiv.org/abs/2410.09295",
-      "type": "preprint",
-      "topics": [
-        "llm",
-        "nlp",
-        "trust"
-      ],
-      "citations": 19
-    },
-    {
       "key": "journals/corr/abs-2406-12535",
       "title": "Predicting Award Winning Research Papers at Publication Time",
       "authors": [
@@ -3017,7 +3017,7 @@
         "F. Silvestri"
       ],
       "year": 2023,
-      "venue": "CoRR",
+      "venue": "1st Tiny Papers Track at ICLR 2023 - Tiny Papers @ ICLR 2023",
       "venue_short": "arXiv",
       "abbrev": "corr",
       "url": "https://hdl.handle.net/11573/1696195",
@@ -3493,7 +3493,7 @@
         "P. Nakov"
       ],
       "year": 2021,
-      "venue": "CoRR",
+      "venue": "Proceedings of the 29th International Conference on Computational Linguistics",
       "venue_short": "arXiv",
       "abbrev": "corr",
       "url": "https://hdl.handle.net/11573/1678450",
@@ -3501,6 +3501,7 @@
       "url_arxiv": "https://arxiv.org/abs/2103.12541",
       "type": "preprint",
       "topics": [
+        "nlp",
         "misinfo"
       ],
       "citations": 287
@@ -4338,6 +4339,29 @@
       "citations": 5
     },
     {
+      "key": "openalex/W102760613",
+      "title": "Modeling and predicting the task-by-task behavior of search engine users",
+      "authors": [
+        "C. Lucchese",
+        "S. Orlando",
+        "R. Perego",
+        "F. Silvestri",
+        "G. Tolomei"
+      ],
+      "year": 2013,
+      "venue": "Proceedings of the 10th Conference on Open Research Areas in Information Retrieval",
+      "venue_short": "TORAIR",
+      "abbrev": "",
+      "url": "https://hdl.handle.net/11573/1382673",
+      "url_publisher": "https://hdl.handle.net/11573/1382673",
+      "url_arxiv": null,
+      "type": "other_conf",
+      "topics": [
+        "ir"
+      ],
+      "citations": 0
+    },
+    {
       "key": "doi/10.1145/2487788.2487851",
       "title": "Learning to shorten query sessions",
       "authors": [
@@ -4602,8 +4626,8 @@
       "venue": "ERCIM news/ERCIM news online edition",
       "venue_short": "ERCIM",
       "abbrev": "ercim",
-      "url": "http://hdl.handle.net/11568/489685",
-      "url_publisher": "http://hdl.handle.net/11568/489685",
+      "url": "https://dblp.uni-trier.de/db/journals/ercim/ercim2012.html#JackSSTV12",
+      "url_publisher": "https://dblp.uni-trier.de/db/journals/ercim/ercim2012.html#JackSSTV12",
       "url_arxiv": null,
       "type": "other_journal",
       "topics": [
@@ -5387,8 +5411,8 @@
       "venue": "ERCIM news/ERCIM news online edition",
       "venue_short": "ERCIM",
       "abbrev": "ercim",
-      "url": "http://hdl.handle.net/11573/1382684",
-      "url_publisher": "http://hdl.handle.net/11573/1382684",
+      "url": "http://dblp.uni-trier.de/db/journals/ercim/ercim2008.html#LaforenzaNST08",
+      "url_publisher": "http://dblp.uni-trier.de/db/journals/ercim/ercim2008.html#LaforenzaNST08",
       "url_arxiv": null,
       "type": "other_journal",
       "topics": [
@@ -5955,6 +5979,29 @@
       "citations": 4
     },
     {
+      "key": "doi/10.1109/wi.2004.13",
+      "title": "A Search Architecture for Grid Software Components",
+      "authors": [
+        "F. Silvestri",
+        "D. Puppin",
+        "D. Laforenza",
+        "S. Orlando"
+      ],
+      "year": 2004,
+      "venue": "Proc. of the IEEE/WIC/ACM International Joint Conference on Web Intellingence",
+      "venue_short": "PWWI",
+      "abbrev": "",
+      "url": "https://doi.org/10.1109/wi.2004.13",
+      "url_publisher": "https://doi.org/10.1109/wi.2004.13",
+      "url_arxiv": null,
+      "type": "other_conf",
+      "topics": [
+        "ir",
+        "efficient"
+      ],
+      "citations": 4
+    },
+    {
       "key": "doi/10.1145/967900.968024",
       "title": "Assigning document identifiers to enhance compressibility of Web Search Engines indexes",
       "authors": [
@@ -6018,30 +6065,6 @@
       "citations": 0
     },
     {
-      "key": "doi/10.1109/wi.2004.13",
-      "title": "A Search Architecture for Grid Software Components",
-      "authors": [
-        "F. Silvestri",
-        "D. Puppin",
-        "D. Laforenza",
-        "S. Orlando"
-      ],
-      "year": 2004,
-      "venue": "IEEE/WIC/ACM International Conference on Web Intelligence (previously joint with Intelligent Agent Technology WI-IAT)",
-      "venue_short": "WEBI",
-      "abbrev": "webi",
-      "url": "https://doi.org/10.1109/wi.2004.13",
-      "url_publisher": "https://doi.org/10.1109/wi.2004.13",
-      "url_arxiv": null,
-      "type": "other_conf",
-      "topics": [
-        "ir",
-        "agents",
-        "efficient"
-      ],
-      "citations": 4
-    },
-    {
       "key": "openalex/W172108465",
       "title": "WebDocs: a real-life huge transactional dataset",
       "authors": [
@@ -6060,6 +6083,34 @@
       "type": "workshop",
       "topics": [
         "data_mining"
+      ],
+      "citations": 0
+    },
+    {
+      "key": "openalex/W7248403471",
+      "title": "Real-Time Control System Prototype for Mechanical and Optical Systems based on Parallel Computing Techniques",
+      "authors": [
+        "F. Acernese",
+        "F. Barone",
+        "D. CHIARA R",
+        "E. R.",
+        "M. P",
+        "M. L.",
+        "P. S",
+        "Q. K",
+        "S. F",
+        "S. G."
+      ],
+      "year": 2003,
+      "venue": "Proceedings of CHEP 2003 - International Conference on Computing in High Energy and Nuclear Physics",
+      "venue_short": "CCHENP",
+      "abbrev": "",
+      "url": "http://hdl.handle.net/11386/1636401",
+      "url_publisher": "http://hdl.handle.net/11386/1636401",
+      "url_arxiv": null,
+      "type": "other_conf",
+      "topics": [
+        "efficient"
       ],
       "citations": 0
     },
@@ -6199,6 +6250,29 @@
         "efficient"
       ],
       "citations": 44
+    },
+    {
+      "key": "openalex/W105713033",
+      "title": "A Scalable Multi-Strategy Algorithm for Counting Frequent Sets",
+      "authors": [
+        "S. Orlando",
+        "P. Palmerini",
+        "R. Perego",
+        "F. Silvestri"
+      ],
+      "year": 2002,
+      "venue": "Proc. of the 5th Workshop on High Performance Data Mining (HPDM)",
+      "venue_short": "HPDM",
+      "abbrev": "",
+      "url": "http://hdl.handle.net/10278/35293",
+      "url_publisher": "http://hdl.handle.net/10278/35293",
+      "url_arxiv": null,
+      "type": "workshop",
+      "topics": [
+        "efficient",
+        "data_mining"
+      ],
+      "citations": 0
     }
   ],
   "awards": [
