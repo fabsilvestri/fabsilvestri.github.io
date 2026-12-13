@@ -1,6 +1,6 @@
 {
-  "last_updated": "2026-12-12",
-  "generated_at": "2026-12-12T19:13:51+00:00",
+  "last_updated": "2026-12-13",
+  "generated_at": "2026-12-13T18:47:21+00:00",
   "citations_fetched_at": "2026-11-23",
   "scholar_citations": 11382,
   "source": "https://api.openalex.org/works?filter=author.id:A5044165871",
@@ -3493,11 +3493,11 @@
         "P. Nakov"
       ],
       "year": 2021,
-      "venue": "Proceedings of the 29th International Conference on Computational Linguistics",
+      "venue": "Proceedings - International Conference on Computational Linguistics, COLING",
       "venue_short": "arXiv",
       "abbrev": "corr",
-      "url": "https://hdl.handle.net/11573/1678450",
-      "url_publisher": "https://hdl.handle.net/11573/1678450",
+      "url": "https://hdl.handle.net/20.500.14243/446857",
+      "url_publisher": "https://hdl.handle.net/20.500.14243/446857",
       "url_arxiv": "https://arxiv.org/abs/2103.12541",
       "type": "preprint",
       "topics": [
@@ -3824,7 +3824,7 @@
         "N. Djuric",
         "V. Radosavljević",
         "F. Silvestri",
-        "R. Baeza-Yates",
+        "R. A. Baeza-Yates",
         "A. Feng",
         "E. Ordentlich",
         "L. Yang",
