@@ -1,6 +1,6 @@
 {
-  "last_updated": "2026-12-15",
-  "generated_at": "2026-12-15T23:59:44+00:00",
+  "last_updated": "2026-12-16",
+  "generated_at": "2026-12-16T15:01:30+00:00",
   "citations_fetched_at": "2026-11-23",
   "scholar_citations": 11382,
   "source": "https://api.openalex.org/works?filter=author.id:A5044165871",
@@ -276,7 +276,7 @@
       "citations": 0
     },
     {
-      "key": "journals/corr/abs-2510-20351",
+      "key": "doi/10.52202/087202-0731",
       "title": "When Large Language Models Know the Table: A Framework for Assessing Data Contamination in Tabular Datasets",
       "authors": [
         "M. Silvestri",
@@ -286,17 +286,17 @@
         "G. Tolomei"
       ],
       "year": 2026,
-      "venue": "Conference on Language Modeling",
+      "venue": "Third Annual Conference on Language Modeling (COLM 2026)",
       "venue_short": "COLM",
-      "abbrev": "corr",
-      "url": "https://proceedings.colm.cc/paper_files/paper/2026/hash/d80f533473c2dc8dd6984ceffc3ed3fd-Abstract-Conference.html",
-      "url_publisher": "https://proceedings.colm.cc/paper_files/paper/2026/hash/d80f533473c2dc8dd6984ceffc3ed3fd-Abstract-Conference.html",
+      "abbrev": "colm",
+      "url": "https://doi.org/10.52202/087202-0731",
+      "url_publisher": "https://doi.org/10.52202/087202-0731",
       "url_arxiv": "https://arxiv.org/abs/2510.20351",
       "type": "a_star_conf",
       "topics": [
         "llm"
       ],
-      "citations": 1
+      "citations": 0
     },
     {
       "key": "doi/10.18653/v1/2026.eacl-long.391",
@@ -3698,7 +3698,7 @@
     },
     {
       "key": "doi/10.1145/3041021.3054193",
-      "title": "Friendly, Appealing or Both?: Characterising User Experience in Sponsored Search Landing Pages",
+      "title": "Friendly, Appealing or Both? Characterising User Experience in Sponsored Search Landing Pages",
       "authors": [
         "M. Bron",
         "М. Реди",
