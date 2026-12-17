@@ -1,6 +1,6 @@
 {
-  "last_updated": "2026-12-16",
-  "generated_at": "2026-12-16T15:01:30+00:00",
+  "last_updated": "2026-12-17",
+  "generated_at": "2026-12-17T10:45:06+00:00",
   "citations_fetched_at": "2026-11-23",
   "scholar_citations": 11382,
   "source": "https://api.openalex.org/works?filter=author.id:A5044165871",
@@ -3698,7 +3698,7 @@
     },
     {
       "key": "doi/10.1145/3041021.3054193",
-      "title": "Friendly, Appealing or Both? Characterising User Experience in Sponsored Search Landing Pages",
+      "title": "Friendly, Appealing or Both?: Characterising User Experience in Sponsored Search Landing Pages",
       "authors": [
         "M. Bron",
         "М. Реди",
