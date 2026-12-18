@@ -1,6 +1,6 @@
 {
-  "last_updated": "2026-12-17",
-  "generated_at": "2026-12-17T10:45:06+00:00",
+  "last_updated": "2026-12-18",
+  "generated_at": "2026-12-18T10:17:14+00:00",
   "citations_fetched_at": "2026-11-23",
   "scholar_citations": 11382,
   "source": "https://api.openalex.org/works?filter=author.id:A5044165871",
@@ -305,7 +305,7 @@
         "G. Trappolini",
         "F. Cuconasu",
         "S. Filice",
-        "Y. Maarek",
+        "Y. S. Maarek",
         "F. Silvestri"
       ],
       "year": 2026,
@@ -647,7 +647,7 @@
         "A. Bacciu",
         "L. Cassano",
         "F. Siciliano",
-        "A. Nelakanti",
+        "A. Kumar Nelakanti",
         "A. Mantrach",
         "F. Silvestri"
       ],
@@ -1346,7 +1346,7 @@
         "F. Cuconasu",
         "S. Filice",
         "G. Horowitz",
-        "Y. Maarek",
+        "Y. S. Maarek",
         "F. Silvestri"
       ],
       "year": 2025,
@@ -2183,7 +2183,7 @@
         "F. Siciliano",
         "S. Filice",
         "C. Campagnano",
-        "Y. Maarek",
+        "Y. S. Maarek",
         "N. Tonellotto",
         "F. Silvestri"
       ],
@@ -2475,7 +2475,7 @@
       "key": "doi/10.18653/v1/2024.semeval-1.275",
       "title": "SemEval-2024 Task 4: Multilingual Detection of Persuasion Techniques in Memes",
       "authors": [
-        "D. Dimitrov",
+        "D. Iliyanov Dimitrov",
         "F. Alam",
         "M. Hasanain",
         "A. Hasnat",
@@ -3084,7 +3084,7 @@
         "S. Kumar Sharma",
         "F. Alam",
         "M. Shad Akhtar",
-        "D. Dimitrov",
+        "D. Iliyanov Dimitrov",
         "G. Da San Martino",
         "H. Firooz",
         "A. Y. Halevy",
@@ -3309,7 +3309,7 @@
       "key": "doi/10.18653/v1/2021.acl-long.516",
       "title": "Detecting Propaganda Techniques in Memes",
       "authors": [
-        "D. Dimitrov",
+        "D. Iliyanov Dimitrov",
         "B. Bin Ali",
         "S. Shaar",
         "F. Alam",
@@ -3455,7 +3455,7 @@
       "key": "doi/10.18653/v1/2021.semeval-1.7",
       "title": "SemEval-2021 Task 6: Detection of Persuasion Techniques in Texts and Images",
       "authors": [
-        "D. Dimitrov",
+        "D. Iliyanov Dimitrov",
         "B. Bin Ali",
         "S. Shaar",
         "F. Alam",
@@ -5426,7 +5426,7 @@
       "authors": [
         "R. A. Baeza-Yates",
         "A. Gionis",
-        "F. Junqueira",
+        "F. P. Junqueira",
         "V. Murdock",
         "V. Plachouras",
         "F. Silvestri"
@@ -5471,7 +5471,7 @@
       "authors": [
         "R. A. Baeza-Yates",
         "C. Castillo",
-        "F. Junqueira",
+        "F. P. Junqueira",
         "V. Plachouras",
         "F. Silvestri"
       ],
@@ -5518,7 +5518,7 @@
       "authors": [
         "R. A. Baeza-Yates",
         "A. Gionis",
-        "F. Junqueira",
+        "F. P. Junqueira",
         "V. Murdock",
         "V. Plachouras",
         "F. Silvestri"
