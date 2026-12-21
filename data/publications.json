@@ -8,10 +8,10 @@
   "counts_by_type": {
     "a_star_conf": 85,
     "q1_journal": 39,
-    "other_conf": 67,
+    "other_conf": 68,
     "other_journal": 9,
     "workshop": 24,
-    "preprint": 37
+    "preprint": 36
   },
   "counts_by_topic": {
     "ir": 96,
@@ -133,6 +133,30 @@
         "ir"
       ],
       "citations": 0
+    },
+    {
+      "key": "manual/journals/corr/abs-2508-03606",
+      "title": "Demystifying Sequential Recommendations: Counterfactual Explanations via Genetic Algorithms",
+      "authors": [
+        "F. Betello",
+        "D. Scarcelli",
+        "G. Perelli",
+        "F. Silvestri",
+        "G. Tolomei"
+      ],
+      "year": 2027,
+      "venue": "Explainable Artificial Intelligence (xAI 2026)",
+      "venue_short": "xAI",
+      "abbrev": "xai",
+      "url": "https://doi.org/10.1007/978-3-032-45470-6_12",
+      "url_publisher": "https://doi.org/10.1007/978-3-032-45470-6_12",
+      "url_arxiv": "https://doi.org/10.48550/arXiv.2508.03606",
+      "type": "other_conf",
+      "topics": [
+        "recsys",
+        "trust"
+      ],
+      "citations": 2
     },
     {
       "key": "doi/10.18653/v1/2026.findings-acl.2145",
@@ -372,6 +396,29 @@
       "citations": 0
     },
     {
+      "key": "doi/10.1007/978-3-032-37657-2_19",
+      "title": "Subtract the Corruption: Training-Data-Free Corrective Machine Unlearning Using Task Arithmetic",
+      "authors": [
+        "M. Mozafari",
+        "F. Ahmad Wani",
+        "F. Silvestri",
+        "M. Sofia Bucarelli"
+      ],
+      "year": 2026,
+      "venue": "ECML PKDD 2026 (Research Track)",
+      "venue_short": "ECML PKDD",
+      "abbrev": "pkdd",
+      "url": "https://doi.org/10.1007/978-3-032-37657-2_19",
+      "url_publisher": "https://doi.org/10.1007/978-3-032-37657-2_19",
+      "url_arxiv": "https://arxiv.org/abs/2511.18660",
+      "type": "a_star_conf",
+      "topics": [
+        "task_vectors",
+        "data_mining"
+      ],
+      "citations": 0
+    },
+    {
       "key": "doi/10.18653/2026.findings-emnlp.1708",
       "title": "I Wrote This Because of That: Interpretable Radiology Report Generation via Visual Prototypes",
       "authors": [
@@ -566,29 +613,6 @@
         "data_mining"
       ],
       "citations": 1
-    },
-    {
-      "key": "doi/10.1007/978-3-032-37657-2_19",
-      "title": "Subtract the Corruption: Training-Data-Free Corrective Machine Unlearning Using Task Arithmetic",
-      "authors": [
-        "M. Mozafari",
-        "F. Ahmad Wani",
-        "F. Silvestri",
-        "M. Sofia Bucarelli"
-      ],
-      "year": 2026,
-      "venue": "ACM International Conference on Knowledge Discovery and Data Mining",
-      "venue_short": "KDD",
-      "abbrev": "kdd",
-      "url": "https://doi.org/10.1007/978-3-032-37657-2_19",
-      "url_publisher": "https://doi.org/10.1007/978-3-032-37657-2_19",
-      "url_arxiv": "https://arxiv.org/abs/2511.18660",
-      "type": "a_star_conf",
-      "topics": [
-        "task_vectors",
-        "data_mining"
-      ],
-      "citations": 0
     },
     {
       "key": "doi/10.1145/3805712.3809539",
@@ -1899,30 +1923,6 @@
         "llm"
       ],
       "citations": 4
-    },
-    {
-      "key": "manual/journals/corr/abs-2508-03606",
-      "title": "Demystifying Sequential Recommendations: Counterfactual Explanations via Genetic Algorithms",
-      "authors": [
-        "D. Scarcelli",
-        "F. Betello",
-        "G. Perelli",
-        "F. Silvestri",
-        "G. Tolomei"
-      ],
-      "year": 2025,
-      "venue": "CoRR",
-      "venue_short": "arXiv",
-      "abbrev": "corr",
-      "url": "https://doi.org/10.48550/arXiv.2508.03606",
-      "url_publisher": "https://doi.org/10.48550/arXiv.2508.03606",
-      "url_arxiv": null,
-      "type": "preprint",
-      "topics": [
-        "recsys",
-        "trust"
-      ],
-      "citations": 2
     },
     {
       "key": "manual/journals/corr/abs-2505-18088",
