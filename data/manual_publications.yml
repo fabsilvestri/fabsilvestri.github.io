@@ -165,13 +165,15 @@ additions:
 
   - key: manual/journals/corr/abs-2508-03606
     title: "Demystifying Sequential Recommendations: Counterfactual Explanations via Genetic Algorithms"
-    authors: [D. Scarcelli, F. Betello, G. Perelli, F. Silvestri, G. Tolomei]
-    year: 2025
-    venue: CoRR
-    venue_short: arXiv
-    abbrev: corr
-    url_publisher: https://doi.org/10.48550/arXiv.2508.03606
-    type: preprint
+    authors: [F. Betello, D. Scarcelli, G. Perelli, F. Silvestri, G. Tolomei]
+    # Springer citation year; the conference and first online publication were in 2026.
+    year: 2027
+    venue: "Explainable Artificial Intelligence (xAI 2026)"
+    venue_short: xAI
+    abbrev: xai
+    url_publisher: https://doi.org/10.1007/978-3-032-45470-6_12
+    url_arxiv: https://doi.org/10.48550/arXiv.2508.03606
+    type: other_conf
     topics: [recsys, trust]
     citations: 0
 
@@ -260,6 +262,13 @@ additions:
     citations: 4
 
 overrides:
+  "doi/10.1007/978-3-032-37657-2_19":
+    title: "Subtract the Corruption: Training-Data-Free Corrective Machine Unlearning Using Task Arithmetic"
+    venue: "ECML PKDD 2026 (Research Track)"
+    venue_short: ECML PKDD
+    abbrev: pkdd
+    type: a_star_conf
+
   "doi/10.1007/978-3-032-40774-0_20":
     title: "Cross-Document Neural Re-ranking via Query-Induced Subgraphs"
     # Springer cites this chapter as 2027; first online and venue are 2026.
