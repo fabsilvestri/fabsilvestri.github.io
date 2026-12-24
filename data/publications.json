@@ -1,6 +1,6 @@
 {
-  "last_updated": "2026-12-23",
-  "generated_at": "2026-12-23T11:08:31+00:00",
+  "last_updated": "2026-12-24",
+  "generated_at": "2026-12-24T11:09:12+00:00",
   "citations_fetched_at": "2026-11-23",
   "scholar_citations": 11382,
   "source": "https://api.openalex.org/works?filter=author.id:A5044165871",
@@ -1899,7 +1899,7 @@
       "citations": 9
     },
     {
-      "key": "manual/journals/corr/abs-2510-22593",
+      "key": "journals/corr/abs-2510-22593",
       "title": "AutoBench: Automating LLM Evaluation through Reciprocal Peer Assessment",
       "authors": [
         "D. Loi",
@@ -1914,14 +1914,14 @@
       "venue": "CoRR",
       "venue_short": "arXiv",
       "abbrev": "corr",
-      "url": "https://doi.org/10.48550/arXiv.2510.22593",
-      "url_publisher": "https://doi.org/10.48550/arXiv.2510.22593",
-      "url_arxiv": null,
+      "url": "https://arxiv.org/abs/2510.22593",
+      "url_publisher": null,
+      "url_arxiv": "https://arxiv.org/abs/2510.22593",
       "type": "preprint",
       "topics": [
         "llm"
       ],
-      "citations": 4
+      "citations": 0
     },
     {
       "key": "manual/journals/corr/abs-2505-18088",
