@@ -42,7 +42,6 @@
     2017,
     2016,
     2015,
-    2014,
     2013,
     2012,
     2011,
@@ -112,51 +111,50 @@
   ],
   "publications": [
     {
-      "key": "doi/10.1007/978-3-032-40774-0_20",
-      "title": "Cross-Document Neural Re-ranking via Query-Induced Subgraphs",
+      "key": "doi/10.1145/3796509",
+      "title": "Balancing the Diversity-Coverage Trade-off in Graph-based Recommendations for Cold-Start Industrial Applications",
       "authors": [
-        "A. Giuseppe Di Francesco",
-        "C. Giannetti",
+        "A. Sbandi",
         "F. Siciliano",
-        "N. Tonellotto",
         "F. Silvestri"
       ],
       "year": 2027,
-      "venue": "AIxIA 2026 – Advances in Artificial Intelligence",
-      "venue_short": "AIxIA",
-      "abbrev": "aixia",
-      "url": "https://doi.org/10.1007/978-3-032-40774-0_20",
-      "url_publisher": "https://doi.org/10.1007/978-3-032-40774-0_20",
-      "url_arxiv": "https://arxiv.org/abs/2406.11720",
-      "type": "other_conf",
-      "topics": [
-        "ir"
-      ],
-      "citations": 0
-    },
-    {
-      "key": "manual/journals/corr/abs-2508-03606",
-      "title": "Demystifying Sequential Recommendations: Counterfactual Explanations via Genetic Algorithms",
-      "authors": [
-        "F. Betello",
-        "D. Scarcelli",
-        "G. Perelli",
-        "F. Silvestri",
-        "G. Tolomei"
-      ],
-      "year": 2027,
-      "venue": "Explainable Artificial Intelligence (xAI 2026)",
-      "venue_short": "xAI",
-      "abbrev": "xai",
-      "url": "https://doi.org/10.1007/978-3-032-45470-6_12",
-      "url_publisher": "https://doi.org/10.1007/978-3-032-45470-6_12",
-      "url_arxiv": "https://doi.org/10.48550/arXiv.2508.03606",
-      "type": "other_conf",
+      "venue": "ACM Transactions on Recommender Systems",
+      "venue_short": "TORS",
+      "abbrev": "tors",
+      "url": "https://doi.org/10.1145/3796509",
+      "url_publisher": "https://doi.org/10.1145/3796509",
+      "url_arxiv": null,
+      "type": "q1_journal",
       "topics": [
         "recsys",
-        "trust"
+        "gnn"
       ],
-      "citations": 2
+      "citations": 3
+    },
+    {
+      "key": "doi/10.1145/3814953",
+      "title": "CRAB: Churn Reduction Agent Based via Reinforcement Learning",
+      "authors": [
+        "A. Sbandi",
+        "N. Kaploukhaya",
+        "F. Siciliano",
+        "A. Anagnostopoulos",
+        "F. Silvestri"
+      ],
+      "year": 2027,
+      "venue": "ACM Transactions on Recommender Systems",
+      "venue_short": "TORS",
+      "abbrev": "tors",
+      "url": "https://doi.org/10.1145/3814953",
+      "url_publisher": "https://doi.org/10.1145/3814953",
+      "url_arxiv": null,
+      "type": "q1_journal",
+      "topics": [
+        "recsys",
+        "agents"
+      ],
+      "citations": 1
     },
     {
       "key": "doi/10.18653/v1/2026.findings-acl.2145",
@@ -802,50 +800,77 @@
       "citations": 0
     },
     {
-      "key": "doi/10.1145/3796509",
-      "title": "Balancing the Diversity-Coverage Trade-off in Graph-based Recommendations for Cold-Start Industrial Applications",
+      "key": "doi/10.1145/3731683",
+      "title": "Joint Factual and Counterfactual Explanations for Top-k GNN-based Recommendations",
       "authors": [
-        "A. Sbandi",
+        "Z. Chen",
+        "J. Huang",
+        "F. Silvestri",
+        "Y. Zhang",
+        "H. Ahn",
+        "G. Tolomei"
+      ],
+      "year": 2026,
+      "venue": "ACM Transactions on Recommender Systems",
+      "venue_short": "TORS",
+      "abbrev": "tors",
+      "url": "https://doi.org/10.1145/3731683",
+      "url_publisher": "https://doi.org/10.1145/3731683",
+      "url_arxiv": null,
+      "type": "q1_journal",
+      "topics": [
+        "recsys",
+        "gnn",
+        "trust"
+      ],
+      "citations": 14
+    },
+    {
+      "key": "doi/10.1145/3742898",
+      "title": "Sheaf4Rec: Sheaf Neural Networks for Graph-based Recommender Systems",
+      "authors": [
+        "A. Purificato",
+        "G. Cassarà",
         "F. Siciliano",
+        "P. Lió",
         "F. Silvestri"
       ],
       "year": 2026,
       "venue": "ACM Transactions on Recommender Systems",
       "venue_short": "TORS",
       "abbrev": "tors",
-      "url": "https://doi.org/10.1145/3796509",
-      "url_publisher": "https://doi.org/10.1145/3796509",
-      "url_arxiv": null,
+      "url": "https://doi.org/10.1145/3742898",
+      "url_publisher": "https://doi.org/10.1145/3742898",
+      "url_arxiv": "https://arxiv.org/abs/2304.09097",
       "type": "q1_journal",
       "topics": [
         "recsys",
         "gnn"
       ],
-      "citations": 3
+      "citations": 17
     },
     {
-      "key": "doi/10.1145/3814953",
-      "title": "CRAB: Churn Reduction Agent Based via Reinforcement Learning",
+      "key": "doi/10.1007/978-3-032-40774-0_20",
+      "title": "Cross-Document Neural Re-ranking via Query-Induced Subgraphs",
       "authors": [
-        "A. Sbandi",
-        "N. Kaploukhaya",
+        "A. Giuseppe Di Francesco",
+        "C. Giannetti",
         "F. Siciliano",
-        "A. Anagnostopoulos",
+        "N. Tonellotto",
         "F. Silvestri"
       ],
       "year": 2026,
-      "venue": "ACM Transactions on Recommender Systems",
-      "venue_short": "TORS",
-      "abbrev": "tors",
-      "url": "https://doi.org/10.1145/3814953",
-      "url_publisher": "https://doi.org/10.1145/3814953",
-      "url_arxiv": null,
-      "type": "q1_journal",
+      "venue": "AIxIA 2026 – Advances in Artificial Intelligence",
+      "venue_short": "AIxIA",
+      "abbrev": "aixia",
+      "url": "https://doi.org/10.1007/978-3-032-40774-0_20",
+      "url_publisher": "https://doi.org/10.1007/978-3-032-40774-0_20",
+      "url_arxiv": "https://arxiv.org/abs/2406.11720",
+      "type": "other_conf",
       "topics": [
-        "recsys",
-        "agents"
+        "ir"
       ],
-      "citations": 1
+      "citations": 0
     },
     {
       "key": "doi/10.1145/3806096.3862349",
@@ -894,6 +919,30 @@
         "task_vectors"
       ],
       "citations": 0
+    },
+    {
+      "key": "manual/journals/corr/abs-2508-03606",
+      "title": "Demystifying Sequential Recommendations: Counterfactual Explanations via Genetic Algorithms",
+      "authors": [
+        "F. Betello",
+        "D. Scarcelli",
+        "G. Perelli",
+        "F. Silvestri",
+        "G. Tolomei"
+      ],
+      "year": 2026,
+      "venue": "Explainable Artificial Intelligence (xAI 2026)",
+      "venue_short": "xAI",
+      "abbrev": "xai",
+      "url": "https://doi.org/10.1007/978-3-032-45470-6_12",
+      "url_publisher": "https://doi.org/10.1007/978-3-032-45470-6_12",
+      "url_arxiv": "https://doi.org/10.48550/arXiv.2508.03606",
+      "type": "other_conf",
+      "topics": [
+        "recsys",
+        "trust"
+      ],
+      "citations": 2
     },
     {
       "key": "doi/10.5281/zenodo.23325892",
@@ -1525,6 +1574,31 @@
       "citations": 23
     },
     {
+      "key": "doi/10.1109/access.2024.3522049",
+      "title": "A Reproducible Analysis of Sequential Recommender Systems",
+      "authors": [
+        "F. Betello",
+        "A. Purificato",
+        "F. Siciliano",
+        "G. Trappolini",
+        "A. Bacciu",
+        "N. Tonellotto",
+        "F. Silvestri"
+      ],
+      "year": 2025,
+      "venue": "IEEE Access",
+      "venue_short": "IEEE Access",
+      "abbrev": "access",
+      "url": "https://doi.org/10.1109/access.2024.3522049",
+      "url_publisher": "https://doi.org/10.1109/access.2024.3522049",
+      "url_arxiv": "https://arxiv.org/abs/2408.03873",
+      "type": "q1_journal",
+      "topics": [
+        "recsys"
+      ],
+      "citations": 40
+    },
+    {
       "key": "doi/10.1109/access.2025.3568133",
       "title": "Quantized Auto Encoder-Based Anomaly Detection for Multivariate Time Series Data in 5G Networks",
       "authors": [
@@ -1550,6 +1624,29 @@
       "citations": 8
     },
     {
+      "key": "doi/10.1109/tai.2024.3496616",
+      "title": "Consistent Counterfactual Explanations via Anomaly Control and Data Coherence",
+      "authors": [
+        "M. Movin",
+        "F. Siciliano",
+        "R. Ferreira",
+        "F. Silvestri",
+        "G. Tolomei"
+      ],
+      "year": 2025,
+      "venue": "IEEE Transactions on Artificial Intelligence",
+      "venue_short": "IEEE T-AI",
+      "abbrev": "tai",
+      "url": "https://doi.org/10.1109/tai.2024.3496616",
+      "url_publisher": "https://doi.org/10.1109/tai.2024.3496616",
+      "url_arxiv": null,
+      "type": "q1_journal",
+      "topics": [
+        "trust"
+      ],
+      "citations": 9
+    },
+    {
       "key": "doi/10.1016/j.osnem.2025.100334",
       "title": "The perils of stealthy data poisoning attacks in misogynistic content moderation",
       "authors": [
@@ -1573,56 +1670,6 @@
         "social_net"
       ],
       "citations": 2
-    },
-    {
-      "key": "doi/10.1145/3731683",
-      "title": "Joint Factual and Counterfactual Explanations for Top-k GNN-based Recommendations",
-      "authors": [
-        "Z. Chen",
-        "J. Huang",
-        "F. Silvestri",
-        "Y. Zhang",
-        "H. Ahn",
-        "G. Tolomei"
-      ],
-      "year": 2025,
-      "venue": "ACM Transactions on Recommender Systems",
-      "venue_short": "TORS",
-      "abbrev": "tors",
-      "url": "https://doi.org/10.1145/3731683",
-      "url_publisher": "https://doi.org/10.1145/3731683",
-      "url_arxiv": null,
-      "type": "q1_journal",
-      "topics": [
-        "recsys",
-        "gnn",
-        "trust"
-      ],
-      "citations": 14
-    },
-    {
-      "key": "doi/10.1145/3742898",
-      "title": "Sheaf4Rec: Sheaf Neural Networks for Graph-based Recommender Systems",
-      "authors": [
-        "A. Purificato",
-        "G. Cassarà",
-        "F. Siciliano",
-        "P. Lió",
-        "F. Silvestri"
-      ],
-      "year": 2025,
-      "venue": "ACM Transactions on Recommender Systems",
-      "venue_short": "TORS",
-      "abbrev": "tors",
-      "url": "https://doi.org/10.1145/3742898",
-      "url_publisher": "https://doi.org/10.1145/3742898",
-      "url_arxiv": "https://arxiv.org/abs/2304.09097",
-      "type": "q1_journal",
-      "topics": [
-        "recsys",
-        "gnn"
-      ],
-      "citations": 17
     },
     {
       "key": "doi/10.1109/flta67013.2025.11336369",
@@ -2234,37 +2281,38 @@
       "citations": 44
     },
     {
-      "key": "doi/10.1109/access.2024.3522049",
-      "title": "A Reproducible Analysis of Sequential Recommender Systems",
+      "key": "doi/10.1109/tai.2022.3223892",
+      "title": "Explain the Explainer: Interpreting Model-Agnostic Counterfactual Explanations of a Deep Reinforcement Learning Agent",
       "authors": [
-        "F. Betello",
-        "A. Purificato",
-        "F. Siciliano",
-        "G. Trappolini",
-        "A. Bacciu",
-        "N. Tonellotto",
-        "F. Silvestri"
+        "Z. Chen",
+        "F. Silvestri",
+        "G. Tolomei",
+        "J. Wang",
+        "H. Zhu",
+        "H. Ahn"
       ],
       "year": 2024,
-      "venue": "IEEE Access",
-      "venue_short": "IEEE Access",
-      "abbrev": "access",
-      "url": "https://doi.org/10.1109/access.2024.3522049",
-      "url_publisher": "https://doi.org/10.1109/access.2024.3522049",
-      "url_arxiv": "https://arxiv.org/abs/2408.03873",
+      "venue": "IEEE Transactions on Artificial Intelligence",
+      "venue_short": "IEEE T-AI",
+      "abbrev": "tai",
+      "url": "https://doi.org/10.1109/tai.2022.3223892",
+      "url_publisher": "https://doi.org/10.1109/tai.2022.3223892",
+      "url_arxiv": null,
       "type": "q1_journal",
       "topics": [
-        "recsys"
+        "agents",
+        "trust"
       ],
-      "citations": 40
+      "citations": 59
     },
     {
-      "key": "doi/10.1109/tai.2024.3496616",
-      "title": "Consistent Counterfactual Explanations via Anomaly Control and Data Coherence",
+      "key": "doi/10.1109/tai.2023.3319306",
+      "title": "Sparse Vicious Attacks on Graph Neural Networks",
       "authors": [
-        "M. Movin",
-        "F. Siciliano",
-        "R. Ferreira",
+        "G. Trappolini",
+        "V. Maiorca",
+        "S. Severino",
+        "E. Rodolà",
         "F. Silvestri",
         "G. Tolomei"
       ],
@@ -2272,14 +2320,14 @@
       "venue": "IEEE Transactions on Artificial Intelligence",
       "venue_short": "IEEE T-AI",
       "abbrev": "tai",
-      "url": "https://doi.org/10.1109/tai.2024.3496616",
-      "url_publisher": "https://doi.org/10.1109/tai.2024.3496616",
-      "url_arxiv": null,
+      "url": "https://doi.org/10.1109/tai.2023.3319306",
+      "url_publisher": "https://doi.org/10.1109/tai.2023.3319306",
+      "url_arxiv": "https://arxiv.org/abs/2209.09688",
       "type": "q1_journal",
       "topics": [
-        "trust"
+        "gnn"
       ],
-      "citations": 9
+      "citations": 17
     },
     {
       "key": "doi/10.1016/j.neunet.2024.106465",
@@ -2861,30 +2909,6 @@
       "citations": 15
     },
     {
-      "key": "doi/10.1109/tai.2023.3319306",
-      "title": "Sparse Vicious Attacks on Graph Neural Networks",
-      "authors": [
-        "G. Trappolini",
-        "V. Maiorca",
-        "S. Severino",
-        "E. Rodolà",
-        "F. Silvestri",
-        "G. Tolomei"
-      ],
-      "year": 2023,
-      "venue": "IEEE Transactions on Artificial Intelligence",
-      "venue_short": "IEEE T-AI",
-      "abbrev": "tai",
-      "url": "https://doi.org/10.1109/tai.2023.3319306",
-      "url_publisher": "https://doi.org/10.1109/tai.2023.3319306",
-      "url_arxiv": "https://arxiv.org/abs/2209.09688",
-      "type": "q1_journal",
-      "topics": [
-        "gnn"
-      ],
-      "citations": 17
-    },
-    {
       "key": "doi/10.1016/j.osnem.2023.100244",
       "title": "Deep active learning for misinformation detection using geometric deep learning",
       "authors": [
@@ -3156,31 +3180,6 @@
       "citations": 96
     },
     {
-      "key": "doi/10.1109/tai.2022.3223892",
-      "title": "Explain the Explainer: Interpreting Model-Agnostic Counterfactual Explanations of a Deep Reinforcement Learning Agent",
-      "authors": [
-        "Z. Chen",
-        "F. Silvestri",
-        "G. Tolomei",
-        "J. Wang",
-        "H. Zhu",
-        "H. Ahn"
-      ],
-      "year": 2022,
-      "venue": "IEEE Transactions on Artificial Intelligence",
-      "venue_short": "IEEE T-AI",
-      "abbrev": "tai",
-      "url": "https://doi.org/10.1109/tai.2022.3223892",
-      "url_publisher": "https://doi.org/10.1109/tai.2022.3223892",
-      "url_arxiv": null,
-      "type": "q1_journal",
-      "topics": [
-        "agents",
-        "trust"
-      ],
-      "citations": 59
-    },
-    {
       "key": "doi/10.1109/ijcnn55064.2022.9892739",
       "title": "FbMultiLingMisinfo: Challenging Large-Scale Multilingual Benchmark for Misinformation Detection",
       "authors": [
@@ -3353,6 +3352,26 @@
         "efficient"
       ],
       "citations": 97
+    },
+    {
+      "key": "doi/10.1109/tkde.2019.2945326",
+      "title": "Generating Actionable Interpretations from Ensembles of Decision Trees",
+      "authors": [
+        "G. Tolomei",
+        "F. Silvestri"
+      ],
+      "year": 2021,
+      "venue": "IEEE Transactions on Knowledge and Data Engineering",
+      "venue_short": "TKDE",
+      "abbrev": "tkde",
+      "url": "https://doi.org/10.1109/tkde.2019.2945326",
+      "url_publisher": "https://doi.org/10.1109/tkde.2019.2945326",
+      "url_arxiv": null,
+      "type": "q1_journal",
+      "topics": [
+        "trust"
+      ],
+      "citations": 35
     },
     {
       "key": "doi/10.14778/3447689.3447706",
@@ -3605,26 +3624,6 @@
       "citations": 101
     },
     {
-      "key": "doi/10.1109/tkde.2019.2945326",
-      "title": "Generating Actionable Interpretations from Ensembles of Decision Trees",
-      "authors": [
-        "G. Tolomei",
-        "F. Silvestri"
-      ],
-      "year": 2019,
-      "venue": "IEEE Transactions on Knowledge and Data Engineering",
-      "venue_short": "TKDE",
-      "abbrev": "tkde",
-      "url": "https://doi.org/10.1109/tkde.2019.2945326",
-      "url_publisher": "https://doi.org/10.1109/tkde.2019.2945326",
-      "url_arxiv": null,
-      "type": "q1_journal",
-      "topics": [
-        "trust"
-      ],
-      "citations": 35
-    },
-    {
       "key": "doi/10.1145/3205453",
       "title": "X-CLEaVER: Learning Ranking Ensembles by Growing and Pruning Trees",
       "authors": [
@@ -3695,6 +3694,53 @@
         "ir"
       ],
       "citations": 4
+    },
+    {
+      "key": "doi/10.1007/s10618-016-0477-7",
+      "title": "Tour recommendation for groups",
+      "authors": [
+        "A. Anagnostopoulos",
+        "R. Atassi",
+        "L. Becchetti",
+        "A. Fazzone",
+        "F. Silvestri"
+      ],
+      "year": 2017,
+      "venue": "Data Mining and Knowledge Discovery",
+      "venue_short": "DATAMINE",
+      "abbrev": "datamine",
+      "url": "https://doi.org/10.1007/s10618-016-0477-7",
+      "url_publisher": "https://doi.org/10.1007/s10618-016-0477-7",
+      "url_arxiv": null,
+      "type": "q1_journal",
+      "topics": [
+        "recsys",
+        "data_mining"
+      ],
+      "citations": 80
+    },
+    {
+      "key": "doi/10.1016/j.ins.2016.12.038",
+      "title": "Exploiting search history of users for news personalization",
+      "authors": [
+        "X. Bai",
+        "B. Barla Cambazoglu",
+        "F. Gullo",
+        "A. Mantrach",
+        "F. Silvestri"
+      ],
+      "year": 2017,
+      "venue": "Information Sciences",
+      "venue_short": "ISCI",
+      "abbrev": "isci",
+      "url": "https://doi.org/10.1016/j.ins.2016.12.038",
+      "url_publisher": "https://doi.org/10.1016/j.ins.2016.12.038",
+      "url_arxiv": null,
+      "type": "q1_journal",
+      "topics": [
+        "ir"
+      ],
+      "citations": 59
     },
     {
       "key": "doi/10.1007/s13278-017-0449-y",
@@ -3863,53 +3909,6 @@
         "misc"
       ],
       "citations": 88
-    },
-    {
-      "key": "doi/10.1007/s10618-016-0477-7",
-      "title": "Tour recommendation for groups",
-      "authors": [
-        "A. Anagnostopoulos",
-        "R. Atassi",
-        "L. Becchetti",
-        "A. Fazzone",
-        "F. Silvestri"
-      ],
-      "year": 2016,
-      "venue": "Data Mining and Knowledge Discovery",
-      "venue_short": "DATAMINE",
-      "abbrev": "datamine",
-      "url": "https://doi.org/10.1007/s10618-016-0477-7",
-      "url_publisher": "https://doi.org/10.1007/s10618-016-0477-7",
-      "url_arxiv": null,
-      "type": "q1_journal",
-      "topics": [
-        "recsys",
-        "data_mining"
-      ],
-      "citations": 80
-    },
-    {
-      "key": "doi/10.1016/j.ins.2016.12.038",
-      "title": "Exploiting search history of users for news personalization",
-      "authors": [
-        "X. Bai",
-        "B. Barla Cambazoglu",
-        "F. Gullo",
-        "A. Mantrach",
-        "F. Silvestri"
-      ],
-      "year": 2016,
-      "venue": "Information Sciences",
-      "venue_short": "ISCI",
-      "abbrev": "isci",
-      "url": "https://doi.org/10.1016/j.ins.2016.12.038",
-      "url_publisher": "https://doi.org/10.1016/j.ins.2016.12.038",
-      "url_arxiv": null,
-      "type": "q1_journal",
-      "topics": [
-        "ir"
-      ],
-      "citations": 59
     },
     {
       "key": "doi/10.1007/978-3-319-44564-9_10",
@@ -4105,6 +4104,27 @@
       "citations": 238
     },
     {
+      "key": "doi/10.1016/j.ipm.2014.07.010",
+      "title": "IntoNews: Online news retrieval using closed captions",
+      "authors": [
+        "R. Blanco",
+        "G. De Francisci Morales",
+        "F. Silvestri"
+      ],
+      "year": 2015,
+      "venue": "Information Processing and Management",
+      "venue_short": "IP&M",
+      "abbrev": "ipm",
+      "url": "https://doi.org/10.1016/j.ipm.2014.07.010",
+      "url_publisher": "https://doi.org/10.1016/j.ipm.2014.07.010",
+      "url_arxiv": null,
+      "type": "q1_journal",
+      "topics": [
+        "ir"
+      ],
+      "citations": 11
+    },
+    {
       "key": "doi/10.1145/2766459",
       "title": "On Learning Prediction Models for Tourists Paths",
       "authors": [
@@ -4171,27 +4191,6 @@
         "ir"
       ],
       "citations": 0
-    },
-    {
-      "key": "doi/10.1016/j.ipm.2014.07.010",
-      "title": "IntoNews: Online news retrieval using closed captions",
-      "authors": [
-        "R. Blanco",
-        "G. De Francisci Morales",
-        "F. Silvestri"
-      ],
-      "year": 2014,
-      "venue": "Information Processing and Management",
-      "venue_short": "IP&M",
-      "abbrev": "ipm",
-      "url": "https://doi.org/10.1016/j.ipm.2014.07.010",
-      "url_publisher": "https://doi.org/10.1016/j.ipm.2014.07.010",
-      "url_arxiv": null,
-      "type": "q1_journal",
-      "topics": [
-        "ir"
-      ],
-      "citations": 11
     },
     {
       "key": "doi/10.1145/2505515.2505656",
@@ -4543,6 +4542,50 @@
       "citations": 44
     },
     {
+      "key": "doi/10.1016/j.ipm.2011.07.005",
+      "title": "Generating suggestions for queries in the long tail with an inverted index",
+      "authors": [
+        "D. Broccolo",
+        "L. Marcon",
+        "F. Maria Nardini",
+        "R. Perego",
+        "F. Silvestri"
+      ],
+      "year": 2012,
+      "venue": "Information Processing and Management",
+      "venue_short": "IP&M",
+      "abbrev": "ipm",
+      "url": "https://doi.org/10.1016/j.ipm.2011.07.005",
+      "url_publisher": "https://doi.org/10.1016/j.ipm.2011.07.005",
+      "url_arxiv": null,
+      "type": "q1_journal",
+      "topics": [
+        "ir"
+      ],
+      "citations": 47
+    },
+    {
+      "key": "doi/10.1016/j.ipm.2010.11.010",
+      "title": "Sorting on GPUs for large scale datasets: A thorough comparison",
+      "authors": [
+        "G. Capannini",
+        "F. Silvestri",
+        "R. Baraglia"
+      ],
+      "year": 2012,
+      "venue": "Information Processing and Management",
+      "venue_short": "IP&M",
+      "abbrev": "ipm",
+      "url": "https://doi.org/10.1016/j.ipm.2010.11.010",
+      "url_publisher": "https://doi.org/10.1016/j.ipm.2010.11.010",
+      "url_arxiv": null,
+      "type": "q1_journal",
+      "topics": [
+        "efficient"
+      ],
+      "citations": 32
+    },
+    {
       "key": "doi/10.1007/978-3-642-35236-2_20",
       "title": "A Trajectory-Based Recommender System for Tourism",
       "authors": [
@@ -4750,50 +4793,6 @@
         "recsys"
       ],
       "citations": 29
-    },
-    {
-      "key": "doi/10.1016/j.ipm.2011.07.005",
-      "title": "Generating suggestions for queries in the long tail with an inverted index",
-      "authors": [
-        "D. Broccolo",
-        "L. Marcon",
-        "F. Maria Nardini",
-        "R. Perego",
-        "F. Silvestri"
-      ],
-      "year": 2011,
-      "venue": "Information Processing and Management",
-      "venue_short": "IP&M",
-      "abbrev": "ipm",
-      "url": "https://doi.org/10.1016/j.ipm.2011.07.005",
-      "url_publisher": "https://doi.org/10.1016/j.ipm.2011.07.005",
-      "url_arxiv": null,
-      "type": "q1_journal",
-      "topics": [
-        "ir"
-      ],
-      "citations": 47
-    },
-    {
-      "key": "doi/10.1016/j.ipm.2010.11.010",
-      "title": "Sorting on GPUs for large scale datasets: A thorough comparison",
-      "authors": [
-        "G. Capannini",
-        "F. Silvestri",
-        "R. Baraglia"
-      ],
-      "year": 2011,
-      "venue": "Information Processing and Management",
-      "venue_short": "IP&M",
-      "abbrev": "ipm",
-      "url": "https://doi.org/10.1016/j.ipm.2010.11.010",
-      "url_publisher": "https://doi.org/10.1016/j.ipm.2010.11.010",
-      "url_arxiv": null,
-      "type": "q1_journal",
-      "topics": [
-        "efficient"
-      ],
-      "citations": 32
     },
     {
       "key": "doi/10.14778/1988776.1988781",
@@ -5194,6 +5193,28 @@
       "citations": 6
     },
     {
+      "key": "doi/10.1016/j.future.2008.07.012",
+      "title": "Special Section: Scalable information systems",
+      "authors": [
+        "W. Lee",
+        "J. Xu",
+        "J. Li",
+        "F. Silvestri"
+      ],
+      "year": 2009,
+      "venue": "Future Generation Computer Systems",
+      "venue_short": "FGCS",
+      "abbrev": "fgcs",
+      "url": "https://doi.org/10.1016/j.future.2008.07.012",
+      "url_publisher": "https://doi.org/10.1016/j.future.2008.07.012",
+      "url_arxiv": null,
+      "type": "q1_journal",
+      "topics": [
+        "efficient"
+      ],
+      "citations": 0
+    },
+    {
       "key": "doi/10.1561/1500000013",
       "title": "Mining Query Logs: Turning Search Usage Data into Knowledge",
       "authors": [
@@ -5329,28 +5350,6 @@
         "ir"
       ],
       "citations": 5
-    },
-    {
-      "key": "doi/10.1016/j.future.2008.07.012",
-      "title": "Special Section: Scalable information systems",
-      "authors": [
-        "W. Lee",
-        "J. Xu",
-        "J. Li",
-        "F. Silvestri"
-      ],
-      "year": 2008,
-      "venue": "Future Generation Computer Systems",
-      "venue_short": "FGCS",
-      "abbrev": "fgcs",
-      "url": "https://doi.org/10.1016/j.future.2008.07.012",
-      "url_publisher": "https://doi.org/10.1016/j.future.2008.07.012",
-      "url_arxiv": null,
-      "type": "q1_journal",
-      "topics": [
-        "efficient"
-      ],
-      "citations": 0
     },
     {
       "key": "doi/10.1145/1383422.1383458",
@@ -5759,6 +5758,29 @@
       "citations": 46
     },
     {
+      "key": "doi/10.1002/cpe.995",
+      "title": "Toward a search architecture for software components",
+      "authors": [
+        "F. Silvestri",
+        "D. Puppin",
+        "D. Laforenza",
+        "S. Orlando"
+      ],
+      "year": 2006,
+      "venue": "Concurrency and Computation: Practice and Experience",
+      "venue_short": "Concurrency",
+      "abbrev": "concurrency",
+      "url": "https://doi.org/10.1002/cpe.995",
+      "url_publisher": "https://doi.org/10.1002/cpe.995",
+      "url_arxiv": null,
+      "type": "other_journal",
+      "topics": [
+        "ir",
+        "efficient"
+      ],
+      "citations": 11
+    },
+    {
       "key": "doi/10.1007/11549468_52",
       "title": "A Grid Information Service Based on Peer-to-Peer",
       "authors": [
@@ -5801,50 +5823,6 @@
         "efficient"
       ],
       "citations": 2
-    },
-    {
-      "key": "doi/10.1109/wi.2004.10158",
-      "title": "An Online Recommender System for Large Web Sites",
-      "authors": [
-        "R. Baraglia",
-        "F. Silvestri"
-      ],
-      "year": 2005,
-      "venue": "IEEE/WIC/ACM International Conference on Web Intelligence (previously joint with Intelligent Agent Technology WI-IAT)",
-      "venue_short": "WEBI",
-      "abbrev": "webi",
-      "url": "https://doi.org/10.1109/wi.2004.10158",
-      "url_publisher": "https://doi.org/10.1109/wi.2004.10158",
-      "url_arxiv": null,
-      "type": "other_conf",
-      "topics": [
-        "recsys",
-        "agents"
-      ],
-      "citations": 0
-    },
-    {
-      "key": "doi/10.1002/cpe.995",
-      "title": "Toward a search architecture for software components",
-      "authors": [
-        "F. Silvestri",
-        "D. Puppin",
-        "D. Laforenza",
-        "S. Orlando"
-      ],
-      "year": 2005,
-      "venue": "Concurrency and Computation: Practice and Experience",
-      "venue_short": "Concurrency",
-      "abbrev": "concurrency",
-      "url": "https://doi.org/10.1002/cpe.995",
-      "url_publisher": "https://doi.org/10.1002/cpe.995",
-      "url_arxiv": null,
-      "type": "other_journal",
-      "topics": [
-        "ir",
-        "efficient"
-      ],
-      "citations": 11
     },
     {
       "key": "doi/10.1145/1008992.1009046",
@@ -6064,6 +6042,27 @@
       "citations": 0
     },
     {
+      "key": "doi/10.1109/wi.2004.10158",
+      "title": "An Online Recommender System for Large Web Sites",
+      "authors": [
+        "R. Baraglia",
+        "F. Silvestri"
+      ],
+      "year": 2004,
+      "venue": "IEEE/WIC/ACM International Conference on Web Intelligence (previously joint with Intelligent Agent Technology WI-IAT)",
+      "venue_short": "WEBI",
+      "abbrev": "webi",
+      "url": "https://doi.org/10.1109/wi.2004.10158",
+      "url_publisher": "https://doi.org/10.1109/wi.2004.10158",
+      "url_arxiv": null,
+      "type": "other_conf",
+      "topics": [
+        "recsys",
+        "agents"
+      ],
+      "citations": 0
+    },
+    {
       "key": "openalex/W172108465",
       "title": "WebDocs: a real-life huge transactional dataset",
       "authors": [
@@ -6112,28 +6111,6 @@
         "efficient"
       ],
       "citations": 0
-    },
-    {
-      "key": "doi/10.1109/icdm.2002.1183921",
-      "title": "Adaptive and resource-aware mining of frequent sets",
-      "authors": [
-        "S. Orlando",
-        "P. Palmerini",
-        "R. Perego",
-        "F. Silvestri"
-      ],
-      "year": 2003,
-      "venue": "Proceedings",
-      "venue_short": "Proceedings",
-      "abbrev": "",
-      "url": "https://doi.org/10.1109/icdm.2002.1183921",
-      "url_publisher": "https://doi.org/10.1109/icdm.2002.1183921",
-      "url_arxiv": null,
-      "type": "other_conf",
-      "topics": [
-        "data_mining"
-      ],
-      "citations": 156
     },
     {
       "key": "doi/10.1007/3-540-36569-9_28",
@@ -6249,6 +6226,28 @@
         "efficient"
       ],
       "citations": 44
+    },
+    {
+      "key": "doi/10.1109/icdm.2002.1183921",
+      "title": "Adaptive and resource-aware mining of frequent sets",
+      "authors": [
+        "S. Orlando",
+        "P. Palmerini",
+        "R. Perego",
+        "F. Silvestri"
+      ],
+      "year": 2002,
+      "venue": "Proceedings",
+      "venue_short": "Proceedings",
+      "abbrev": "",
+      "url": "https://doi.org/10.1109/icdm.2002.1183921",
+      "url_publisher": "https://doi.org/10.1109/icdm.2002.1183921",
+      "url_arxiv": null,
+      "type": "other_conf",
+      "topics": [
+        "data_mining"
+      ],
+      "citations": 156
     },
     {
       "key": "openalex/W105713033",

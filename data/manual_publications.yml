@@ -154,8 +154,9 @@ additions:
   - key: manual/journals/corr/abs-2508-03606
     title: "Demystifying Sequential Recommendations: Counterfactual Explanations via Genetic Algorithms"
     authors: [F. Betello, D. Scarcelli, G. Perelli, F. Silvestri, G. Tolomei]
-    # Springer citation year; the conference and first online publication were in 2026.
-    year: 2027
+    # Conference year (decided 2026-12-24). Springer dates the printed
+    # volume 2027; the conference and first online publication are 2026.
+    year: 2026
     venue: "Explainable Artificial Intelligence (xAI 2026)"
     venue_short: xAI
     abbrev: xai
@@ -259,8 +260,9 @@ overrides:
 
   "doi/10.1007/978-3-032-40774-0_20":
     title: "Cross-Document Neural Re-ranking via Query-Induced Subgraphs"
-    # Springer cites this chapter as 2027; first online and venue are 2026.
-    year: 2027
+    # Conference year (decided 2026-12-24). Springer dates the printed
+    # volume 2027; first online publication and the venue are 2026.
+    year: 2026
     venue_short: AIxIA
     abbrev: aixia
 
@@ -274,3 +276,100 @@ overrides:
   openalex/W7162269174:
     title: Rank Lifting and Random Non-Linear Maps
     url_publisher: https://openreview.net/forum?id=3Tvd1qJ5UJ
+
+  # ---- Year fixes (2026-12-24) -----------------------------------------
+  # Rule: a journal paper carries the year of the volume or issue it
+  # appears in, as ACM and IEEE cite it, not the online-first year
+  # OpenAlex reports. Conference papers keep the conference year
+  # (AIxIA 2026 and xAI 2026 stay 2026 although Springer dates the
+  # printed volume 2027). The CV uses the same years.
+
+  "doi/10.1145/3731683":
+    title: "Joint Factual and Counterfactual Explanations for Top-k GNN-based Recommendations"
+    # ACM TORS 4(2), June 2026; online November 2025
+    year: 2026
+
+  "doi/10.1145/3742898":
+    title: "Sheaf4Rec: Sheaf Neural Networks for Graph-based Recommender Systems"
+    # ACM TORS 4(2), June 2026; online November 2025
+    year: 2026
+
+  "doi/10.1145/3796509":
+    title: "Balancing the Diversity-Coverage Trade-off in Graph-based Recommendations for Cold-Start Industrial Applications"
+    # ACM TORS 5(2), March 2027; online October 2026
+    year: 2027
+
+  "doi/10.1145/3814953":
+    title: "CRAB: Churn Reduction Agent Based via Reinforcement Learning"
+    # ACM TORS 5(2), March 2027; online 2026
+    year: 2027
+
+  "doi/10.1109/access.2024.3522049":
+    title: "A Reproducible Analysis of Sequential Recommender Systems"
+    # IEEE Access vol. 13 (2025); online December 2024
+    year: 2025
+
+  "doi/10.1109/tai.2024.3496616":
+    title: "Consistent Counterfactual Explanations via Anomaly Control and Data Coherence"
+    # IEEE TAI 6(4), April 2025; online 2024
+    year: 2025
+
+  "doi/10.1109/tai.2023.3319306":
+    title: "Sparse Vicious Attacks on Graph Neural Networks"
+    # IEEE TAI 5(5), May 2024; online 2023
+    year: 2024
+
+  "doi/10.1109/tai.2022.3223892":
+    title: "Explain the Explainer: Interpreting Model-Agnostic Counterfactual Explanations of a Deep Reinforcement Learning Agent"
+    # IEEE TAI 5(4), 2024; online 2022
+    year: 2024
+
+  "doi/10.1109/tkde.2019.2945326":
+    title: "Generating Actionable Interpretations from Ensembles of Decision Trees"
+    # IEEE TKDE 33(4), April 2021; online 2019
+    year: 2021
+
+  "doi/10.1007/s10618-016-0477-7":
+    title: "Tour recommendation for groups"
+    # DMKD 31(5), September 2017; online 2016
+    year: 2017
+
+  "doi/10.1016/j.ins.2016.12.038":
+    title: "Exploiting search history of users for news personalization"
+    # Information Sciences 385-386, April 2017; online 2016
+    year: 2017
+
+  "doi/10.1016/j.ipm.2014.07.010":
+    title: "IntoNews: Online news retrieval using closed captions"
+    # IP&M 51(1), January 2015; online 2014
+    year: 2015
+
+  "doi/10.1016/j.ipm.2011.07.005":
+    title: "Generating suggestions for queries in the long tail with an inverted index"
+    # IP&M 48(2), March 2012; online 2011
+    year: 2012
+
+  "doi/10.1016/j.ipm.2010.11.010":
+    title: "Sorting on GPUs for large scale datasets: A thorough comparison"
+    # IP&M 48(5), September 2012; online earlier
+    year: 2012
+
+  "doi/10.1016/j.future.2008.07.012":
+    title: "Special Section: Scalable information systems"
+    # FGCS 25(1), January 2009; online 2008
+    year: 2009
+
+  "doi/10.1002/cpe.995":
+    title: "Toward a search architecture for software components"
+    # CCPE 18(10), August 2006; online December 2005
+    year: 2006
+
+  "doi/10.1109/wi.2004.10158":
+    title: "An Online Recommender System for Large Web Sites"
+    # WI 2004 proceedings, Beijing, September 2004
+    year: 2004
+
+  "doi/10.1109/icdm.2002.1183921":
+    title: "Adaptive and resource-aware mining of frequent sets"
+    # ICDM 2002 proceedings, December 2002
+    year: 2002
