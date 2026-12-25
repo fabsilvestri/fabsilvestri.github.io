@@ -6,11 +6,11 @@
   "source": "https://api.openalex.org/works?filter=author.id:A5044165871",
   "count": 262,
   "counts_by_type": {
-    "a_star_conf": 85,
+    "a_star_conf": 86,
     "q1_journal": 40,
     "other_conf": 68,
     "other_journal": 9,
-    "workshop": 24,
+    "workshop": 23,
     "preprint": 36
   },
   "counts_by_topic": {
@@ -3100,6 +3100,30 @@
       "citations": 5
     },
     {
+      "key": "doi/10.48550/arxiv.2102.03322",
+      "title": "CF-GNNExplainer: Counterfactual Explanations for Graph Neural Networks",
+      "authors": [
+        "A. Lučić",
+        "M. ter Hoeve",
+        "G. Tolomei",
+        "M. de Rijke",
+        "F. Silvestri"
+      ],
+      "year": 2022,
+      "venue": "International Conference on Artificial Intelligence and Statistics",
+      "venue_short": "AISTATS",
+      "abbrev": "aistats",
+      "url": "https://proceedings.mlr.press/v151/lucic22a.html",
+      "url_publisher": "https://proceedings.mlr.press/v151/lucic22a.html",
+      "url_arxiv": "https://arxiv.org/abs/2102.03322",
+      "type": "a_star_conf",
+      "topics": [
+        "gnn",
+        "trust"
+      ],
+      "citations": 0
+    },
+    {
       "key": "doi/10.1145/3511808.3557429",
       "title": "ReLAX: Reinforcement Learning Agent Explainer for Arbitrary Predictive Models",
       "authors": [
@@ -3445,30 +3469,6 @@
         "misc"
       ],
       "citations": 3
-    },
-    {
-      "key": "doi/10.48550/arxiv.2102.03322",
-      "title": "CF-GNNExplainer: Counterfactual Explanations for Graph Neural Networks",
-      "authors": [
-        "A. Lučić",
-        "M. ter Hoeve",
-        "G. Tolomei",
-        "M. de Rijke",
-        "F. Silvestri"
-      ],
-      "year": 2021,
-      "venue": "Lucic, A, ter Hoeve, M, Tolomei, G, de Rijke, M & Silvestri, F 2021, CF-GNNExplainer: Counterfactual Explanations for Graph Neural Networks. in DLG-KDD’21 : Deep Learning on Graphs, August 14–18, 2021, Online., 3, New York, NY, 5th International Workshop on Deep Learning on Graphs: KDD 2021, 15/08/21. https://doi.org/10.1145/1122445.1122456",
-      "venue_short": "Lucic, A, ter Hoeve, M, Tolo",
-      "abbrev": "",
-      "url": "https://handle.uba.uva.nl/personal/pure/en/publications/cfgnnexplainer-counterfactual-explanations-for-graph-neural-networks(f47c70a8-04d9-40c2-9f2b-e692a1adb684).html",
-      "url_publisher": "https://handle.uba.uva.nl/personal/pure/en/publications/cfgnnexplainer-counterfactual-explanations-for-graph-neural-networks(f47c70a8-04d9-40c2-9f2b-e692a1adb684).html",
-      "url_arxiv": "https://arxiv.org/abs/2102.03322",
-      "type": "workshop",
-      "topics": [
-        "gnn",
-        "trust"
-      ],
-      "citations": 0
     },
     {
       "key": "doi/10.18653/v1/2021.semeval-1.7",

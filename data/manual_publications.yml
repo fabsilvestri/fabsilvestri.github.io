@@ -277,6 +277,19 @@ overrides:
     title: Rank Lifting and Random Non-Linear Maps
     url_publisher: https://openreview.net/forum?id=3Tvd1qJ5UJ
 
+
+  # AISTATS 2022 (PMLR vol. 151), the version to show (decided 2026-12-25).
+  # OpenAlex only knows the arXiv preprint, matched to the DLG-KDD 2021
+  # workshop record of the same title.
+  "doi/10.48550/arxiv.2102.03322":
+    title: "CF-GNNExplainer: Counterfactual Explanations for Graph Neural Networks"
+    year: 2022
+    venue: "International Conference on Artificial Intelligence and Statistics"
+    venue_short: AISTATS
+    abbrev: aistats
+    type: a_star_conf
+    url_publisher: https://proceedings.mlr.press/v151/lucic22a.html
+
   # ---- Year fixes (2026-12-24) -----------------------------------------
   # Rule: a journal paper carries the year of the volume or issue it
   # appears in, as ACM and IEEE cite it, not the online-first year
