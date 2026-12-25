@@ -1,22 +1,22 @@
 {
-  "last_updated": "2026-12-24",
-  "generated_at": "2026-12-24T11:09:12+00:00",
+  "last_updated": "2026-12-25",
+  "generated_at": "2026-12-25T11:18:25+00:00",
   "citations_fetched_at": "2026-11-23",
   "scholar_citations": 11382,
   "source": "https://api.openalex.org/works?filter=author.id:A5044165871",
-  "count": 261,
+  "count": 262,
   "counts_by_type": {
     "a_star_conf": 85,
-    "q1_journal": 39,
+    "q1_journal": 40,
     "other_conf": 68,
     "other_journal": 9,
     "workshop": 24,
     "preprint": 36
   },
   "counts_by_topic": {
-    "ir": 96,
+    "ir": 97,
     "recsys": 41,
-    "llm": 29,
+    "llm": 30,
     "agents": 10,
     "nlp": 23,
     "gnn": 27,
@@ -684,6 +684,30 @@
         "trust"
       ],
       "citations": 1
+    },
+    {
+      "key": "doi/10.1016/j.ipm.2026.105397",
+      "title": "Defusing distractor interference in retrieval-augmented generation: A mechanistic account via Sparse Autoencoder interventions",
+      "authors": [
+        "C. Giannetti",
+        "G. Trappolini",
+        "N. Tonellotto",
+        "F. Silvestri",
+        "P. Lió"
+      ],
+      "year": 2026,
+      "venue": "Information Processing and Management",
+      "venue_short": "IP&M",
+      "abbrev": "ipm",
+      "url": "https://doi.org/10.1016/j.ipm.2026.105397",
+      "url_publisher": "https://doi.org/10.1016/j.ipm.2026.105397",
+      "url_arxiv": null,
+      "type": "q1_journal",
+      "topics": [
+        "ir",
+        "llm"
+      ],
+      "citations": 0
     },
     {
       "key": "doi/10.1007/s10796-026-10741-3",
