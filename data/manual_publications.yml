@@ -376,13 +376,3 @@ overrides:
     title: "Toward a search architecture for software components"
     # CCPE 18(10), August 2006; online December 2005
     year: 2006
-
-  "doi/10.1109/wi.2004.10158":
-    title: "An Online Recommender System for Large Web Sites"
-    # WI 2004 proceedings, Beijing, September 2004
-    year: 2004
-
-  "doi/10.1109/icdm.2002.1183921":
-    title: "Adaptive and resource-aware mining of frequent sets"
-    # ICDM 2002 proceedings, December 2002
-    year: 2002
