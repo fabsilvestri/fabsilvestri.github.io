@@ -3,51 +3,323 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Generative AI — Sapienza</title>
+  <title>Generative AI · Sapienza Università di Roma</title>
   <style>
-    :root { color-scheme: light; --ink:#0a3d4a; --muted:#4b5563; --rule:#c5d0d4; --bg:#f3f7f8; }
-    body { margin:0; font-family: "Source Sans 3", system-ui, sans-serif; background:linear-gradient(160deg,#f3f7f8,#ffffff 45%,#eef4f5); color:var(--ink); min-height:100vh; }
-    main { max-width: 44rem; margin: 10vh auto; padding: 0 1.5rem; }
-    h1 { font-size: 2rem; letter-spacing: -0.02em; margin: 0 0 0.4rem; }
-    .badge { display:inline-block; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; color:#b45309; border:1px solid #f0c48a; background:#fff7ed; padding:0.2rem 0.5rem; border-radius:4px; margin-bottom:1rem; }
-    p { color:var(--muted); line-height:1.5; }
-    ol { padding-left:1.5rem; margin:2rem 0 0; }
-    li { border-top:1px solid var(--rule); padding:0.65rem 0; }
-    a { display:inline; padding:0.15rem 0; color:var(--ink); text-decoration:none; font-weight:600; }
-    a:hover { color:#b45309; }
-    .meta { font-weight:400; color:var(--muted); font-size:0.9rem; }
+    :root {
+      color-scheme: light;
+      --red: #862633;
+      --red-dark: #5c1824;
+      --gold: #c4a35a;
+      --ink: #1c1917;
+      --muted: #5c564e;
+      --line: #e4ddd2;
+      --paper: #f7f4ee;
+      --card: #fffdf9;
+      --row: #fbf8f3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    a { color: var(--red); text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+    a:hover { color: var(--red-dark); }
+    a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .mast {
+      background: var(--red);
+      color: #fff;
+      border-bottom: 4px solid var(--gold);
+    }
+    .mast-inner, .wrap, footer .wrap { width: min(1080px, calc(100% - 2rem)); margin: 0 auto; }
+    .mast-inner { padding: 1.6rem 0 1.5rem; }
+    .kicker {
+      margin: 0 0 0.55rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #f3e6c4;
+    }
+    h1 {
+      margin: 0;
+      font-family: Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      font-size: clamp(2.1rem, 5vw, 3.3rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+    }
+    .lede { margin: 0.7rem 0 0; max-width: 40rem; color: #f7efe4; }
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem 1.25rem;
+      margin: 1.25rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .facts li { border-top: 1px solid rgba(255,255,255,0.28); padding-top: 0.45rem; }
+    .facts span { display: block; color: #f3e6c4; font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; }
+    .facts strong { font-weight: 600; }
+    .wrap { padding: 1.6rem 0 2.4rem; }
+    .book {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--gold);
+      padding: 1rem 1.1rem;
+      margin-bottom: 1.8rem;
+    }
+    .book h2, .schedule h2 {
+      margin: 0;
+      font-family: Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      font-weight: 600;
+    }
+    .book p, .schedule > p { margin: 0.25rem 0 0; color: var(--muted); }
+    .book a.button, .materials a {
+      display: inline-block;
+      border: 1px solid var(--red);
+      padding: 0.28rem 0.65rem;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      background: #fff;
+    }
+    .book a.button { background: var(--red); color: #fff; white-space: nowrap; }
+    .book a.button:hover { background: var(--red-dark); color: #fff; }
+    .schedule h2 { font-size: 1.55rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; background: var(--card); }
+    caption { text-align: left; caption-side: top; margin: 0 0 0.4rem; color: var(--muted); }
+    th, td { text-align: left; vertical-align: top; padding: 0.7rem 0.75rem; border-bottom: 1px solid var(--line); }
+    thead th {
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: #f3eee6;
+      border-bottom: 1px solid #d9d0c2;
+    }
+    tbody tr:nth-child(even) { background: var(--row); }
+    .part td {
+      background: #f3e6c4;
+      color: var(--red-dark);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      border-bottom: 1px solid #e0d0a4;
+    }
+    .num { width: 4.2rem; font-variant-numeric: tabular-nums; font-weight: 700; color: var(--red); }
+    .kind { display: block; margin-top: 0.15rem; color: var(--muted); font-size: 0.86rem; font-weight: 400; }
+    .slot { width: 7.5rem; color: var(--muted); white-space: nowrap; }
+    .materials { width: 13.5rem; }
+    .materials a { margin: 0 0.35rem 0.35rem 0; }
+    footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 0.92rem; }
+    footer .wrap { padding: 1rem 0 1.4rem; }
+    @media (max-width: 760px) {
+      .facts { grid-template-columns: 1fr 1fr; }
+      .book { flex-direction: column; align-items: flex-start; }
+      table, tbody, tr, td { display: block; width: 100%; }
+      caption { display: block; width: 100%; }
+      thead { display: none; }
+      tr { border-bottom: 1px solid var(--line); padding: 0.55rem 0; }
+      td { border: 0; padding: 0.12rem 0.75rem; }
+      .part td { padding: 0.55rem 0.75rem; }
+      .slot, .materials { width: auto; }
+      .materials { padding-bottom: 0.55rem; }
+    }
   </style>
 </head>
 <body>
-  <main>
-    <h1>Generative AI</h1>
-    <p>Sapienza Università di Roma (DIAG). 23 sessions · 58 academic hours. Lecture numbers follow the folders, so the final workshop is Lecture 24.</p>
-    <p><a href="book/main.pdf">Course textbook (PDF)</a></p>
-    <ol>
-      <li><strong>Mathematical foundations I</strong><br><a href="lectures/lecture-01/slides/lecture-01.pdf">Slides · 90-minute slot</a> · <a href="lectures/lecture-01/notebooks/lecture-01.ipynb">Notebook</a></li>
-      <li><strong>Mathematical foundations II</strong><br><a href="lectures/lecture-02/slides/lecture-02.pdf">Slides · 135-minute slot</a> · <a href="lectures/lecture-02/notebooks/lecture-02.ipynb">Notebook</a></li>
-      <li><strong>Autoencoders and VAEs</strong><br><a href="lectures/lecture-03/slides/lecture-03.pdf">Slides · 90-minute slot</a> · <a href="lectures/lecture-03/notebooks/lecture-03.ipynb">Notebook</a></li>
-      <li><strong>Normalizing flows and autoregressive models</strong><br><a href="lectures/lecture-04/slides/lecture-04.pdf">Slides · 135-minute slot</a> · <a href="lectures/lecture-04/notebooks/lecture-04.ipynb">Notebook</a></li>
-      <li><strong>Energy-based models</strong><br><a href="lectures/lecture-05/slides/lecture-05.pdf">Slides · 90-minute slot</a> · <a href="lectures/lecture-05/notebooks/lecture-05.ipynb">Notebook</a></li>
-      <li><strong>Exercises: classical generative models</strong><br><a href="lectures/lecture-06/slides/lecture-06.pdf">Slides · 135-minute slot</a> · <a href="lectures/lecture-06/notebooks/lecture-06.ipynb">Notebook</a></li>
-      <li><strong>Denoising diffusion probabilistic models</strong><br><a href="lectures/lecture-07/slides/lecture-07.pdf">Slides · 90-minute slot</a> · <a href="lectures/lecture-07/notebooks/lecture-07.ipynb">Notebook</a></li>
-      <li><strong>Score matching and flow matching</strong><br><a href="lectures/lecture-08/slides/lecture-08.pdf">Slides · 135-minute slot</a> · <a href="lectures/lecture-08/notebooks/lecture-08.ipynb">Notebook</a></li>
-      <li><strong>Conditional and latent diffusion</strong><br><a href="lectures/lecture-09/slides/lecture-09.pdf">Slides · 90-minute slot</a> · <a href="lectures/lecture-09/notebooks/lecture-09.ipynb">Notebook</a></li>
-      <li><strong>Exercises: diffusion and generative training</strong><br><a href="lectures/lecture-10/slides/lecture-10.pdf">Slides · 135-minute slot</a> · <a href="lectures/lecture-10/notebooks/lecture-10.ipynb">Notebook</a></li>
-      <li><strong>Transformer block and tokenization</strong><br><a href="lectures/lecture-11/slides/lecture-11.pdf">Slides · 90-minute slot</a> · <a href="lectures/lecture-11/notebooks/lecture-11.ipynb">Notebook</a></li>
-      <li><strong>Efficient attention</strong><br><a href="lectures/lecture-12/slides/lecture-12.pdf">Slides · 135-minute slot</a> · <a href="lectures/lecture-12/notebooks/lecture-12.ipynb">Notebook</a></li>
-      <li><strong>Positions, long context, and normalisation</strong><br><a href="lectures/lecture-13/slides/lecture-13.pdf">Slides · 90-minute slot</a> · <a href="lectures/lecture-13/notebooks/lecture-13.ipynb">Notebook</a></li>
-      <li><strong>Compute and scaling</strong><br><a href="lectures/lecture-14/slides/lecture-14.pdf">Slides · 135-minute slot</a> · <a href="lectures/lecture-14/notebooks/lecture-14.ipynb">Notebook</a></li>
-      <li><strong>Decoding</strong><br><a href="lectures/lecture-15/slides/lecture-15.pdf">Slides · 90-minute slot</a> · <a href="lectures/lecture-15/notebooks/lecture-15.ipynb">Notebook</a></li>
-      <li><strong>Data and pre-training</strong><br><a href="lectures/lecture-16/slides/lecture-16.pdf">Slides · 135-minute slot</a> · <a href="lectures/lecture-16/notebooks/lecture-16.ipynb">Notebook</a></li>
-      <li><strong>Post-training</strong><br><a href="lectures/lecture-17/slides/lecture-17.pdf">Slides · 90-minute slot</a> · <a href="lectures/lecture-17/notebooks/lecture-17.ipynb">Notebook</a></li>
-      <li><strong>Exercises: transformers, compute, decoding, data and post-training</strong><br><a href="lectures/lecture-18/slides/lecture-18.pdf">Slides · 135-minute slot</a> · <a href="lectures/lecture-18/notebooks/lecture-18.ipynb">Notebook</a></li>
-      <li><strong>Sparse mixture of experts</strong><br><a href="lectures/lecture-19/slides/lecture-19.pdf">Slides · 90-minute slot</a> · <a href="lectures/lecture-19/notebooks/lecture-19.ipynb">Notebook</a></li>
-      <li><strong>MLA, sparse attention, and looped depth</strong><br><a href="lectures/lecture-20/slides/lecture-20.pdf">Slides · 135-minute slot</a> · <a href="lectures/lecture-20/notebooks/lecture-20.ipynb">Notebook</a></li>
-      <li><strong>Exercises: MoE, MLA, DSA and looped depth</strong><br><a href="lectures/lecture-21/slides/lecture-21.pdf">Slides · 90-minute slot</a> · <a href="lectures/lecture-21/notebooks/lecture-21.ipynb">Notebook</a></li>
-      <li><strong>Transformers for images</strong><br><a href="lectures/lecture-22/slides/lecture-22.pdf">Slides · 135-minute slot</a> · <a href="lectures/lecture-22/notebooks/lecture-22.ipynb">Notebook</a></li>
-      <li value="24"><strong>Exercises: visual tokens and image generators</strong><br><a href="lectures/lecture-24/slides/lecture-24.pdf">Slides · 135-minute slot</a> · <a href="lectures/lecture-24/notebooks/lecture-24.ipynb">Notebook</a></li>
-    </ol>
+  <header class="mast">
+    <div class="mast-inner">
+      <p class="kicker">Sapienza Università di Roma · DIAG</p>
+      <h1>Generative AI</h1>
+      <p class="lede">Graduate course on generative models, from the mathematical foundations to diffusion, transformers, and visual tokens.</p>
+      <ul class="facts">
+        <li><span>Instructor</span><strong>Fabrizio Silvestri</strong></li>
+        <li><span>Sessions</span><strong>23 lectures</strong></li>
+        <li><span>Load</span><strong>58 academic hours</strong></li>
+        <li><span>Materials</span><strong>English</strong></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="book" aria-labelledby="book-title">
+      <div>
+        <h2 id="book-title">Course textbook</h2>
+        <p>The complete textbook for the course, in one PDF.</p>
+      </div>
+      <a class="button" href="book/main.pdf">Download the textbook</a>
+    </section>
+
+    <section class="schedule" aria-labelledby="schedule-title">
+      <h2 id="schedule-title">Lectures</h2>
+      <p>Each row links the slides and the notebook for that session. Lecture numbers follow the course folders, so the last workshop is Lecture 24.</p>
+      <table>
+        <caption>Slides and notebooks for the 23 sessions.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Lecture</th>
+            <th scope="col">Topic</th>
+            <th scope="col">Slot</th>
+            <th scope="col">Materials</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="part"><td colspan="4">Foundations and classical generative models</td></tr>
+          <tr>
+            <td class="num">01</td>
+            <td>Mathematical foundations I<span class="kind">Theory</span></td>
+            <td class="slot">90 min</td>
+            <td class="materials"><a href="lectures/lecture-01/slides/lecture-01.pdf">Slides</a><a href="lectures/lecture-01/notebooks/lecture-01.ipynb">Notebook</a></td>
+          </tr>
+          <tr>
+            <td class="num">02</td>
+            <td>Mathematical foundations II<span class="kind">Theory</span></td>
+            <td class="slot">135 min</td>
+            <td class="materials"><a href="lectures/lecture-02/slides/lecture-02.pdf">Slides</a><a href="lectures/lecture-02/notebooks/lecture-02.ipynb">Notebook</a></td>
+          </tr>
+          <tr>
+            <td class="num">03</td>
+            <td>Autoencoders and VAEs<span class="kind">Theory</span></td>
+            <td class="slot">90 min</td>
+            <td class="materials"><a href="lectures/lecture-03/slides/lecture-03.pdf">Slides</a><a href="lectures/lecture-03/notebooks/lecture-03.ipynb">Notebook</a></td>
+          </tr>
+          <tr>
+            <td class="num">04</td>
+            <td>Normalizing flows and autoregressive models<span class="kind">Theory</span></td>
+            <td class="slot">135 min</td>
+            <td class="materials"><a href="lectures/lecture-04/slides/lecture-04.pdf">Slides</a><a href="lectures/lecture-04/notebooks/lecture-04.ipynb">Notebook</a></td>
+          </tr>
+          <tr>
+            <td class="num">05</td>
+            <td>Energy-based models<span class="kind">Theory</span></td>
+            <td class="slot">90 min</td>
+            <td class="materials"><a href="lectures/lecture-05/slides/lecture-05.pdf">Slides</a><a href="lectures/lecture-05/notebooks/lecture-05.ipynb">Notebook</a></td>
+          </tr>
+          <tr>
+            <td class="num">06</td>
+            <td>Exercises: classical generative models<span class="kind">Exercises</span></td>
+            <td class="slot">135 min</td>
+            <td class="materials"><a href="lectures/lecture-06/slides/lecture-06.pdf">Slides</a><a href="lectures/lecture-06/notebooks/lecture-06.ipynb">Notebook</a></td>
+          </tr>
+          <tr class="part"><td colspan="4">Diffusion and flow models</td></tr>
+          <tr>
+            <td class="num">07</td>
+            <td>Denoising diffusion probabilistic models<span class="kind">Theory</span></td>
+            <td class="slot">90 min</td>
+            <td class="materials"><a href="lectures/lecture-07/slides/lecture-07.pdf">Slides</a><a href="lectures/lecture-07/notebooks/lecture-07.ipynb">Notebook</a></td>
+          </tr>
+          <tr>
+            <td class="num">08</td>
+            <td>Score matching and flow matching<span class="kind">Theory</span></td>
+            <td class="slot">135 min</td>
+            <td class="materials"><a href="lectures/lecture-08/slides/lecture-08.pdf">Slides</a><a href="lectures/lecture-08/notebooks/lecture-08.ipynb">Notebook</a></td>
+          </tr>
+          <tr>
+            <td class="num">09</td>
+            <td>Conditional and latent diffusion<span class="kind">Theory</span></td>
+            <td class="slot">90 min</td>
+            <td class="materials"><a href="lectures/lecture-09/slides/lecture-09.pdf">Slides</a><a href="lectures/lecture-09/notebooks/lecture-09.ipynb">Notebook</a></td>
+          </tr>
+          <tr>
+            <td class="num">10</td>
+            <td>Exercises: diffusion and generative training<span class="kind">Exercises</span></td>
+            <td class="slot">135 min</td>
+            <td class="materials"><a href="lectures/lecture-10/slides/lecture-10.pdf">Slides</a><a href="lectures/lecture-10/notebooks/lecture-10.ipynb">Notebook</a></td>
+          </tr>
+          <tr class="part"><td colspan="4">Transformers and language models</td></tr>
+          <tr>
+            <td class="num">11</td>
+            <td>Transformer block and tokenization<span class="kind">Theory</span></td>
+            <td class="slot">90 min</td>
+            <td class="materials"><a href="lectures/lecture-11/slides/lecture-11.pdf">Slides</a><a href="lectures/lecture-11/notebooks/lecture-11.ipynb">Notebook</a></td>
+          </tr>
+          <tr>
+            <td class="num">12</td>
+            <td>Efficient attention<span class="kind">Theory</span></td>
+            <td class="slot">135 min</td>
+            <td class="materials"><a href="lectures/lecture-12/slides/lecture-12.pdf">Slides</a><a href="lectures/lecture-12/notebooks/lecture-12.ipynb">Notebook</a></td>
+          </tr>
+          <tr>
+            <td class="num">13</td>
+            <td>Positions, long context, and normalisation<span class="kind">Theory</span></td>
+            <td class="slot">90 min</td>
+            <td class="materials"><a href="lectures/lecture-13/slides/lecture-13.pdf">Slides</a><a href="lectures/lecture-13/notebooks/lecture-13.ipynb">Notebook</a></td>
+          </tr>
+          <tr>
+            <td class="num">14</td>
+            <td>Compute and scaling<span class="kind">Theory</span></td>
+            <td class="slot">135 min</td>
+            <td class="materials"><a href="lectures/lecture-14/slides/lecture-14.pdf">Slides</a><a href="lectures/lecture-14/notebooks/lecture-14.ipynb">Notebook</a></td>
+          </tr>
+          <tr>
+            <td class="num">15</td>
+            <td>Decoding<span class="kind">Theory</span></td>
+            <td class="slot">90 min</td>
+            <td class="materials"><a href="lectures/lecture-15/slides/lecture-15.pdf">Slides</a><a href="lectures/lecture-15/notebooks/lecture-15.ipynb">Notebook</a></td>
+          </tr>
+          <tr>
+            <td class="num">16</td>
+            <td>Data and pre-training<span class="kind">Theory</span></td>
+            <td class="slot">135 min</td>
+            <td class="materials"><a href="lectures/lecture-16/slides/lecture-16.pdf">Slides</a><a href="lectures/lecture-16/notebooks/lecture-16.ipynb">Notebook</a></td>
+          </tr>
+          <tr>
+            <td class="num">17</td>
+            <td>Post-training<span class="kind">Theory</span></td>
+            <td class="slot">90 min</td>
+            <td class="materials"><a href="lectures/lecture-17/slides/lecture-17.pdf">Slides</a><a href="lectures/lecture-17/notebooks/lecture-17.ipynb">Notebook</a></td>
+          </tr>
+          <tr>
+            <td class="num">18</td>
+            <td>Exercises: transformers, compute, decoding, data and post-training<span class="kind">Exercises</span></td>
+            <td class="slot">135 min</td>
+            <td class="materials"><a href="lectures/lecture-18/slides/lecture-18.pdf">Slides</a><a href="lectures/lecture-18/notebooks/lecture-18.ipynb">Notebook</a></td>
+          </tr>
+          <tr class="part"><td colspan="4">Sparse models, latent attention, and visual tokens</td></tr>
+          <tr>
+            <td class="num">19</td>
+            <td>Sparse mixture of experts<span class="kind">Theory</span></td>
+            <td class="slot">90 min</td>
+            <td class="materials"><a href="lectures/lecture-19/slides/lecture-19.pdf">Slides</a><a href="lectures/lecture-19/notebooks/lecture-19.ipynb">Notebook</a></td>
+          </tr>
+          <tr>
+            <td class="num">20</td>
+            <td>MLA, sparse attention, and looped depth<span class="kind">Theory</span></td>
+            <td class="slot">135 min</td>
+            <td class="materials"><a href="lectures/lecture-20/slides/lecture-20.pdf">Slides</a><a href="lectures/lecture-20/notebooks/lecture-20.ipynb">Notebook</a></td>
+          </tr>
+          <tr>
+            <td class="num">21</td>
+            <td>Exercises: MoE, MLA, DSA and looped depth<span class="kind">Exercises</span></td>
+            <td class="slot">90 min</td>
+            <td class="materials"><a href="lectures/lecture-21/slides/lecture-21.pdf">Slides</a><a href="lectures/lecture-21/notebooks/lecture-21.ipynb">Notebook</a></td>
+          </tr>
+          <tr>
+            <td class="num">22</td>
+            <td>Transformers for images<span class="kind">Theory</span></td>
+            <td class="slot">135 min</td>
+            <td class="materials"><a href="lectures/lecture-22/slides/lecture-22.pdf">Slides</a><a href="lectures/lecture-22/notebooks/lecture-22.ipynb">Notebook</a></td>
+          </tr>
+          <tr>
+            <td class="num">24</td>
+            <td>Exercises: visual tokens and image generators<span class="kind">Exercises</span></td>
+            <td class="slot">135 min</td>
+            <td class="materials"><a href="lectures/lecture-24/slides/lecture-24.pdf">Slides</a><a href="lectures/lecture-24/notebooks/lecture-24.ipynb">Notebook</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
   </main>
+
+  <footer>
+    <div class="wrap">Sapienza Università di Roma · Department of Computer, Control and Management Engineering</div>
+  </footer>
 </body>
 </html>
