@@ -1,22 +1,22 @@
 {
-  "last_updated": "2027-01-01",
-  "generated_at": "2027-01-01T12:06:35+00:00",
+  "last_updated": "2027-01-02",
+  "generated_at": "2027-01-02T11:03:22+00:00",
   "citations_fetched_at": "2026-11-23",
   "scholar_citations": 11382,
   "source": "https://api.openalex.org/works?filter=author.id:A5044165871",
-  "count": 262,
+  "count": 264,
   "counts_by_type": {
     "a_star_conf": 86,
     "q1_journal": 40,
     "other_conf": 68,
     "other_journal": 9,
-    "workshop": 23,
+    "workshop": 25,
     "preprint": 36
   },
   "counts_by_topic": {
     "ir": 97,
     "recsys": 41,
-    "llm": 30,
+    "llm": 32,
     "agents": 10,
     "nlp": 23,
     "gnn": 27,
@@ -1008,6 +1008,50 @@
       "type": "other_journal",
       "topics": [
         "gnn"
+      ],
+      "citations": 0
+    },
+    {
+      "key": "openalex/W7255820845",
+      "title": "Beyond Language Specialization: A RAG Evaluation of Italian LLMs",
+      "authors": [
+        "R. Agabiti",
+        "G. Trappolini",
+        "S. Rago",
+        "R. Romagnoli",
+        "C. Giannone",
+        "F. Silvestri"
+      ],
+      "year": 2026,
+      "venue": "CEUR Workshop Proceedings",
+      "venue_short": "CEUR Workshop Proceedings",
+      "abbrev": "",
+      "url": "https://ceur-ws.org/Vol-4377/1_main_long.pdf",
+      "url_publisher": "https://ceur-ws.org/Vol-4377/1_main_long.pdf",
+      "url_arxiv": null,
+      "type": "workshop",
+      "topics": [
+        "llm"
+      ],
+      "citations": 0
+    },
+    {
+      "key": "openalex/W7255849859",
+      "title": "CHALLENGE-IT: A Multi-Source Italian Benchmark with Hard Negatives for LLM-Generated Text Detection",
+      "authors": [
+        "A. PISENT",
+        "F. Silvestri"
+      ],
+      "year": 2026,
+      "venue": "CEUR Workshop Proceedings",
+      "venue_short": "CEUR Workshop Proceedings",
+      "abbrev": "",
+      "url": "https://ceur-ws.org/Vol-4377/80_main_long.pdf",
+      "url_publisher": "https://ceur-ws.org/Vol-4377/80_main_long.pdf",
+      "url_arxiv": null,
+      "type": "workshop",
+      "topics": [
+        "llm"
       ],
       "citations": 0
     },
